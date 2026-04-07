@@ -1,0 +1,120 @@
+# La Grande Inversion — ODU Saison 4
+
+> **Quand l'information recule dans l'offre télévisuelle mais pas dans la demande des Français**
+
+[![Licence](https://img.shields.io/badge/licence-Etalab%202.0-blue)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/)
+[![Python](https://img.shields.io/badge/python-3.10%2B-green)](https://www.python.org/)
+[![Dash](https://img.shields.io/badge/dash-2.x-red)](https://dash.plotly.com/)
+[![data.gouv.fr](https://img.shields.io/badge/data.gouv.fr-ODU%20S4-orange)](https://www.data.gouv.fr/)
+
+---
+
+## Le constat
+
+En 25 ans, la part des JT dans l'offre a ete **divisee par deux** (5.7% a 2.2%), alors que la consommation reste **disproportionnellement elevee** (14.4% a 11.6%). Les Francais regardent **x5.3 plus de JT** que ce que les chaines proposent.
+
+| Indicateur | Valeur 2024 |
+|---|---|
+| Ratio consommation / offre JT | **x5.3** |
+| Ecart demande - offre JT | **+9.4 points** |
+| Suroffre magazines et docs | **-10.3 points** |
+| Audience info continue cumulee | **8.1%** (2023) |
+
+---
+
+## Structure du depot
+
+```
+odu-info-tv/
+├── dashboard/
+│   ├── app.py                      <- Dashboard Dash (Python, mode demo integre)
+│   ├── dashboard-responsive.jsx    <- Dashboard React DSFR (6 onglets, lexique)
+│   └── assets/style.css
+├── data/
+│   ├── raw/                        <- Fichiers sources (non versionnes)
+│   ├── clean/                      <- Datasets nettoyes (CSV UTF-8)
+│   └── metadata/datapackage.json   <- Metadonnees Frictionless Data
+├── docs/
+│   ├── guide-methodologique.md     <- Guide complet (800+ lignes)
+│   ├── ODU_S4_Rapport.docx         <- Rapport Word (20 pages, 11 recommandations)
+│   └── ODU_S4_Presentation.pptx    <- PPT DSFR (9 slides)
+├── notebooks/
+├── requirements.txt
+├── LICENSE                         <- Etalab 2.0
+└── README.md
+```
+
+---
+
+## Installation
+
+```bash
+git clone https://github.com/DJ-Papy/odu-info-tv.git
+cd odu-info-tv
+python -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+cd dashboard && python app.py
+```
+
+Ouvrir http://localhost:8050
+
+Les fichiers sources dans data/raw/ sont optionnels. Sans eux, le dashboard se lance en **mode demo**.
+
+---
+
+## Dashboard (6 onglets)
+
+| Onglet | Contenu |
+|---|---|
+| Le Paradoxe | Courbes offre vs demande, ecart par genre, reflexe crise |
+| Themes JT | 14 themes INA filtrables, mutations 2000-2019, duree par sujet |
+| Ecosysteme | Info continue, recettes pub (ME), mecanisme en 4 etapes |
+| Recommandations | 11 actions concretes (R1-R11) par public cible |
+| Lexique | 16 termes definis (EOD, RS, JT, TNT, Arcom, DSFR...) |
+| Donnees ouvertes | Datasets, indicateurs, stack technique |
+
+Chaque graphique inclut un encadre **Comment lire ce graphique** et un guide souris/clavier.
+
+---
+
+## 11 Recommandations
+
+**R1-R3 Medias et Arcom** : indicateur EOD dans les bilans, grilles en open data, indice regional
+
+**R4-R6 Associations** : kit pedagogique, barometre citoyen, dashboard en mediatheque
+
+**R7-R9 Gouvernement** : prolonger INA post-2020, O&C info continue, schema data.gouv.fr
+
+**R10-R11 Technique** : pipeline DuckDB+Quarto, NLP sur sous-titres INA
+
+---
+
+## Sources
+
+| Source | Producteur | Periode |
+|---|---|---|
+| Barometre JT TV (268K lignes) | INA | 2000-2020 |
+| Audience TV (O&C) | Mediametrie | 1998-2024 |
+| Financement TV | IREP | 2000-2020 |
+| Films, VaD, Replay | CNC | varie |
+
+---
+
+## Identite graphique
+
+Palette **DSFR** (Design Systeme de l'Etat) :
+
+- Bleu France `#000091`
+- Rouge Marianne `#E1000F`
+- Vert Emeraude `#00A95F`
+- Orange Terre battue `#E4794A`
+
+---
+
+## Licence
+
+[Licence Ouverte / Open Licence Etalab 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/)
+
+---
+
+*Projet ODU Saison 4 - data.gouv.fr*
