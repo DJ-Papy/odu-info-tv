@@ -80,7 +80,13 @@
 ## 7. Feuille de route v2
 - Livrables : Quarto (rapport + dashboard statique) alimenté par un pipeline DuckDB unique.
 - Phase 1, ingestion : fait le 27/11/2026, 15 fichiers téléchargés par scripts/telecharger_donnees.py, registre data/metadata/sources.csv. Reste : tests de schéma.
-- Phase 2, Q1 et Q3 : recalcul à périmètre constant, volumes absolus INA.
+- Phase 2, Q1 et Q3 : fait le 27/11/2026 (pipeline/run_q1_q3.py, tables data/clean/, 13 tests).
+  - Offre : pas de recul net à périmètre comparable (R1 5,7 → 5,2 %, pente −0,01 pt/an, IC [−0,06 ; +0,03] ; R2 2,3 → 2,05 %, IC [−0,03 ; +0,02]). Le −2,9 pts de 2011 vient du périmètre.
+  - INA : 112 → 117 min/jour de sujets (moyennes 2000–02 et 2017–19, 5 JT du soir), +0,6 min/an (IC [+0,1 ; +1,1]) ; sujets −9 % mais plus longs (1,46 → 1,67 min). Hausse portée par M6 (+9,5 min), TF1 −2,5, Arte −2,0.
+  - Consommation : R1 14,4 → 13,4 % (non significatif) ; R2 baisse 2011–2017 (11,1 → 9,5 %, −0,27 pt/an), puis 12,2 % en moyenne sur 2018–2025 (coïncide avec la mesure « autres écrans » de 2018 et la crise sanitaire ; non attribuable).
+  - Rendement : les JT sont 1ers chaque année 1998–2025, mais la rupture multiplie leur rendement par 1,87 (jeux ×1,66, fictions ×0,75) : comparaisons à l'intérieur d'un régime uniquement.
+  - Indicateur écarté : minutes de JT regardées par jour (durée d'écoute redéfinie en 2011, 2014, 2016, 2018, 2024).
+  - Les chaînes d'info continue sont hors du périmètre O&C (liste du CNC) : la « consommation d'information » TV y est donc sous-estimée.
 - Phase 3, Q2 : distance thématique entre chaînes, faits divers, pics d'actualité.
 - Phase 4, Q4 : baromètre Arcom 2023 et 2025, pondéré, IC à 95 %, comparabilité des questions.
 - Phase 5 : synthèse, titre final, publication (v2 de la réutilisation + jeux de données), tag v1 / v2 et CHANGELOG.
