@@ -7,6 +7,12 @@
 [![Dash](https://img.shields.io/badge/dash-2.x-red)](https://dash.plotly.com/)
 [![data.gouv.fr](https://img.shields.io/badge/data.gouv.fr-ODU%20S4-orange)](https://www.data.gouv.fr/)
 
+> [!WARNING]
+> **Avertissement (27/11/2026) : chiffres en cours de vérification.**
+> - Les valeurs **2018–2023** des séries offre / consommation par genre (fichier CNC « Audience de la télévision », onglet O&C) affichées dans le dashboard et sur la page Hugging Face n'ont pas été recalculées depuis le fichier source. Elles sont en cours de vérification.
+> - La forte baisse de la part des JT dans l'offre (5,7 % → 2,2 %) s'explique pour l'essentiel par l'élargissement du périmètre de mesure en 2011 (6 chaînes historiques → chaînes de la TNT). À périmètre comparable, elle est faible (−0,5 pt entre 1998 et 2010, −0,1 pt entre 2011 et 2024). Le constat ci-dessous doit être lu avec cette limite.
+> - Une version 2 corrigée est en préparation. L'état publié le 07/04/2026 est conservé sous le tag `v1.0`.
+
 ---
 
 ## Le constat
@@ -28,7 +34,6 @@ En 25 ans, la part des JT dans l'offre a ete **divisee par deux** (5.7% a 2.2%),
 odu-info-tv/
 ├── dashboard/
 │   ├── app.py                      <- Dashboard Dash (Python, mode demo integre)
-│   ├── dashboard-responsive.jsx    <- Dashboard React DSFR (6 onglets, lexique)
 │   └── assets/style.css
 ├── data/
 │   ├── raw/                        <- Fichiers sources (non versionnes)
@@ -38,6 +43,7 @@ odu-info-tv/
 │   ├── guide-methodologique.md     <- Guide complet (800+ lignes)
 │   ├── ODU_S4_Rapport.docx         <- Rapport Word (20 pages, 11 recommandations)
 │   └── ODU_S4_Presentation.pptx    <- PPT DSFR (9 slides)
+├── archive/                        <- Prototype a donnees illustratives (ne pas reutiliser)
 ├── notebooks/
 ├── requirements.txt
 ├── LICENSE                         <- Etalab 2.0
