@@ -9,9 +9,8 @@ env/
 .idea/
 *.swp
 .DS_Store
-data/raw/*.csv
-data/raw/*.xlsx
-data/raw/*.xls
+data/raw/**
+*.part
 !data/raw/.gitkeep
 !data/raw/README.md
 *.log
