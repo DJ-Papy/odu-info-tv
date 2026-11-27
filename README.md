@@ -8,10 +8,10 @@
 [![data.gouv.fr](https://img.shields.io/badge/data.gouv.fr-ODU%20S4-orange)](https://www.data.gouv.fr/)
 
 > [!WARNING]
-> **Avertissement (27/11/2026) : chiffres en cours de vérification.**
-> - Les valeurs **2018–2023** des séries offre / consommation par genre (fichier CNC « Audience de la télévision », onglet O&C) affichées dans le dashboard et sur la page Hugging Face n'ont pas été recalculées depuis le fichier source. Elles sont en cours de vérification.
-> - La forte baisse de la part des JT dans l'offre (5,7 % → 2,2 %) s'explique pour l'essentiel par l'élargissement du périmètre de mesure en 2011 (6 chaînes historiques → chaînes de la TNT). À périmètre comparable, elle est faible (−0,5 pt entre 1998 et 2010, −0,1 pt entre 2011 et 2024). Le constat ci-dessous doit être lu avec cette limite.
-> - Une version 2 corrigée est en préparation. L'état publié le 07/04/2026 est conservé sous le tag `v1.0`.
+> **Avertissement (27/11/2026) : comment lire ces chiffres.**
+> - La forte baisse de la part des JT dans l'offre (5,7 % → 2,2 %) s'explique pour l'essentiel par l'élargissement du périmètre de mesure en 2011 (6 chaînes historiques → chaînes de la TNT). À périmètre comparable, elle est faible : −0,5 pt entre 1998 et 2010, quasi stable ensuite. Le ratio ×5,3 ne vaut que pour le périmètre élargi (il était de ×2,6 en 2010).
+> - Les valeurs 2018–2023 sont conformes au fichier CNC « Audience de la télévision » (vérifié le 27/11/2026), qui les publie arrondies à l'unité : les écarts de quelques dixièmes de point sur ces années ne sont pas interprétables.
+> - Une version 2 corrigée est en préparation (branche `v2`). L'état publié le 07/04/2026 est conservé sous le tag `v1.0`.
 
 ---
 
