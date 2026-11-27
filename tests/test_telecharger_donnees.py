@@ -20,6 +20,7 @@ def module(tmp_path, monkeypatch):
     monkeypatch.setattr(mod, "RACINE", tmp_path)
     monkeypatch.setattr(mod, "DOSSIER_RAW", tmp_path / "data" / "raw")
     monkeypatch.setattr(mod, "REGISTRE", tmp_path / "data" / "metadata" / "sources.csv")
+    monkeypatch.setattr(mod, "SNAPSHOT", tmp_path / "data" / "metadata" / "datagouv_snapshot.json")
     monkeypatch.setattr(mod, "SOURCES", [
         ("cnc", "audience-de-la-television", set()),
         ("arcom", "barometre", {"txt"}),
@@ -88,3 +89,35 @@ def test_nom_fichier_ascii():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     assert mod.nom_fichier("Audience de la télévision", "xlsx") == "audience_de_la_television.xlsx"
+    assert mod.nom_fichier("Base anonymisée complète.csv", "csv") == "base_anonymisee_complete.csv"
+
+
+def test_format_reel_corrige(module, monkeypatch):
+    """Un fichier déclaré .xls mais servi en .xlsx est renommé, et n'est pas retéléchargé."""
+    xlsx = b"PK\x03\x04" + b"0" * 20
+    JEUX_XLS = {"audience-de-la-television": {**JEUX["audience-de-la-television"],
+        "resources": [{**JEUX["audience-de-la-television"]["resources"][0], "format": "xls"}]}}
+    monkeypatch.setattr(module, "SOURCES", [("cnc", "audience-de-la-television", set())])
+    appels = []
+    def _urlopen(req, timeout=None):
+        appels.append(req.full_url)
+        if "/datasets/" in req.full_url:
+            return io.BytesIO(json.dumps(JEUX_XLS["audience-de-la-television"]).encode())
+        return io.BytesIO(xlsx)
+    monkeypatch.setattr(module.urllib.request, "urlopen", _urlopen)
+    module.main([])
+    ligne = next(csv.DictReader(open(module.REGISTRE, encoding="utf-8")))
+    assert ligne["chemin"].endswith(".xlsx") and ligne["format_detecte"] == "xlsx"
+    appels.clear()
+    module.main([])
+    assert all("/datasets/" in u for u in appels)
+
+
+def test_instantane_sans_api(module, monkeypatch, tmp_path):
+    appels = []
+    monkeypatch.setattr(module.urllib.request, "urlopen", faux_urlopen(appels))
+    snap = tmp_path / "snap.json"
+    snap.write_text(json.dumps(JEUX), encoding="utf-8")
+    assert module.main(["--metadonnees", str(snap)]) == 0
+    assert not any("/datasets/" in u for u in appels)  # aucune requête à l'API
+    assert set(json.loads(module.SNAPSHOT.read_text(encoding="utf-8"))) == set(JEUX)

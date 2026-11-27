@@ -3,6 +3,8 @@
 Usage :
     python scripts/telecharger_donnees.py            # télécharge ce qui manque
     python scripts/telecharger_donnees.py --force    # retélécharge tout
+    python scripts/telecharger_donnees.py --metadonnees data/metadata/datagouv_snapshot.json
+        # utilise un instantané des métadonnées au lieu de l'API (API injoignable)
 
 Les URL des fichiers sont lues à chaque exécution dans l'API data.gouv.fr :
 si un producteur publie une nouvelle version, c'est elle qui est récupérée,
@@ -13,6 +15,9 @@ Sorties :
     data/metadata/sources.csv     registre : jeu, ressource, licence, date de
                                   mise à jour, date de téléchargement,
                                   taille, empreinte SHA-256, chemin local
+    data/metadata/datagouv_snapshot.json
+                                  métadonnées data.gouv utilisées pour ce
+                                  téléchargement (titres, licences, URL, dates)
 
 Seule la bibliothèque standard est utilisée.
 """
@@ -25,6 +30,7 @@ import hashlib
 import json
 import re
 import sys
+import time
 import unicodedata
 import urllib.request
 from datetime import datetime, timezone
@@ -34,6 +40,7 @@ API = "https://www.data.gouv.fr/api/1/datasets/{slug}/"
 RACINE = Path(__file__).resolve().parents[1]
 DOSSIER_RAW = RACINE / "data" / "raw"
 REGISTRE = RACINE / "data" / "metadata" / "sources.csv"
+SNAPSHOT = RACINE / "data" / "metadata" / "datagouv_snapshot.json"
 
 # (dossier local, slug data.gouv, formats exclus)
 SOURCES = [
@@ -51,7 +58,7 @@ SOURCES = [
 
 COLONNES = [
     "source", "jeu_slug", "jeu_titre", "producteur", "licence", "ressource_titre",
-    "format", "url", "maj_producteur", "telecharge_le", "octets", "sha256", "chemin",
+    "format", "format_detecte", "url", "maj_producteur", "telecharge_le", "octets", "sha256", "chemin",
 ]
 
 USER_AGENT = "odu-info-tv/2.0 (+https://github.com/DJ-Papy/odu-info-tv)"
@@ -62,7 +69,34 @@ def nom_fichier(titre: str, fmt: str) -> str:
     base = unicodedata.normalize("NFKD", titre).encode("ascii", "ignore").decode()
     base = re.sub(r"[^A-Za-z0-9]+", "_", base).strip("_").lower()[:120] or "ressource"
     fmt = (fmt or "bin").lower().strip(".")
-    return base if base.endswith("_" + fmt) else f"{base}.{fmt}"
+    if base.endswith("_" + fmt):  # titre qui contient déjà l'extension (« ….csv »)
+        base = base[: -len(fmt) - 1]
+    return f"{base}.{fmt}"
+
+
+SIGNATURES = {b"PK\x03\x04": "xlsx", b"\xd0\xcf\x11\xe0": "xls", b"%PDF": "pdf"}
+
+
+def format_detecte(chemin: Path) -> str:
+    """Format réel d'après les premiers octets (le format déclaré est parfois faux)."""
+    with open(chemin, "rb") as f:
+        tete = f.read(8)
+    for sig, fmt in SIGNATURES.items():
+        if tete.startswith(sig):
+            return fmt
+    return ""
+
+
+def avec_reessais(fonction, *args, essais: int = 4, attente: float = 3.0):
+    """Relance une opération réseau en cas de coupure (attente croissante)."""
+    for i in range(1, essais + 1):
+        try:
+            return fonction(*args)
+        except OSError as e:  # URLError, ConnectionResetError, timeout… sont des OSError
+            if i == essais:
+                raise
+            print(f"  nouvel essai {i}/{essais - 1} après erreur réseau : {e}", file=sys.stderr)
+            time.sleep(attente * i)
 
 
 def lire_json(url: str) -> dict:
@@ -101,14 +135,19 @@ def sha256_fichier(chemin: Path) -> str:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--force", action="store_true", help="retélécharger les fichiers déjà présents")
+    p.add_argument("--metadonnees", type=Path,
+                   help="instantané JSON {slug: jeu} à utiliser au lieu de l'API data.gouv.fr")
     args = p.parse_args(argv)
+    instantane = json.loads(args.metadonnees.read_text(encoding="utf-8")) if args.metadonnees else None
+    utilises: dict[str, dict] = {}
 
     lignes, erreurs = [], 0
     maintenant = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
     for dossier, slug, exclus in SOURCES:
         try:
-            jeu = lire_json(API.format(slug=slug))
+            jeu = instantane[slug] if instantane is not None else avec_reessais(lire_json, API.format(slug=slug))
+            utilises[slug] = jeu
         except Exception as e:  # noqa: BLE001 — on veut continuer sur les autres jeux
             print(f"ERREUR API {slug} : {e}", file=sys.stderr)
             erreurs += 1
@@ -118,28 +157,42 @@ def main(argv: list[str] | None = None) -> int:
             fmt = (res.get("format") or "").lower()
             if fmt in exclus:
                 continue
-            cible = DOSSIER_RAW / dossier / nom_fichier(f"{slug[:60]}_{res['title']}", fmt)
+            cible = DOSSIER_RAW / dossier / nom_fichier(res["title"], fmt)
             try:
-                if cible.exists() and not args.force:
+                variantes = [cible] + ([cible.with_suffix(".xlsx"), cible.with_suffix(".xls")]
+                                       if fmt in ("xls", "xlsx") else [])
+                existant = next((c for c in variantes if c.exists()), None)
+                if existant and not args.force:
+                    cible = existant
                     octets, sha = cible.stat().st_size, sha256_fichier(cible)
                     etat = "déjà présent"
                 else:
-                    octets, sha = telecharger(res["url"], cible)
+                    octets, sha = avec_reessais(telecharger, res["url"], cible)
                     etat = "téléchargé"
             except Exception as e:  # noqa: BLE001
                 print(f"ERREUR {res['title']} : {e}", file=sys.stderr)
                 erreurs += 1
                 continue
+            detecte = format_detecte(cible)
+            if detecte in ("xls", "xlsx") and detecte != fmt:
+                corrige = cible.with_suffix("." + detecte)
+                cible.replace(corrige)
+                cible = corrige
+                etat += f" (déclaré {fmt}, réel {detecte})"
             print(f"{etat:>13} | {octets / 1e6:7.2f} Mo | {cible.relative_to(RACINE).as_posix()}")
             lignes.append({
                 "source": dossier, "jeu_slug": slug, "jeu_titre": jeu.get("title", ""),
                 "producteur": producteur, "licence": jeu.get("license", ""),
-                "ressource_titre": res.get("title", ""), "format": fmt, "url": res.get("url", ""),
+                "ressource_titre": res.get("title", ""), "format": fmt, "format_detecte": detecte,
+                "url": res.get("url", ""),
                 "maj_producteur": res.get("last_modified", ""), "telecharge_le": maintenant,
                 "octets": octets, "sha256": sha, "chemin": cible.relative_to(RACINE).as_posix(),
             })
 
     REGISTRE.parent.mkdir(parents=True, exist_ok=True)
+    garder = ("title", "license", "organization", "resources")
+    SNAPSHOT.write_text(json.dumps({k: {c: v.get(c) for c in garder} for k, v in utilises.items()},
+                                   ensure_ascii=False, indent=1), encoding="utf-8")
     with open(REGISTRE, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLONNES)
         w.writeheader()

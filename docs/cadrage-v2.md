@@ -63,21 +63,23 @@
 
 ## 6. Constats sur le repo v1 (27/11/2026)
 - data/raw et data/clean sont vides : le projet n'est pas reproductible depuis le repo.
-- dashboard/app.py embarque des séries « démo » O&C 1998–2024. Pré-test sur ces séries :
-  - JT 1998→2010 : offre −0,5 pt, conso −1,0 pt, RS 2,53 → 2,58 (stable).
-  - JT 2011→2024 : offre −0,1 pt, conso +0,5 pt, RS 4,83 → 5,27.
-  - Saut 2010→2011 : offre −2,9 pts, conso −2,3 pts, RS 2,58 → 4,83. Le « ×5,3 » est donc un chiffre propre au périmètre post-2011.
-  - RS 2024 d'autres genres : jeux 2,55, sport 4,25, films 1,45. Un RS > 1 n'est pas spécifique aux JT (effet d'horaire probable).
-  - Alerte : 64 valeurs sur 72 de 2018–2023 sont des entiers ronds, contre 13 sur 120 en 1998–2017. Ces valeurs ont probablement été approximées et doivent être vérifiées sur le fichier source avant tout usage.
+- Vérification sur le fichier CNC « Audience de la télévision » (mis à jour le 12/05/2026, téléchargé le 27/11/2026) :
+  - Les séries O&C de la v1 (app.py et page Hugging Face) sont identiques à la source : 0 écart sur 1998–2024.
+  - Les valeurs 2018–2023 sont entières parce que le CNC les publie arrondies à l'unité (102 valeurs sur 120). L'alerte « valeurs approximées » du 27/11 était erronée et a été corrigée (page HF, README, CHANGELOG). Conséquence : sur 2018–2023, une variation de quelques dixièmes de point n'est pas interprétable.
+  - JT 1998→2010 : offre 5,7 → 5,2 %, conso 14,4 → 13,4 %, RS 2,53 → 2,58 (stable).
+  - Saut 2010→2011 : offre 5,2 → 2,3 %, conso 13,4 → 11,1 %, RS 2,58 → 4,83. Le « ×5,3 » est propre au périmètre post-2011.
+  - 2011→2025 : offre 2,3 → 2,05 %, conso 11,1 → 11,83 %, RS 4,83 → 5,76.
+  - RS 2025 par genre : JT 5,76 ; sport 4,52 ; jeux 2,51 ; films 1,91 ; fictions 1,02 ; magazines 0,73 ; jeunesse 0,21. Un RS > 1 n'est pas propre aux JT (effet d'horaire probable).
+  - Le périmètre bouge aussi hors 2011 (note du fichier) : France 5 passe de 3h–19h à 24h/24 en 2010 ; chaînes TNT ajoutées ou retirées en 2013, 2014, 2016, 2021, 2025. Le « périmètre constant » après 2011 n'est qu'approché.
 - Licences vérifiées sur data.gouv : CNC Audience TV et INA sous Licence Ouverte (fr-lo), Arcom sous Licence Ouverte v2. La republication de données dérivées avec attribution est possible.
 - Repo GitHub DJ-Papy/odu-info-tv : un seul commit (89fbd0e, 07/04/2026, branche master), pas de données. C'est la version de référence ; la copie locale dans Téléchargements correspond à un état antérieur (branche main, dashboard-responsive.jsx).
 - `dashboard/dashboard-dsfr-v3.jsx` (GitHub) repose sur des données explicitement « illustratives — remplacer par données réelles » : consommation JT croissante 9,1 → 12,8 %, Politique à 28 % des sujets en 2000, chaînes info dans une heatmap INA, redevance en hausse jusqu'en 2024. À retirer ou à archiver avec un avertissement.
-- Page Hugging Face publiée (réutilisation data.gouv) : elle utilise les mêmes séries que app.py, y compris les valeurs 2018–2023 suspectes.
+- Page Hugging Face publiée (réutilisation data.gouv) : mêmes séries que app.py, conformes à la source. Avertissement de lecture ajouté le 27/11/2026 (rupture 2011, arrondis 2018–2023).
 - README : producteurs mal attribués (Médiamétrie/IREP au lieu de CNC), lien data.gouv INA erroné, `TON-USERNAME`, artefact d'encodage en fin de fichier ; le guide utilise un IPC « approximatif ».
 
 ## 7. Feuille de route v2
 - Livrables : Quarto (rapport + dashboard statique) alimenté par un pipeline DuckDB unique.
-- Phase 1, ingestion : fichiers bruts, manifeste (URL, date, licence, empreinte SHA-256), tests de schéma.
+- Phase 1, ingestion : fait le 27/11/2026, 15 fichiers téléchargés par scripts/telecharger_donnees.py, registre data/metadata/sources.csv. Reste : tests de schéma.
 - Phase 2, Q1 et Q3 : recalcul à périmètre constant, volumes absolus INA.
 - Phase 3, Q2 : distance thématique entre chaînes, faits divers, pics d'actualité.
 - Phase 4, Q4 : baromètre Arcom 2023 et 2025, pondéré, IC à 95 %, comparabilité des questions.
