@@ -21,11 +21,30 @@ Refonte de la méthode après relecture critique de la v1.
   11,83 % de la consommation).
 - **Prototype à données fictives** (`dashboard-dsfr-v3.jsx`) archivé dans `archive/`.
 
+### Résultats Q1 (offre) et Q3 (consommation) — `python -m pipeline.run_q1_q3`
+- **Offre :** à périmètre comparable, la part des JT ne recule pas de façon nette (1998–2010 : 5,7 → 5,2 %,
+  pente −0,01 pt/an, IC à 95 % [−0,06 ; +0,03] ; 2011–2025 : 2,3 → 2,05 %, pente −0,01 pt/an,
+  IC [−0,03 ; +0,02]). Le saut 2010 → 2011 (−2,9 pts) vient du changement de périmètre.
+- **Volume absolu (INA) :** les sujets des JT du soir des 5 chaînes historiques représentent 117 min par jour
+  en 2017–2019 contre 112 en 2000–2002 (+0,6 min/an, IC [+0,1 ; +1,1]), avec moins de sujets mais plus
+  longs (1,46 → 1,67 min). La hausse vient surtout de M6.
+- **Consommation :** 14,4 → 13,4 % sur 1998–2010 (pente non significative) ; baisse sur 2011–2017
+  (11,1 → 9,5 %), puis niveau plus élevé depuis 2018 (12,2 % en moyenne), qui coïncide avec un changement
+  de mesure Médiamétrie (autres écrans) et la crise sanitaire.
+- **Rendement d'audience :** les JT sont le genre au plus fort rendement chaque année de 1998 à 2025, mais le
+  changement de périmètre multiplie leur rendement par 1,87 en 2011 : on ne compare qu'à l'intérieur d'un régime.
+- **Indicateur écarté :** les minutes de JT regardées par jour (part × durée d'écoute), car la durée d'écoute
+  change de définition en 2011, 2014, 2016, 2018 et 2024.
+
 ### Nouveautés
 - Script reproductible de téléchargement des sources avec registre et empreintes SHA-256
   (`scripts/telecharger_donnees.py`, testé hors ligne dans `tests/`) : réessais en cas de coupure réseau,
   détection du format réel (le fichier « Films à la télévision » est déclaré .xls mais servi en .xlsx),
   instantané des métadonnées data.gouv utilisées (`data/metadata/datagouv_snapshot.json`).
+- `pipeline/` : chargement des sources en tables propres (repérage des tableaux par leur titre, régimes de
+  périmètre, signalement des valeurs arrondies), indicateurs et tables `data/clean/*.csv`.
+- `tests/test_pipeline.py` : contrôles de qualité (années, genres, totaux à 100 %) et contre-vérification
+  indépendante (relecture openpyxl du fichier CNC, recalcul pandas des volumes INA).
 - Ajout du baromètre Arcom *Les Français et l'information* (vagues 2023 et 2025) : ce que les Français
   déclarent de leur rapport à l'information.
 
