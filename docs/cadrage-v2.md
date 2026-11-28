@@ -1,4 +1,6 @@
-# ODU v2 — Note de cadrage (redémarrage, 27/11/2026)
+# Information TV v2 — Note de cadrage (redémarrage, 27/11/2026)
+
+La v1 était le livrable du défi Open Data University (saison 4). La v2 est un projet personnel (portfolio), mené en dehors du cadre de l'ODU.
 
 ## 1. Bilan v1 (janv. → juil. 2026)
 - Défi : ODU saison 4 « Les Françaises et Français face à l'information » (3 axes : thèmes TV/radio, représentation des femmes, rapport des Français à l'information).
@@ -55,7 +57,7 @@
 - Pas de données ouvertes sur les thèmes des JT après 2020, ni sur les thèmes des chaînes d'info continue.
 
 ## 5. Décisions (27/11/2026)
-- Objectif : v2 de la réutilisation publiée + projet portfolio.
+- Objectif : v2 personnelle (portfolio), hors Open Data University. La v1 reste le livrable ODU (précisé par Florian le 28/11/2026).
 - Le titre « Grande Inversion » est abandonné si le recalcul le contredit.
 - Périmètre : Q1 à Q4 (axe déclaratif Arcom inclus) ; Q5 femmes non retenue.
 - Livrables réduits : jeux de données nettoyés + 1 dashboard + rapport court.
@@ -101,4 +103,4 @@
   - Constat provisoire pour la problématique : les JT tiennent dans l'offre, l'audience et les déclarations ; la vraie fracture est générationnelle.
 - Phase 5 : livrables faits le 28/11/2026 sur la branche v2 : rapport (rapport/rapport.qmd → HTML) et tableau de bord (tableau-de-bord/index.qmd → HTML, 5 pages), README réécrit, livrables v1 archivés (archive/v1/), 35 tests.
   - Titre proposé (à valider) : « Les JT tiennent, l'accès à l'information se dédouble — Offre, audience et usages déclarés de l'information télévisée en France (1998–2025) ».
-  - Reste à faire : validation du titre et relecture par Florian ; tag v1.0 et fusion de v1-avertissements (côté Florian) ; fusion de v2 dans master ; mise à jour de la page Hugging Face et de la réutilisation data.gouv ; publication éventuelle des tables data/clean/ en jeu de données.
+  - Reste à faire : validation du titre et relecture par Florian ; tag v1.0 et fusion de v1-avertissements (côté Florian) ; fusion de v2 dans master ; la page Hugging Face et la réutilisation data.gouv restent le livrable ODU de la v1 (avertissement ajouté) ; publication de la v2 à décider (GitHub Pages par exemple) ; publication éventuelle des tables data/clean/ en jeu de données.

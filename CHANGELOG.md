@@ -1,8 +1,9 @@
 # Journal des versions
 
-## v2 (en cours, branche `v2`)
+## v2 (en cours, branche `v2`) — projet personnel
 
-Refonte de la méthode après relecture critique de la v1.
+Refonte de la méthode après relecture critique de la v1. Travail personnel, mené après le défi de
+l'Open Data University et en dehors de son cadre.
 
 ### Corrections de fond
 - **Rupture de périmètre de 2011.** La part des JT dans l'offre passe de 5,2 % (2010) à 2,3 % (2011)
@@ -94,7 +95,7 @@ sur l'effectif efficace de Kish. L'harmonisation retrouve les 13 chiffres publi�
 - Ajout du baromètre Arcom *Les Français et l'information* (vagues 2023 et 2025) : ce que les Français
   déclarent de leur rapport à l'information.
 
-## v1.0 (07/04/2026)
+## v1.0 (07/04/2026) — livrable Open Data University, saison 4
 
-Version publiée en réutilisation sur data.gouv.fr :
+Version publiée en réutilisation sur data.gouv.fr dans le cadre du défi :
 « Les Français et l'info TV : le paradoxe des journaux télévisés (2000–2024) ».

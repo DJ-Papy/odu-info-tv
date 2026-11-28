@@ -1,7 +1,7 @@
 ---
 title: "Les JT tiennent, l'accès à l'information se dédouble"
 subtitle: "Offre, audience et usages déclarés de l'information télévisée en France (1998–2025)"
-author: "Florian Privat — Open Data University, saison 4"
+author: "Florian Privat — projet personnel"
 date: 2026-11-28
 lang: fr
 format:
@@ -43,15 +43,17 @@ réseaux sociaux pour les moins de 35 ans.
 
 # Introduction
 
-## Le défi
+## Origine du projet
 
-Le défi « Les Françaises et Français face à l'information » de l'Open Data University (saison 4, avec
-data.gouv.fr) propose d'enquêter sur l'offre d'information audiovisuelle et sur la façon dont les Français
-la consomment, à partir de données ouvertes de l'INA, du CNC et de l'Arcom.
+Ce projet personnel prolonge un travail réalisé en 2026 pour le défi « Les Françaises et Français face à
+l'information » de l'Open Data University (saison 4, avec data.gouv.fr). Le défi proposait d'enquêter sur
+l'offre d'information audiovisuelle et sur la façon dont les Français la consomment, à partir de données
+ouvertes de l'INA, du CNC et de l'Arcom. La version 1 en était le livrable ; cette version 2 a été menée
+ensuite, en dehors du cadre du défi.
 
 ## Pourquoi une version 2
 
-La première version de ce projet (avril 2026) affirmait que la part des JT dans l'offre télévisée avait été
+La première version (avril 2026) affirmait que la part des JT dans l'offre télévisée avait été
 « divisée par deux en 25 ans » (`{python} fr(C["offre_1998"])` % en 1998 contre `{python} fr(C["offre_fin"])` %
 aujourd'hui) alors que leur part dans l'audience restait élevée. Une relecture critique a montré que ce
 constat reposait surtout sur un effet de mesure : en 2011, le CNC passe de 6 chaînes mesurées à l'ensemble
@@ -198,7 +200,7 @@ F.faits_divers()
 Les **faits divers** suivent la même trajectoire sur TF1 et France 2 : montée jusqu'en 2011–2013, creux en
 2016–2017, remontée en 2019. Il n'y a pas de tendance continue sur 2000–2019. M6 en diffuse le plus. Le
 nombre de sujets de faits divers augmente de `{python} pc(C["fd_sujets_2003_2012"])` entre 2003 et 2012,
-du même ordre que le « +73 % en dix ans » publié en 2013 et cité par la page du défi.
+du même ordre que le « +73 % en dix ans » publié en 2013 et cité dans la présentation du défi.
 
 ```{python}
 #| label: tbl-pics

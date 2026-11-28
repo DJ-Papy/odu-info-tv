@@ -1,6 +1,6 @@
 ---
 title: "Les JT tiennent, l'accès à l'information se dédouble"
-author: "Florian Privat — Open Data University S4"
+author: "Florian Privat — projet personnel"
 lang: fr
 format:
   dashboard:

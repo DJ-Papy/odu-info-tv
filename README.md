@@ -1,7 +1,8 @@
 # Les JT tiennent, l'accès à l'information se dédouble
 
 **Offre, audience et usages déclarés de l'information télévisée en France (1998–2025)**
-Projet Open Data University, saison 4 — défi « Les Françaises et Français face à l'information » (data.gouv.fr).
+Projet personnel. Il prolonge un travail réalisé en 2026 pour le défi « Les Françaises et Français face à
+l'information » de l'Open Data University (saison 4, data.gouv.fr), dont la v1 était le livrable.
 
 [![Licence](https://img.shields.io/badge/licence-Licence%20Ouverte%202.0-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.11%2B-green)](requirements.txt)
@@ -82,15 +83,15 @@ quarto render tableau-de-bord/index.qmd
 
 ## Historique
 
-La **v1** (avril 2026, tag `v1.0`) concluait à une « Grande Inversion » : la part des JT dans l'offre aurait
-été divisée par deux. La **v2** montre que ce constat venait surtout d'un changement de périmètre de mesure
+La **v1** (avril 2026, tag `v1.0`), livrable du défi de l'Open Data University, concluait à une « Grande Inversion » : la part des JT dans l'offre aurait
+été divisée par deux. La **v2**, menée ensuite à titre personnel, montre que ce constat venait surtout d'un changement de périmètre de mesure
 en 2011, et élargit l'analyse au contenu des JT et aux usages déclarés. Le détail des corrections est dans
 [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Citer ce projet
 
 > Privat, F. (2026). *Les JT tiennent, l'accès à l'information se dédouble. Offre, audience et usages
-> déclarés de l'information télévisée en France (1998–2025).* Open Data University, saison 4.
+> déclarés de l'information télévisée en France (1998–2025).* Projet personnel.
 > https://github.com/DJ-Papy/odu-info-tv
 
 Données : CNC, INA, Arcom, via data.gouv.fr. Outils : Python (pandas, DuckDB, SciPy, Plotly), Quarto, pytest.
