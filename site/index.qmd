@@ -1,0 +1,89 @@
+---
+title: "Les JT tiennent, l'accès à l'information se dédouble"
+subtitle: "Offre, audience et usages déclarés de l'information télévisée en France (1998–2025)"
+author: "Florian Privat"
+date: 2026-11-28
+lang: fr
+format:
+  html:
+    embed-resources: true
+    theme: cosmo
+    mainfont: 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'
+    html-math-method: plain
+    page-layout: article
+execute:
+  echo: false
+  warning: false
+---
+
+```{python}
+#| include: false
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path.cwd().parent))
+from pipeline.chiffres import calculer, fr, pc
+C = calculer()
+```
+
+Projet personnel d'analyse de données ouvertes (CNC, INA, Arcom). Il répond à une question simple :
+**les journaux télévisés ont-ils perdu leur place ?**
+
+::: {.grid}
+
+::: {.g-col-12 .g-col-md-6}
+::: {.callout-note appearance="simple" icon=false}
+### [Lire le rapport →](rapport.html)
+Problématique, données, méthode, résultats, limites et recommandations, en une dizaine de pages.
+:::
+:::
+
+::: {.g-col-12 .g-col-md-6}
+::: {.callout-note appearance="simple" icon=false}
+### [Ouvrir le tableau de bord →](tableau-de-bord.html)
+Les graphiques interactifs, page par page, avec leurs précautions de lecture.
+:::
+:::
+
+:::
+
+## Ce que disent les données
+
+- **L'offre ne recule pas à périmètre comparable.** La part des JT dans les programmes passe de
+  `{python} fr(C["offre_1998"])` % à `{python} fr(C["offre_2010"])` % entre 1998 et 2010, puis reste stable.
+  La chute apparente de 2011 vient d'un changement du nombre de chaînes mesurées. Les JT du soir diffusent
+  même un peu plus de minutes de sujets qu'en 2000 (`{python} fr(C["ina_min_fin"], 0)` contre
+  `{python} fr(C["ina_min_debut"], 0)` par jour).
+- **Les JT ne s'uniformisent pas.** Leurs thèmes se ressemblent un peu moins qu'en 2000 ; les faits divers
+  ont monté jusqu'en 2011–2013 puis reculé.
+- **Ils restent le genre le plus regardé par heure diffusée**, chaque année depuis 1998.
+- **La fracture est générationnelle.** En 2025, `{python} pc(C["tv_1524"][1])` des 18–24 ans s'informent
+  chaque jour par la télévision, contre `{python} pc(C["tv_65"])` des 65 ans et plus ;
+  `{python} pc(C["pref_rs_1524_2025"])` des 15–24 ans préfèrent les réseaux sociaux, les plateformes ou l'IA.
+  Pourtant, `{python} pc(C["jt_1524_2025"])` des 15–24 ans intéressés par l'information regardent
+  régulièrement un JT national.
+
+## Données et code
+
+- **Code, tests et documentation** : [github.com/DJ-Papy/odu-info-tv](https://github.com/DJ-Papy/odu-info-tv)
+  (branche `v2`)
+- **Tables produites** (CSV, Licence Ouverte) : [`donnees/`](https://github.com/DJ-Papy/odu-info-tv/tree/v2/data/clean),
+  par exemple [part des genres dans l'offre et l'écoute](donnees/oc_parts.csv) ou
+  [usage quotidien de chaque moyen d'information](donnees/q4_frequence_par_mode.csv)
+- **Registre des sources** (licences, dates, empreintes SHA-256) : [`sources.csv`](donnees/sources.csv)
+
+| Source (data.gouv.fr) | Producteur | Période |
+|---|---|---|
+| [Audience de la télévision](https://www.data.gouv.fr/datasets/audience-de-la-television) | CNC | 1998–2025 |
+| [Classement thématique des sujets de journaux télévisés](https://www.data.gouv.fr/datasets/classement-thematique-des-sujets-de-journaux-televises-janvier-2000-decembre-2020) | INA | 2000–2020 |
+| [Les Français et l'information – Baromètre](https://www.data.gouv.fr/datasets/les-francais-et-linformation-barometre) | Arcom | 2023, 2025 |
+
+## Origine
+
+Ce projet prolonge un travail réalisé en 2026 pour le défi « Les Françaises et Français face à
+l'information » de l'Open Data University (saison 4). Cette première version, livrée dans le cadre du
+défi, concluait à une « division par deux » de la place des JT ; la relecture des données a montré que ce
+constat venait surtout d'un changement de périmètre de mesure. La version présentée ici a été menée
+ensuite, à titre personnel. Le détail des corrections est dans le
+[journal des versions](https://github.com/DJ-Papy/odu-info-tv/blob/v2/CHANGELOG.md).
+
+<small>Données : CNC, INA, Arcom (Licence Ouverte). Outils : Python, DuckDB, Plotly, Quarto. Assistance :
+Claude (Anthropic).</small>

@@ -77,6 +77,8 @@ sur l'effectif efficace de Kish. L'harmonisation retrouve les 13 chiffres publi�
   `pipeline/figures.py`.
 - Livrables de la v1 (dashboard Dash, guide, rapport Word, présentation) déplacés dans `archive/v1/`.
 - README réécrit pour la v2.
+- Publication séparée de la v2 sur GitHub Pages (`site/index.qmd`, `scripts/construire_site.py`, branche
+  `gh-pages`), distincte des publications de la v1 (Hugging Face, data.gouv.fr).
 
 ### Nouveautés
 - Script reproductible de téléchargement des sources avec registre et empreintes SHA-256

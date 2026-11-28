@@ -19,6 +19,8 @@ l'information » de l'Open Data University (saison 4, data.gouv.fr), dont la v1 
 
 ## Livrables
 
+Site de la v2 : **https://dj-papy.github.io/odu-info-tv/** (page d'accueil, rapport, tableau de bord, tables CSV).
+
 - **Rapport** : [`rapport/rapport.html`](rapport/rapport.html) (source : `rapport/rapport.qmd`)
 - **Tableau de bord** : [`tableau-de-bord/index.html`](tableau-de-bord/index.html) (source : `tableau-de-bord/index.qmd`)
 - **Données produites** : [`data/clean/`](data/clean/) — tables CSV prêtes à réutiliser (Licence Ouverte)
@@ -47,9 +49,10 @@ python -m pipeline.run_q1_q3            # offre et consommation (CNC, INA)
 python -m pipeline.run_q2               # contenu des JT (INA)
 python -m pipeline.run_q4               # usages déclarés (Arcom)
 pytest                                  # contrôles de qualité et contre-vérifications
-quarto render rapport/rapport.qmd
-quarto render tableau-de-bord/index.qmd
+python scripts/construire_site.py        # rapport + tableau de bord + accueil dans _site/
 ```
+
+Le site est publié depuis la branche `gh-pages`, qui ne contient que le contenu de `_site/`.
 
 ## Méthode en bref
 
@@ -76,7 +79,7 @@ quarto render tableau-de-bord/index.qmd
 ├── data/raw/                        sources brutes (non versionnées)
 ├── data/clean/                      tables produites (versionnées)
 ├── data/metadata/                   registre des sources, instantané des métadonnées data.gouv
-├── rapport/  tableau-de-bord/       livrables Quarto
+├── rapport/  tableau-de-bord/  site/ livrables Quarto (site/ = page d'accueil)
 ├── docs/cadrage-v2.md               note de cadrage et décisions
 └── archive/                         livrables de la v1, conservés pour l'historique
 ```

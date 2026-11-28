@@ -19,3 +19,6 @@ data/raw/**
 .quarto/
 *_files/
 .ipynb_checkpoints/
+
+# Site construit (publié sur la branche gh-pages)
+_site/
