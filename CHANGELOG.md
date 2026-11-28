@@ -52,6 +52,22 @@ sur l'effectif efficace de Kish. L'harmonisation retrouve les 13 chiffres publi�
   significatives (radio −6 pts, moteurs −5 pts, médias en ligne −9 pts) ne peuvent pas être attribuées à un
   changement de comportement.
 
+### Résultats Q2 (contenu des JT du soir, INA 2000–2020) — `python -m pipeline.run_q2`
+- **Pas d'uniformisation des JT.** La distance thématique moyenne entre les 5 JT (Jensen-Shannon, sur le
+  temps d'antenne) augmente légèrement : 0,19–0,21 en 2000–2002, 0,23–0,27 en 2017–2019
+  (+0,0026 par an, IC [+0,0017 ; +0,0035]). La hausse vient surtout d'Arte ; entre les quatre JT
+  généralistes, elle est faible (+0,0011 par an, IC [0,0000 ; +0,0022]). Même résultat en nombre de sujets.
+- **Les JT les plus proches** : France 2 et France 3 (0,08), France 2 et TF1 (0,09). Arte se distingue de
+  tous les autres (0,38 à 0,42).
+- **Faits divers.** TF1 et France 2 ont des niveaux et des trajectoires très proches : hausse de 2000
+  (2–2,5 % du temps d'antenne) à 2011–2013 (5–5,5 %), creux en 2016–2017 (2–2,6 %), remontée en 2019.
+  Pas de tendance continue sur 2000–2019. M6 en diffuse le plus (jusqu'à 9,5 % en 2011). Nombre de sujets
+  de faits divers : +68 % entre 2003 et 2012, du même ordre que le « +73 % en dix ans » publié en 2013.
+- **Pics d'actualité** (mois où un thème dépasse sa médiane de plus de 4 écarts robustes) : santé en 2020
+  (jusqu'à 76 % du temps d'antenne en avril), international en mars–avril 2003 et septembre 2001,
+  politique au printemps 2017, janvier et novembre 2015, sport en juin–juillet 2006, hommages en 2004,
+  2009, 2017 et 2019. Les attentats de 2015 sont classés par l'INA en « Politique France ».
+
 ### Nouveautés
 - Script reproductible de téléchargement des sources avec registre et empreintes SHA-256
   (`scripts/telecharger_donnees.py`, testé hors ligne dans `tests/`) : réessais en cas de coupure réseau,
@@ -64,6 +80,8 @@ sur l'effectif efficace de Kish. L'harmonisation retrouve les 13 chiffres publi�
 - `pipeline/arcom.py` et `pipeline/run_q4.py` : harmonisation des deux bases Arcom (formats différents),
   proportions pondérées, intervalles de Wilson sur effectif efficace, écarts entre vagues avec correction de
   Holm ; `tests/test_arcom.py` valide le recodage contre les chiffres publiés.
+- `pipeline/run_q2.py` et `tests/test_q2.py` : répartitions thématiques, distance de Jensen-Shannon
+  (contre-calculée à la main dans les tests), faits divers, pics mensuels par écart robuste (MAD).
 - Ajout du baromètre Arcom *Les Français et l'information* (vagues 2023 et 2025) : ce que les Français
   déclarent de leur rapport à l'information.
 

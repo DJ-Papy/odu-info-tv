@@ -1,0 +1,295 @@
+annee,theme,part
+2000,Catastrophes,0.04945
+2000,Culture-loisirs,0.10432
+2000,Economie,0.07800
+2000,Education,0.02204
+2000,Environnement,0.05746
+2000,Faits divers,0.02191
+2000,Histoire-hommages,0.01282
+2000,International,0.17664
+2000,Justice,0.06486
+2000,Politique France,0.07247
+2000,Santé,0.03550
+2000,Sciences et techniques,0.02046
+2000,Société,0.20101
+2000,Sport,0.08307
+2001,Catastrophes,0.05151
+2001,Culture-loisirs,0.08797
+2001,Economie,0.05386
+2001,Education,0.01612
+2001,Environnement,0.03182
+2001,Faits divers,0.02610
+2001,Histoire-hommages,0.01741
+2001,International,0.23966
+2001,Justice,0.07062
+2001,Politique France,0.08383
+2001,Santé,0.03095
+2001,Sciences et techniques,0.02227
+2001,Société,0.21097
+2001,Sport,0.05691
+2002,Catastrophes,0.04330
+2002,Culture-loisirs,0.08839
+2002,Economie,0.06559
+2002,Education,0.02225
+2002,Environnement,0.04538
+2002,Faits divers,0.03621
+2002,Histoire-hommages,0.01292
+2002,International,0.16543
+2002,Justice,0.06405
+2002,Politique France,0.13262
+2002,Santé,0.03133
+2002,Sciences et techniques,0.02184
+2002,Société,0.21040
+2002,Sport,0.06028
+2003,Catastrophes,0.04614
+2003,Culture-loisirs,0.08166
+2003,Economie,0.05528
+2003,Education,0.02716
+2003,Environnement,0.05423
+2003,Faits divers,0.03549
+2003,Histoire-hommages,0.00923
+2003,International,0.26287
+2003,Justice,0.04528
+2003,Politique France,0.05758
+2003,Santé,0.04419
+2003,Sciences et techniques,0.02304
+2003,Société,0.21545
+2003,Sport,0.04241
+2004,Catastrophes,0.05221
+2004,Culture-loisirs,0.06960
+2004,Economie,0.06377
+2004,Education,0.02178
+2004,Environnement,0.02788
+2004,Faits divers,0.04115
+2004,Histoire-hommages,0.03629
+2004,International,0.22513
+2004,Justice,0.06990
+2004,Politique France,0.06894
+2004,Santé,0.04342
+2004,Sciences et techniques,0.02618
+2004,Société,0.19889
+2004,Sport,0.05485
+2005,Catastrophes,0.08536
+2005,Culture-loisirs,0.07867
+2005,Economie,0.06673
+2005,Education,0.02480
+2005,Environnement,0.04206
+2005,Faits divers,0.02839
+2005,Histoire-hommages,0.02710
+2005,International,0.18531
+2005,Justice,0.05143
+2005,Politique France,0.04359
+2005,Santé,0.04982
+2005,Sciences et techniques,0.02493
+2005,Société,0.23626
+2005,Sport,0.05554
+2006,Catastrophes,0.02977
+2006,Culture-loisirs,0.08211
+2006,Economie,0.06739
+2006,Education,0.03095
+2006,Environnement,0.04389
+2006,Faits divers,0.03486
+2006,Histoire-hommages,0.01475
+2006,International,0.16121
+2006,Justice,0.07309
+2006,Politique France,0.06417
+2006,Santé,0.05722
+2006,Sciences et techniques,0.02882
+2006,Société,0.22323
+2006,Sport,0.08855
+2007,Catastrophes,0.03752
+2007,Culture-loisirs,0.08752
+2007,Economie,0.07273
+2007,Education,0.02515
+2007,Environnement,0.05307
+2007,Faits divers,0.03572
+2007,Histoire-hommages,0.01905
+2007,International,0.15312
+2007,Justice,0.06191
+2007,Politique France,0.12347
+2007,Santé,0.03530
+2007,Sciences et techniques,0.02116
+2007,Société,0.20281
+2007,Sport,0.07148
+2008,Catastrophes,0.03693
+2008,Culture-loisirs,0.09679
+2008,Economie,0.12291
+2008,Education,0.02612
+2008,Environnement,0.03476
+2008,Faits divers,0.04533
+2008,Histoire-hommages,0.02070
+2008,International,0.17248
+2008,Justice,0.05598
+2008,Politique France,0.06925
+2008,Santé,0.03937
+2008,Sciences et techniques,0.02046
+2008,Société,0.17446
+2008,Sport,0.08446
+2009,Catastrophes,0.05906
+2009,Culture-loisirs,0.09657
+2009,Economie,0.10326
+2009,Education,0.02451
+2009,Environnement,0.04211
+2009,Faits divers,0.04612
+2009,Histoire-hommages,0.03295
+2009,International,0.15218
+2009,Justice,0.06487
+2009,Politique France,0.04931
+2009,Santé,0.06854
+2009,Sciences et techniques,0.02067
+2009,Société,0.18248
+2009,Sport,0.05737
+2010,Catastrophes,0.09182
+2010,Culture-loisirs,0.13524
+2010,Economie,0.07613
+2010,Education,0.02431
+2010,Environnement,0.04610
+2010,Faits divers,0.03789
+2010,Histoire-hommages,0.01929
+2010,International,0.11710
+2010,Justice,0.05144
+2010,Politique France,0.06730
+2010,Santé,0.03731
+2010,Sciences et techniques,0.01519
+2010,Société,0.20703
+2010,Sport,0.07386
+2011,Catastrophes,0.04387
+2011,Culture-loisirs,0.11492
+2011,Economie,0.09984
+2011,Education,0.02375
+2011,Environnement,0.04836
+2011,Faits divers,0.05250
+2011,Histoire-hommages,0.01681
+2011,International,0.19918
+2011,Justice,0.06987
+2011,Politique France,0.07510
+2011,Santé,0.04116
+2011,Sciences et techniques,0.01620
+2011,Société,0.14916
+2011,Sport,0.04927
+2012,Catastrophes,0.04672
+2012,Culture-loisirs,0.09564
+2012,Economie,0.11870
+2012,Education,0.02613
+2012,Environnement,0.03716
+2012,Faits divers,0.05423
+2012,Histoire-hommages,0.01932
+2012,International,0.12416
+2012,Justice,0.04607
+2012,Politique France,0.13516
+2012,Santé,0.03827
+2012,Sciences et techniques,0.01722
+2012,Société,0.17744
+2012,Sport,0.06379
+2013,Catastrophes,0.05857
+2013,Culture-loisirs,0.10590
+2013,Economie,0.12190
+2013,Education,0.02683
+2013,Environnement,0.03773
+2013,Faits divers,0.05242
+2013,Histoire-hommages,0.02461
+2013,International,0.14481
+2013,Justice,0.04999
+2013,Politique France,0.06845
+2013,Santé,0.03796
+2013,Sciences et techniques,0.01840
+2013,Société,0.20716
+2013,Sport,0.04527
+2014,Catastrophes,0.06773
+2014,Culture-loisirs,0.10069
+2014,Economie,0.10876
+2014,Education,0.02331
+2014,Environnement,0.04509
+2014,Faits divers,0.03701
+2014,Histoire-hommages,0.02848
+2014,International,0.15587
+2014,Justice,0.05394
+2014,Politique France,0.08033
+2014,Santé,0.03920
+2014,Sciences et techniques,0.01946
+2014,Société,0.17726
+2014,Sport,0.06286
+2015,Catastrophes,0.06424
+2015,Culture-loisirs,0.09561
+2015,Economie,0.12188
+2015,Education,0.02197
+2015,Environnement,0.05845
+2015,Faits divers,0.03398
+2015,Histoire-hommages,0.01949
+2015,International,0.14769
+2015,Justice,0.03170
+2015,Politique France,0.15974
+2015,Santé,0.03154
+2015,Sciences et techniques,0.02045
+2015,Société,0.15331
+2015,Sport,0.03995
+2016,Catastrophes,0.04877
+2016,Culture-loisirs,0.09893
+2016,Economie,0.10245
+2016,Education,0.01993
+2016,Environnement,0.03561
+2016,Faits divers,0.02666
+2016,Histoire-hommages,0.02693
+2016,International,0.17121
+2016,Justice,0.03009
+2016,Politique France,0.14606
+2016,Santé,0.02784
+2016,Sciences et techniques,0.02525
+2016,Société,0.16973
+2016,Sport,0.07055
+2017,Catastrophes,0.05305
+2017,Culture-loisirs,0.08855
+2017,Economie,0.11163
+2017,Education,0.02345
+2017,Environnement,0.03969
+2017,Faits divers,0.02934
+2017,Histoire-hommages,0.02706
+2017,International,0.15131
+2017,Justice,0.03241
+2017,Politique France,0.19396
+2017,Santé,0.03228
+2017,Sciences et techniques,0.02577
+2017,Société,0.15311
+2017,Sport,0.03838
+2018,Catastrophes,0.06500
+2018,Culture-loisirs,0.08408
+2018,Economie,0.12487
+2018,Education,0.02358
+2018,Environnement,0.05567
+2018,Faits divers,0.03862
+2018,Histoire-hommages,0.02647
+2018,International,0.13278
+2018,Justice,0.04498
+2018,Politique France,0.08690
+2018,Santé,0.03472
+2018,Sciences et techniques,0.02257
+2018,Société,0.20763
+2018,Sport,0.05214
+2019,Catastrophes,0.06156
+2019,Culture-loisirs,0.08233
+2019,Economie,0.12860
+2019,Education,0.01840
+2019,Environnement,0.07051
+2019,Faits divers,0.04937
+2019,Histoire-hommages,0.02895
+2019,International,0.14164
+2019,Justice,0.03770
+2019,Politique France,0.07846
+2019,Santé,0.03684
+2019,Sciences et techniques,0.02729
+2019,Société,0.21316
+2019,Sport,0.02517
+2020,Catastrophes,0.03537
+2020,Culture-loisirs,0.05462
+2020,Economie,0.13784
+2020,Education,0.02252
+2020,Environnement,0.03978
+2020,Faits divers,0.02145
+2020,Histoire-hommages,0.01873
+2020,International,0.07819
+2020,Justice,0.02107
+2020,Politique France,0.06270
+2020,Santé,0.36156
+2020,Sciences et techniques,0.01778
+2020,Société,0.11364
+2020,Sport,0.01476

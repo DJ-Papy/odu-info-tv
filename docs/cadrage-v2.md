@@ -87,7 +87,11 @@
   - Rendement : les JT sont 1ers chaque année 1998–2025, mais la rupture multiplie leur rendement par 1,87 (jeux ×1,66, fictions ×0,75) : comparaisons à l'intérieur d'un régime uniquement.
   - Indicateur écarté : minutes de JT regardées par jour (durée d'écoute redéfinie en 2011, 2014, 2016, 2018, 2024).
   - Les chaînes d'info continue sont hors du périmètre O&C (liste du CNC) : la « consommation d'information » TV y est donc sous-estimée.
-- Phase 3, Q2 : distance thématique entre chaînes, faits divers, pics d'actualité.
+- Phase 3, Q2 : fait le 28/11/2026 (pipeline/run_q2.py, tables data/clean/q2_*, tests/test_q2.py).
+  - Pas d'uniformisation : distance de Jensen-Shannon moyenne 0,19–0,21 (2000–02) → 0,23–0,27 (2017–19), +0,0026/an (IC [0,0017 ; 0,0035]) ; surtout Arte ; entre généralistes +0,0011/an (IC [0 ; 0,0022]).
+  - Paires les plus proches : France 2–France 3 (0,08), France 2–TF1 (0,09) ; Arte à part (0,38–0,42).
+  - Faits divers : TF1 ≈ France 2 ; hausse 2000 → 2011–13 (2–2,5 % → 5–5,5 %), creux 2016–17, remontée 2019 ; pas de tendance continue ; M6 au plus haut (9,5 % en 2011). Sujets +68 % 2003→2012 (cohérent avec le +73 % publié en 2013).
+  - Pics : santé 2020 (76 % en avril), international mars–avril 2003 et sept. 2001, politique printemps 2017 et janv./nov. 2015 (attentats classés « Politique France » par l'INA), sport juin–juil. 2006, hommages 2004, 2009, 2017, 2019.
 - Phase 4, Q4 : fait le 28/11/2026 (pipeline/arcom.py, run_q4.py, tables data/clean/q4_*, 16 tests de validation contre les chiffres publiés par l'Arcom, tous retrouvés à ±1 pt).
   - TV = 1er mode quotidien (66 % → 63 %, non significatif) et 1er mode préféré (39 %, stable). TV/radio/presse préférés par 61,5 % aux deux vagues.
   - Fracture d'âge 2025 (quotidien) : TV 43 % chez les 15–24 ans contre 78 % chez les 65+ ; réseaux sociaux 66–70 % contre 20 %. Croisement vers 35–49 ans.
