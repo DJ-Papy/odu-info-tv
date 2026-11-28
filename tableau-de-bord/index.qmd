@@ -1,15 +1,15 @@
 ---
 title: "Les JT tiennent, l'accès à l'information se dédouble"
-author: "Florian Privat — projet personnel"
+author: "Florian Privat (projet personnel)"
 lang: fr
 format:
   dashboard:
     embed-resources: true
-    theme: cosmo
+    theme: [default, ../style/theme.scss, ../style/tableau.scss]
+    include-in-header: ../style/polices.html
     nav-buttons:
       - icon: github
         href: https://github.com/DJ-Papy/odu-info-tv
-    mainfont: 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'
     html-math-method: plain
 execute:
   echo: false
@@ -34,26 +34,26 @@ C = calculer()
 
 ```{python}
 #| content: valuebox
-#| title: "Part des JT dans l'offre, 1998 → 2010, à périmètre constant"
-dict(icon="tv", color="primary", value=f"{fr(C['offre_2010'] - C['offre_1998'])} pt")
+#| title: "Part des JT dans l'offre, 1998–2010, à périmètre constant"
+dict(value=f"{fr(C['offre_2010'] - C['offre_1998'])} pt")
 ```
 
 ```{python}
 #| content: valuebox
 #| title: "Minutes de sujets par jour, 5 JT du soir, 2017–2019 (112 en 2000–2002)"
-dict(icon="stopwatch", color="info", value=f"{fr(C['ina_min_fin'], 0)} min")
+dict(value=f"{fr(C['ina_min_fin'], 0)} min")
 ```
 
 ```{python}
 #| content: valuebox
 #| title: "S'informent chaque jour par la télévision (2025)"
-dict(icon="people", color="success", value=pc(C["tv_q_2025"]))
+dict(value=pc(C["tv_q_2025"]))
 ```
 
 ```{python}
 #| content: valuebox
 #| title: "15–24 ans : réseaux sociaux, plateformes ou IA comme moyen préféré (2025)"
-dict(icon="phone", color="warning", value=pc(C["pref_rs_1524_2025"]))
+dict(value=pc(C["pref_rs_1524_2025"]))
 ```
 
 ## Row

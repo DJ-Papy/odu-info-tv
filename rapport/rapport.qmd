@@ -1,7 +1,7 @@
 ---
 title: "Les JT tiennent, l'accès à l'information se dédouble"
 subtitle: "Offre, audience et usages déclarés de l'information télévisée en France (1998–2025)"
-author: "Florian Privat — projet personnel"
+author: "Florian Privat (projet personnel)"
 date: 2026-11-28
 lang: fr
 format:
@@ -10,11 +10,11 @@ format:
     toc: true
     toc-title: "Sommaire"
     number-sections: true
-    theme: cosmo
-    fontsize: 1rem
+    theme: [default, ../style/theme.scss]
+    include-in-header: ../style/polices.html
+    title-block-banner: true
     fig-responsive: true
     html-math-method: plain
-    mainfont: 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'
 execute:
   echo: false
   warning: false

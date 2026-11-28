@@ -80,6 +80,7 @@ Le site est publié depuis la branche `gh-pages`, qui ne contient que le contenu
 ├── data/clean/                      tables produites (versionnées)
 ├── data/metadata/                   registre des sources, instantané des métadonnées data.gouv
 ├── rapport/  tableau-de-bord/  site/ livrables Quarto (site/ = page d'accueil)
+├── style/                         thème commun et polices intégrées (SIL OFL)
 ├── docs/cadrage-v2.md               note de cadrage et décisions
 └── archive/                         livrables de la v1, conservés pour l'historique
 ```

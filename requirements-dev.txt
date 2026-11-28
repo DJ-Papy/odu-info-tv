@@ -4,3 +4,4 @@ quarto-cli>=1.6
 ipykernel>=6.0
 nbclient>=0.8
 nbformat>=5.9
+kaleido  # figure statique de la page d'accueil

@@ -77,6 +77,12 @@ sur l'effectif efficace de Kish. L'harmonisation retrouve les 13 chiffres publi�
   `pipeline/figures.py`.
 - Livrables de la v1 (dashboard Dash, guide, rapport Word, présentation) déplacés dans `archive/v1/`.
 - README réécrit pour la v2.
+- Mise en forme commune aux trois pages (`style/theme.scss`, `style/tableau.scss`) : bandeau-titre façon
+  synthé de JT, polices Archivo et Source Serif 4 intégrées aux fichiers (licence SIL OFL), couleurs
+  alignées sur les graphiques. Corrige un bug d'affichage : avec le thème Cosmo, l'import de police Google
+  privé de son point-virgule annulait toutes les variables du thème (texte en Times New Roman, noir).
+- Graphique de rendement : une étiquette par genre (celle des JT était masquée) ; note du graphique par âge
+  placée en pixels sous l'axe.
 - Publication séparée de la v2 sur GitHub Pages (`site/index.qmd`, `scripts/construire_site.py`, branche
   `gh-pages`), distincte des publications de la v1 (Hugging Face, data.gouv.fr).
 

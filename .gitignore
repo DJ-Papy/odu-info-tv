@@ -22,3 +22,4 @@ data/raw/**
 
 # Site construit (publié sur la branche gh-pages)
 _site/
+style/polices.html

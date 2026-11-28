@@ -1,0 +1,164 @@
+/* Thème commun au site, au rapport et au tableau de bord.
+ *
+ * Idée directrice : le « synthé » des journaux télévisés (bandeau sombre, onglet jaune, bandeau
+ * secondaire clair). Il n'apparaît qu'une fois par page, sur le titre ; tout le reste reste sobre.
+ * Les couleurs reprennent la palette des graphiques (pipeline/figures.py).
+ * Polices : Archivo (titres, interface, chiffres) et Source Serif 4 (texte courant), intégrées au
+ * fichier HTML par style/polices.html (généré par scripts/construire_site.py).
+ */
+
+/*-- scss:defaults --*/
+$encre: #172036 !default;        // bandeau, titres
+$bleu-donnees: #2a78d6 !default; // = BLEU des graphiques
+$jaune-bandeau: #eda100 !default; // = JAUNE des graphiques, onglet du bandeau seulement
+$fond-doux: #f1f3f6 !default;
+$texte: #22252b !default;
+$texte-secondaire: #5b6170 !default;
+$filet: #d9dde4 !default;
+
+$police-titres: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !default;
+$police-texte: "Source Serif 4", Georgia, "Times New Roman", serif !default;
+
+$font-size-root: 18px !default;
+$font-family-sans-serif: $police-titres !default;
+$font-family-base: $police-texte !default;
+$headings-font-family: $police-titres !default;
+$headings-font-weight: 700 !default;
+$headings-color: $encre !default;
+$line-height-base: 1.6 !default;
+$body-color: $texte !default;
+$body-bg: #ffffff !default;
+$primary: $bleu-donnees !default;
+$link-color: #1f5fae !default;  // contraste 6,3:1 sur blanc
+$border-color: $filet !default;
+$code-color: $encre !default;
+$code-bg: $fond-doux !default;
+$navbar-bg: $encre !default;
+$navbar-fg: #ffffff !default;
+$navbar-hl: #ffffff !default;
+
+/*-- scss:rules --*/
+:root {
+  --encre: #{$encre};
+  --jaune-bandeau: #{$jaune-bandeau};
+}
+
+/* Le bandeau-titre, façon synthé de JT */
+.quarto-title-banner {
+  background: $encre;
+  color: #fff;
+  padding: 2.6rem 0 0;
+  margin-bottom: 2.6rem;
+  overflow: visible;
+
+  .quarto-title .title {
+    font-family: $police-titres;
+    font-stretch: 72%;
+    font-weight: 760;
+    font-size: clamp(2.1rem, 5.2vw, 3.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.005em;
+    color: #fff;
+    border-left: 0.3em solid $jaune-bandeau;
+    padding-left: 0.42em;
+    margin: 0;
+    max-width: 22ch;
+  }
+
+  .quarto-title .subtitle {
+    display: inline-block;
+    font-family: $police-titres;
+    font-stretch: 100%;
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.35;
+    color: $encre;
+    background: #fff;
+    border: 2px solid $encre;
+    padding: 0.45em 0.8em;
+    margin: 1.3rem 0 0;
+    transform: translateY(50%);  // le bandeau secondaire chevauche le bord du bandeau principal
+  }
+}
+
+/* Auteur et date : une ligne discrète, sans étiquettes en capitales */
+.quarto-title-meta {
+  font-family: $police-titres;
+  font-size: 0.85rem;
+  color: $texte-secondaire;
+  display: flex !important;
+  gap: 1.2em;
+  margin-top: 0.4rem;
+
+  .quarto-title-meta-heading { display: none; }
+  .quarto-title-meta-contents p { margin: 0; }
+}
+
+/* Texte courant */
+body { font-feature-settings: "kern", "liga"; }
+h2, h3, h4 { letter-spacing: -0.003em; }
+h2 { border-bottom: none !important; font-size: 1.55rem; margin-top: 2.6rem; }
+h3 { font-size: 1.2rem; margin-top: 1.8rem; }
+.header-section-number { color: $texte-secondaire; font-weight: 500; margin-right: 0.15em; }
+a { text-underline-offset: 0.16em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+strong { font-weight: 650; }
+small, .small { font-family: $police-titres; color: $texte-secondaire; }
+
+/* Tableaux : chiffres alignés */
+.table, table {
+  font-family: $police-titres;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+  thead th { border-bottom: 2px solid $encre !important; color: $encre; font-weight: 650; }
+  td, th { border-color: $filet; }
+}
+
+/* Encadrés, légendes, sommaire */
+.callout {
+  border-left-color: $encre !important;
+  background: $fond-doux;
+  font-size: 0.95rem;
+}
+figcaption, .figure-caption, .panel-caption, caption {
+  font-family: $police-titres;
+  font-size: 0.85rem;
+  color: $texte-secondaire;
+}
+#TOC, nav#TOC, .sidebar nav[role="doc-toc"] {
+  font-family: $police-titres;
+  font-size: 0.85rem;
+  .nav-link.active, a.active { color: $encre; font-weight: 650; border-left-color: $encre !important; }
+}
+#toc-title { font-weight: 650; color: $encre; }
+
+/* Liens principaux de la page d'accueil */
+.boutons { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 2.2rem 0 2.8rem; }
+a.bouton {
+  font-family: $police-titres;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  padding: 0.65em 1.15em;
+  border: 2px solid $encre;
+  color: $encre;
+  background: #fff;
+}
+a.bouton:hover { background: $fond-doux; }
+a.bouton.principal { background: $encre; color: #fff; }
+a.bouton.principal:hover { background: lighten($encre, 10%); }
+a:focus-visible, .nav-link:focus-visible {
+  outline: 3px solid $jaune-bandeau;
+  outline-offset: 2px;
+}
+
+/* Chapeau et figure de la page d'accueil */
+.chapeau { font-size: 1.2rem; line-height: 1.55; color: $texte; max-width: 36em; }
+.figure-accueil { margin: 2.4rem 0 0.4rem; }
+.titre-figure { font-family: $police-titres; font-weight: 650; font-size: 1.05rem; color: $encre; margin: 2.4rem 0 0; }
+.figure-accueil svg { width: 100%; height: auto; display: block; }
+.source-figure { font-family: $police-titres; font-size: 0.8rem; color: $texte-secondaire; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

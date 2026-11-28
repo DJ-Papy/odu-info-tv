@@ -19,12 +19,12 @@ LIBELLES_MODES = {
 }
 
 pio.templates["odu"] = go.layout.Template(layout=go.Layout(
-    font=dict(family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif", size=13, color="#1f1f1f"),
+    font=dict(family="Archivo, system-ui, -apple-system, Segoe UI, Roboto, sans-serif", size=13, color="#22252b"),
     paper_bgcolor="white", plot_bgcolor="white", separators=", ",
     xaxis=dict(showgrid=False, linecolor="#c3c2b7", ticks="outside", tickcolor="#c3c2b7"),
     yaxis=dict(gridcolor="#e9e8e2", zeroline=False),
     legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
-    margin=dict(l=65, r=20, t=40, b=45), hoverlabel=dict(font_size=12),
+    margin=dict(l=65, r=20, t=40, b=45), hoverlabel=dict(font_size=12, font_family="Archivo, system-ui, sans-serif"),
 ))
 pio.templates.default = "odu"
 pio.renderers["notebook"].config = {"displayModeBar": False, "responsive": True}
@@ -91,7 +91,10 @@ def rendement_genres(annee: int = 2025) -> go.Figure:
                            hovertemplate="%{y} : %{x:.2f}<extra></extra>"))
     fig.add_vline(x=1, line=dict(color=GRIS, dash="dot"))
     fig.update_layout(height=380, xaxis_title=f"part de l'écoute ÷ part de l'offre ({annee})",
-                      margin=dict(l=200), yaxis=dict(automargin=True))
+                      margin=dict(l=200, t=20, b=60),
+                      yaxis=dict(automargin=True, dtick=1, tickfont=dict(size=11),  # une étiquette par genre
+                                 tickmode="array", tickvals=list(r.genre),
+                                 ticktext=[f"<b>{g}</b>" if g == "journaux télévisés" else g for g in r.genre]))
     return legende_fixe(fig)
 
 
@@ -168,8 +171,8 @@ def q4_par_age() -> go.Figure:
     fig.update_yaxes(title="%", range=[0, 100])
     fig.update_xaxes(title="âge")
     fig.add_annotation(text="* parmi les personnes intéressées par l'information générale (87 %)",
-                       xref="paper", yref="paper", x=0, y=-0.32, showarrow=False, font=dict(size=11, color=GRIS),
-                       xanchor="left")
+                       xref="paper", yref="paper", x=0.5, y=0, yshift=-68, showarrow=False,
+                       font=dict(size=11, color=GRIS), xanchor="center", yanchor="top")
     fig.update_layout(height=450, margin=dict(b=105))
     return legende_fixe(fig)
 
