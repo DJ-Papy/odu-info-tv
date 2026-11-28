@@ -88,5 +88,11 @@
   - Indicateur écarté : minutes de JT regardées par jour (durée d'écoute redéfinie en 2011, 2014, 2016, 2018, 2024).
   - Les chaînes d'info continue sont hors du périmètre O&C (liste du CNC) : la « consommation d'information » TV y est donc sous-estimée.
 - Phase 3, Q2 : distance thématique entre chaînes, faits divers, pics d'actualité.
-- Phase 4, Q4 : baromètre Arcom 2023 et 2025, pondéré, IC à 95 %, comparabilité des questions.
+- Phase 4, Q4 : fait le 28/11/2026 (pipeline/arcom.py, run_q4.py, tables data/clean/q4_*, 16 tests de validation contre les chiffres publiés par l'Arcom, tous retrouvés à ±1 pt).
+  - TV = 1er mode quotidien (66 % → 63 %, non significatif) et 1er mode préféré (39 %, stable). TV/radio/presse préférés par 61,5 % aux deux vagues.
+  - Fracture d'âge 2025 (quotidien) : TV 43 % chez les 15–24 ans contre 78 % chez les 65+ ; réseaux sociaux 66–70 % contre 20 %. Croisement vers 35–49 ans.
+  - Mode préféré 15–24 : réseaux/plateformes/IA 45 % → 54 % (non significatif à 5 %) ; 25–34 : 28 % → 39 % (significatif avant correction).
+  - JT (base intéressés, 87–88 %) : au moins un JT national 78 % → 75 % ; 15–24 : 66 % → 68 % (stable).
+  - Limites : saison du terrain (hiver contre été), institut, redressement (vote présidentiel en 2023 seulement), « mode principal » → « mode préféré », ajout de l'IA ; en 2023, modes en ligne non posés au téléphone (comptés comme non-usage, comme l'Arcom). Âges communs aux deux vagues : 15–24, 25–34, 35+ seulement.
+  - Constat provisoire pour la problématique : les JT tiennent dans l'offre, l'audience et les déclarations ; la vraie fracture est générationnelle.
 - Phase 5 : synthèse, titre final, publication (v2 de la réutilisation + jeux de données), tag v1 / v2 et CHANGELOG.

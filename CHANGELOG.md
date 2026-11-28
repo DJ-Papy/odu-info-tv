@@ -36,6 +36,22 @@ Refonte de la méthode après relecture critique de la v1.
 - **Indicateur écarté :** les minutes de JT regardées par jour (part × durée d'écoute), car la durée d'écoute
   change de définition en 2011, 2014, 2016, 2018 et 2024.
 
+### Résultats Q4 (ce que les Français déclarent) — `python -m pipeline.run_q4`
+Baromètre Arcom, vagues nov.–déc. 2023 (n = 3 346) et juin–juil. 2025 (n = 3 377), pondérées, IC à 95 %
+sur l'effectif efficace de Kish. L'harmonisation retrouve les 13 chiffres publiés par l'Arcom à ±1 pt.
+- **La télévision reste le premier mode d'information** : 66 % s'informent par elle chaque jour en 2023,
+  63 % en 2025 (écart non significatif) ; c'est aussi le mode préféré le plus cité (39 %, stable).
+- **Fracture d'âge nette** (2025, chaque jour) : télévision 43 % chez les 15–24 ans contre 78 % chez les
+  65 ans et plus ; réseaux sociaux 66–70 % chez les 15–24 ans contre 20 %.
+- **Mode préféré des 15–24 ans** : réseaux sociaux, plateformes ou IA pour 54 % en 2025 (45 % en 2023,
+  écart non significatif à 5 %) ; TV, radio ou presse pour 26 %.
+- **JT** (base : intéressés par l'information générale, 87–88 %) : 75 % regardent régulièrement au moins un
+  JT national en 2025 (78 % en 2023) ; 68 % chez les 15–24 ans, stable.
+- **Comparabilité limitée entre vagues** : terrain d'hiver contre terrain d'été, institut et variables de
+  redressement différents, question « mode principal » devenue « mode préféré », ajout de l'IA. Les baisses
+  significatives (radio −6 pts, moteurs −5 pts, médias en ligne −9 pts) ne peuvent pas être attribuées à un
+  changement de comportement.
+
 ### Nouveautés
 - Script reproductible de téléchargement des sources avec registre et empreintes SHA-256
   (`scripts/telecharger_donnees.py`, testé hors ligne dans `tests/`) : réessais en cas de coupure réseau,
@@ -45,6 +61,9 @@ Refonte de la méthode après relecture critique de la v1.
   périmètre, signalement des valeurs arrondies), indicateurs et tables `data/clean/*.csv`.
 - `tests/test_pipeline.py` : contrôles de qualité (années, genres, totaux à 100 %) et contre-vérification
   indépendante (relecture openpyxl du fichier CNC, recalcul pandas des volumes INA).
+- `pipeline/arcom.py` et `pipeline/run_q4.py` : harmonisation des deux bases Arcom (formats différents),
+  proportions pondérées, intervalles de Wilson sur effectif efficace, écarts entre vagues avec correction de
+  Holm ; `tests/test_arcom.py` valide le recodage contre les chiffres publiés.
 - Ajout du baromètre Arcom *Les Français et l'information* (vagues 2023 et 2025) : ce que les Français
   déclarent de leur rapport à l'information.
 
