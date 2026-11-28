@@ -1,0 +1,11 @@
+chaine_a,chaine_b,distance_js
+France 2,France 3,0.07583
+France 2,TF1,0.08585
+France 3,TF1,0.10562
+M6,TF1,0.11637
+France 3,M6,0.13128
+France 2,M6,0.13484
+Arte,France 2,0.37491
+Arte,France 3,0.37999
+Arte,TF1,0.40285
+Arte,M6,0.42240

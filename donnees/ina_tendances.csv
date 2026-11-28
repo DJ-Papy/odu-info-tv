@@ -1,0 +1,3 @@
+serie,periode,n,pente,ic95_bas,ic95_haut
+minutes_par_jour_5_jt,2000-2019,20,0.5876,0.1144,1.0609
+sujets_par_jour_5_jt,2000-2019,20,-0.2782,-0.6246,0.0682
