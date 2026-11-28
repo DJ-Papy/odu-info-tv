@@ -99,4 +99,6 @@
   - JT (base intéressés, 87–88 %) : au moins un JT national 78 % → 75 % ; 15–24 : 66 % → 68 % (stable).
   - Limites : saison du terrain (hiver contre été), institut, redressement (vote présidentiel en 2023 seulement), « mode principal » → « mode préféré », ajout de l'IA ; en 2023, modes en ligne non posés au téléphone (comptés comme non-usage, comme l'Arcom). Âges communs aux deux vagues : 15–24, 25–34, 35+ seulement.
   - Constat provisoire pour la problématique : les JT tiennent dans l'offre, l'audience et les déclarations ; la vraie fracture est générationnelle.
-- Phase 5 : synthèse, titre final, publication (v2 de la réutilisation + jeux de données), tag v1 / v2 et CHANGELOG.
+- Phase 5 : livrables faits le 28/11/2026 sur la branche v2 : rapport (rapport/rapport.qmd → HTML) et tableau de bord (tableau-de-bord/index.qmd → HTML, 5 pages), README réécrit, livrables v1 archivés (archive/v1/), 35 tests.
+  - Titre proposé (à valider) : « Les JT tiennent, l'accès à l'information se dédouble — Offre, audience et usages déclarés de l'information télévisée en France (1998–2025) ».
+  - Reste à faire : validation du titre et relecture par Florian ; tag v1.0 et fusion de v1-avertissements (côté Florian) ; fusion de v2 dans master ; mise à jour de la page Hugging Face et de la réutilisation data.gouv ; publication éventuelle des tables data/clean/ en jeu de données.
