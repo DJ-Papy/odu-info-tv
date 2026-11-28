@@ -1,0 +1,202 @@
+---
+title: "Les JT tiennent, l'accès à l'information se dédouble"
+author: "Florian Privat — Open Data University S4"
+lang: fr
+format:
+  dashboard:
+    embed-resources: true
+    theme: cosmo
+    nav-buttons:
+      - icon: github
+        href: https://github.com/DJ-Papy/odu-info-tv
+    mainfont: 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'
+    html-math-method: plain
+execute:
+  echo: false
+  warning: false
+---
+
+```{python}
+#| include: false
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path.cwd().parent))
+import plotly.io as pio
+pio.renderers.default = "notebook"
+from IPython.display import Markdown
+from pipeline import figures as F
+from pipeline.chiffres import calculer, fr, pc, mmss
+C = calculer()
+```
+
+# Synthèse
+
+## Row {height=24%}
+
+```{python}
+#| content: valuebox
+#| title: "Part des JT dans l'offre, 1998 → 2010, à périmètre constant"
+dict(icon="tv", color="primary", value=f"{fr(C['offre_2010'] - C['offre_1998'])} pt")
+```
+
+```{python}
+#| content: valuebox
+#| title: "Minutes de sujets par jour, 5 JT du soir, 2017–2019 (112 en 2000–2002)"
+dict(icon="stopwatch", color="info", value=f"{fr(C['ina_min_fin'], 0)} min")
+```
+
+```{python}
+#| content: valuebox
+#| title: "S'informent chaque jour par la télévision (2025)"
+dict(icon="people", color="success", value=pc(C["tv_q_2025"]))
+```
+
+```{python}
+#| content: valuebox
+#| title: "15–24 ans : réseaux sociaux, plateformes ou IA comme moyen préféré (2025)"
+dict(icon="phone", color="warning", value=pc(C["pref_rs_1524_2025"]))
+```
+
+## Row
+
+### Column {width=40%}
+
+::: {.card title="En bref"}
+**Les JT n'ont pas perdu leur place.** La « division par deux » de leur part dans l'offre, mise en avant
+par la première version du projet, vient d'un changement du nombre de chaînes mesurées en 2011. À périmètre
+comparable, leur place est stable ; les JT du soir diffusent même un peu plus de minutes de sujets
+qu'en 2000.
+
+**Ils restent regardés.** C'est le genre qui capte le plus d'audience par heure diffusée, et trois quarts
+des Français intéressés par l'information regardent régulièrement un JT national.
+
+**Ils ne s'uniformisent pas.** Leurs thèmes se ressemblent un peu moins qu'en 2000.
+
+**Ce qui change, c'est l'accès selon l'âge** : la télévision pour les plus âgés, les réseaux sociaux pour
+les moins de 35 ans.
+
+*Sources : CNC, INA, Arcom (données ouvertes, data.gouv.fr). Méthode et limites : onglet « Données et méthode ».*
+:::
+
+### Column {width=60%}
+
+```{python}
+#| title: "S'informer selon l'âge (Arcom, 2025)"
+F.q4_par_age()
+```
+
+# Offre et audience
+
+## Row
+
+```{python}
+#| title: "Part des JT dans l'offre et dans l'écoute (CNC) — deux périmètres à ne pas comparer"
+F.offre_conso_jt()
+```
+
+```{python}
+#| title: "Minutes de sujets par jour dans les JT du soir (INA)"
+F.minutes_ina()
+```
+
+## Row
+
+### Column {width=55%}
+
+```{python}
+#| title: "Rendement d'audience par genre (2025) : part de l'écoute ÷ part de l'offre"
+F.rendement_genres()
+```
+
+### Column {width=45%}
+
+::: {.card title="Comment lire"}
+- **Ligne pointillée verticale** : en 2011, la mesure passe de 6 chaînes à toute la TNT gratuite. Les parts
+  avant et après ne sont pas comparables.
+- **Ronds vides** : valeurs publiées arrondies à l'unité par le CNC (2018–2023).
+- **Rendement > 1** : le genre attire plus d'écoute que de temps d'antenne, souvent parce qu'il passe aux
+  heures de forte audience. Ce n'est pas une « demande insatisfaite ».
+- Les chaînes d'information en continu ne font pas partie du périmètre du CNC.
+:::
+
+# Contenu des JT
+
+## Row
+
+```{python}
+#| title: "Part de chaque thème dans le temps d'antenne des JT du soir (INA, 5 chaînes)"
+F.themes_heatmap()
+```
+
+## Row
+
+```{python}
+#| title: "Écart thématique entre JT (0 = même répartition des thèmes)"
+F.distance_chaines()
+```
+
+```{python}
+#| title: "Faits divers : part du temps d'antenne"
+F.faits_divers()
+```
+
+```{python}
+#| title: "Principaux pics d'actualité"
+Markdown(F.pics().to_markdown(index=False))
+```
+
+# Usages déclarés
+
+## Row
+
+```{python}
+#| title: "S'informer chaque jour par… (Arcom) — losange : écart 2023-2025 significatif"
+F.q4_modes_vagues()
+```
+
+```{python}
+#| title: "Moyen d'information préféré selon l'âge (Arcom, 2025)"
+F.q4_prefere_age()
+```
+
+## Row {height=28%}
+
+::: {.card title="Précautions de lecture"}
+Les deux vagues ne sont pas parfaitement comparables : terrain d'hiver en 2023, d'été en 2025 ; changement
+d'institut et de variables de redressement ; « mode principal » devenu « mode préféré » ; ajout de l'IA.
+Une baisse entre les deux vagues ne prouve donc pas un changement de comportement. Tous les pourcentages
+sont pondérés ; les intervalles de confiance tiennent compte de la pondération.
+:::
+
+# Données et méthode
+
+## Row
+
+::: {.card title="Sources (données ouvertes, data.gouv.fr)"}
+| Jeu de données | Producteur | Période | Licence |
+|---|---|---|---|
+| Audience de la télévision (onglet O&C) | CNC | 1998–2025 | Licence Ouverte |
+| Classement thématique des sujets de JT | INA | 2000–2020 | Licence Ouverte |
+| Les Français et l'information – Baromètre | Arcom | 2023, 2025 | Licence Ouverte v2 |
+
+Les fichiers sont téléchargés par `scripts/telecharger_donnees.py`, qui enregistre leur licence, leurs
+dates et une empreinte SHA-256. Les tables de résultats sont dans `data/clean/`.
+:::
+
+::: {.card title="Méthode"}
+- Séries CNC découpées aux ruptures de périmètre ; tendances par régression, avec intervalle de confiance
+  à 95 % et test de sensibilité aux arrondis.
+- Volumes INA en minutes, insensibles au nombre de chaînes mesurées.
+- Ressemblance entre JT : distance de Jensen-Shannon ; pics : écart à la médiane de plus de 4 écarts robustes.
+- Sondage Arcom : deux bases harmonisées, proportions pondérées, intervalles sur effectif efficace,
+  écarts testés avec correction de Holm.
+- 34 tests automatiques ; le recodage Arcom retrouve les 13 chiffres publiés par l'Arcom à 1 point près.
+:::
+
+::: {.card title="Limites"}
+- Chaînes d'information en continu hors périmètre CNC ; données INA arrêtées en 2020.
+- Valeurs CNC arrondies à l'unité en 2018–2023.
+- Les données mesurent des quantités et des thèmes, pas la qualité du traitement de l'information.
+- Aucune relation de cause à effet n'est établie entre les séries.
+
+Rapport complet et code : [github.com/DJ-Papy/odu-info-tv](https://github.com/DJ-Papy/odu-info-tv)
+:::

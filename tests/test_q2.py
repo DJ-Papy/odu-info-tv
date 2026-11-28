@@ -53,3 +53,11 @@ def test_faits_divers_2003_2012_ordre_de_grandeur(an):
     """Le Monde (2013), d'après l'INA : faits divers +73 % en dix ans. On retrouve un ordre de grandeur proche."""
     s = an.query("theme == 'Faits divers'").groupby("annee").sujets.sum()
     assert 1.5 < s[2012] / s[2003] < 1.9
+
+
+def test_chiffres_ecrits_en_dur_dans_le_tableau_de_bord():
+    """Les titres des indicateurs du tableau de bord ne peuvent pas être calculés : on vérifie qu'ils
+    restent cohérents avec les données."""
+    from pipeline.chiffres import calculer
+    C = calculer()
+    assert round(C["ina_min_debut"]) == 112

@@ -68,6 +68,15 @@ sur l'effectif efficace de Kish. L'harmonisation retrouve les 13 chiffres publi�
   politique au printemps 2017, janvier et novembre 2015, sport en juin–juillet 2006, hommages en 2004,
   2009, 2017 et 2019. Les attentats de 2015 sont classés par l'INA en « Politique France ».
 
+### Livrables v2
+- `rapport/rapport.qmd` → `rapport.html` : rapport court (problématique, données, méthode, résultats Q1–Q4,
+  limites, recommandations, reproductibilité).
+- `tableau-de-bord/index.qmd` → `index.html` : tableau de bord statique en 5 pages.
+- Tous les chiffres cités sont lus dans `data/clean/` (`pipeline/chiffres.py`) ; figures communes dans
+  `pipeline/figures.py`.
+- Livrables de la v1 (dashboard Dash, guide, rapport Word, présentation) déplacés dans `archive/v1/`.
+- README réécrit pour la v2.
+
 ### Nouveautés
 - Script reproductible de téléchargement des sources avec registre et empreintes SHA-256
   (`scripts/telecharger_donnees.py`, testé hors ligne dans `tests/`) : réessais en cas de coupure réseau,

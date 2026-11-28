@@ -14,3 +14,8 @@ data/raw/**
 !data/raw/.gitkeep
 !data/raw/README.md
 *.log
+
+# Quarto
+.quarto/
+*_files/
+.ipynb_checkpoints/
