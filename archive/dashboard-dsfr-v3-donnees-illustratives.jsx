@@ -1,3 +1,8 @@
+// ⚠️ ARCHIVE — NE PAS RÉUTILISER
+// Ce prototype repose sur des données ILLUSTRATIVES (fictives), pas sur les sources INA/CNC.
+// Exemples : consommation JT croissante 9,1→12,8 %, redevance en hausse jusqu'en 2024 (supprimée en 2022).
+// Il n'a pas servi à la page publiée. Conservé uniquement pour l'historique du projet. Voir archive/README.md.
+
 import { useState } from "react";
 
 // ══════════════════════════════════════════════════════════════
