@@ -1,6 +1,6 @@
 ---
-title: "Les JT tiennent, l'accès à l'information se dédouble"
-subtitle: "Offre, audience et usages déclarés de l'information télévisée en France, 1998–2025"
+title: "Les JT ont-ils perdu leur place ?"
+subtitle: "Données du CNC, de l'INA et de l'Arcom, de 1998 à 2025"
 author: "Florian Privat (projet personnel)"
 date: 2026-11-28
 lang: fr
@@ -28,9 +28,9 @@ C = calculer()
 ```
 
 ::: {.chapeau}
-Les journaux télévisés ont-ils perdu leur place ? À périmètre de mesure constant, non : leur part dans les
-programmes et dans l'écoute tient depuis vingt-cinq ans. Ce qui change, c'est l'âge de ceux qui
-s'informent par la télévision chaque jour.
+À périmètre de mesure constant, la part des journaux télévisés dans les programmes et dans l'écoute n'a
+pas baissé depuis 1998. En revanche, les moins de 35 ans s'informent beaucoup moins par la télévision
+que leurs aînés.
 :::
 
 ::: {.titre-figure}
@@ -41,7 +41,10 @@ S'informer selon l'âge, en 2025
 ```{python}
 fig = F.q4_par_age()
 fig.update_layout(margin=dict(t=30))
-HTML(fig.to_image(format="svg", width=760, height=440).decode())
+large = fig.to_image(format="svg", width=760, height=440).decode()
+fig.update_layout(margin=dict(l=45, r=10, t=70), legend=dict(y=1.18))
+etroit = fig.to_image(format="svg", width=380, height=460).decode()  # version pour téléphone
+HTML(f'<div class="fig-large">{large}</div><div class="fig-etroite">{etroit}</div>')
 ```
 :::
 

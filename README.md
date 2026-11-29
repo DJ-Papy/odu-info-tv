@@ -1,6 +1,6 @@
-# Les JT tiennent, l'accès à l'information se dédouble
+# Les JT ont-ils perdu leur place ?
 
-**Offre, audience et usages déclarés de l'information télévisée en France (1998–2025)**
+**Données du CNC, de l'INA et de l'Arcom, de 1998 à 2025**
 Projet personnel. Il prolonge un travail réalisé en 2026 pour le défi « Les Françaises et Français face à
 l'information » de l'Open Data University (saison 4, data.gouv.fr), dont la v1 était le livrable.
 
@@ -94,8 +94,7 @@ en 2011, et élargit l'analyse au contenu des JT et aux usages déclarés. Le d�
 
 ## Citer ce projet
 
-> Privat, F. (2026). *Les JT tiennent, l'accès à l'information se dédouble. Offre, audience et usages
-> déclarés de l'information télévisée en France (1998–2025).* Projet personnel.
+> Privat, F. (2026). *Les JT ont-ils perdu leur place ? Données du CNC, de l'INA et de l'Arcom, de 1998 à 2025.* Projet personnel.
 > https://github.com/DJ-Papy/odu-info-tv
 
 Données : CNC, INA, Arcom, via data.gouv.fr. Outils : Python (pandas, DuckDB, SciPy, Plotly), Quarto, pytest.

@@ -12,14 +12,13 @@ $line-height-base: 1.5;
 
   .navbar {
     background: $encre !important;
-    border-bottom: 4px solid $jaune-bandeau;
   }
   .navbar-title {
     font-stretch: 72%;
     font-weight: 740;
     font-size: 1.4rem;
     letter-spacing: -0.005em;
-    border-left: 0.28em solid $jaune-bandeau;
+    border-left: 0.28em solid $rouge-bandeau;
     padding-left: 0.4em;
   }
   .navbar-logo { display: none; }
@@ -28,7 +27,7 @@ $line-height-base: 1.5;
     font-weight: 500;
   }
   .navbar .nav-link.active, .navbar .nav-link:hover { color: #fff !important; }
-  .navbar .nav-link.active { box-shadow: inset 0 -3px 0 $jaune-bandeau; }
+  .navbar .nav-link.active { box-shadow: inset 0 -3px 0 $rouge-bandeau; }
   .quarto-dashboard-author, .navbar-author { color: rgba(255, 255, 255, 0.7); }
 
   .card {
@@ -38,7 +37,7 @@ $line-height-base: 1.5;
   }
   .card-header {
     background: #fff;
-    color: $encre;
+    color: $titres;
     font-weight: 650;
     border-bottom: 1px solid $filet;
   }

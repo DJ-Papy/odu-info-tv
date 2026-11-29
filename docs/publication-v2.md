@@ -7,7 +7,7 @@ place comme trace du défi.
 ## Champs du formulaire
 
 **Titre**
-Les JT tiennent, l'accès à l'information se dédouble (1998–2025)
+Les JT ont-ils perdu leur place ? Les journaux télévisés de 1998 à 2025
 
 **Lien**
 https://dj-papy.github.io/odu-info-tv/

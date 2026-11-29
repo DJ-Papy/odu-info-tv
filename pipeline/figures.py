@@ -9,7 +9,8 @@ import plotly.io as pio
 from pipeline.sources import RACINE
 
 CLEAN = RACINE / "data" / "clean"
-BLEU, ORANGE, VERT, GRIS, ROSE, JAUNE = "#2a78d6", "#eb6834", "#1baf7a", "#898781", "#e87ba4", "#eda100"
+BLEU, ORANGE, VERT, GRIS, ROSE, JAUNE = "#000091", "#eb6834", "#1baf7a", "#666666", "#e87ba4", "#eda100"
+# BLEU = bleu de la charte de la v1 ; les autres teintes gardent la palette contrôlée de la v2.
 CHAINES = {"TF1": BLEU, "France 2": ORANGE, "France 3": VERT, "M6": JAUNE, "Arte": ROSE}
 LIBELLES_MODES = {
     "television": "Télévision", "radio": "Radio, podcasts", "presse": "Journaux, magazines",
@@ -19,10 +20,10 @@ LIBELLES_MODES = {
 }
 
 pio.templates["odu"] = go.layout.Template(layout=go.Layout(
-    font=dict(family="Archivo, system-ui, -apple-system, Segoe UI, Roboto, sans-serif", size=13, color="#22252b"),
+    font=dict(family="Archivo, system-ui, -apple-system, Segoe UI, Roboto, sans-serif", size=13, color="#161616"),
     paper_bgcolor="white", plot_bgcolor="white", separators=", ",
-    xaxis=dict(showgrid=False, linecolor="#c3c2b7", ticks="outside", tickcolor="#c3c2b7"),
-    yaxis=dict(gridcolor="#e9e8e2", zeroline=False),
+    xaxis=dict(showgrid=False, linecolor="#cecece", ticks="outside", tickcolor="#cecece"),
+    yaxis=dict(gridcolor="#ececec", zeroline=False),
     legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0),
     margin=dict(l=65, r=20, t=40, b=45), hoverlabel=dict(font_size=12, font_family="Archivo, system-ui, sans-serif"),
 ))
@@ -86,7 +87,7 @@ def minutes_ina() -> go.Figure:
 
 def rendement_genres(annee: int = 2025) -> go.Figure:
     r = lire("oc_rendement").query("annee == @annee").sort_values("rendement")
-    couleurs = [BLEU if g == "journaux télévisés" else "#b9c7d9" for g in r.genre]
+    couleurs = [BLEU if g == "journaux télévisés" else "#c5c5ea" for g in r.genre]
     fig = go.Figure(go.Bar(x=r.rendement, y=r.genre, orientation="h", marker_color=couleurs,
                            hovertemplate="%{y} : %{x:.2f}<extra></extra>"))
     fig.add_vline(x=1, line=dict(color=GRIS, dash="dot"))
@@ -203,7 +204,7 @@ def q4_prefere_age() -> go.Figure:
     p = lire("q4_mode_prefere_par_age").query("vague == 2025")
     ordre = ["15-17", "18-24", "25-34", "35-49", "50-64", "65+"]
     fig = go.Figure()
-    for fam, couleur in [("TV, radio, presse", BLEU), ("Autres sources en ligne", "#b9c7d9"),
+    for fam, couleur in [("TV, radio, presse", BLEU), ("Autres sources en ligne", "#c5c5ea"),
                          ("Réseaux sociaux, plateformes, IA", ORANGE)]:
         g = p[p.indicateur == f"famille={fam}"].set_index("age").loc[ordre]
         fig.add_bar(x=ordre, y=g.p * 100, name=fam, marker_color=couleur,

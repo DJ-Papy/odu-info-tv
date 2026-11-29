@@ -1,5 +1,5 @@
 ---
-title: "Les JT tiennent, l'accès à l'information se dédouble"
+title: "Les JT ont-ils perdu leur place ?"
 author: "Florian Privat (projet personnel)"
 lang: fr
 format:

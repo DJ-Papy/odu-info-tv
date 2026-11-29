@@ -77,9 +77,12 @@ sur l'effectif efficace de Kish. L'harmonisation retrouve les 13 chiffres publi�
   `pipeline/figures.py`.
 - Livrables de la v1 (dashboard Dash, guide, rapport Word, présentation) déplacés dans `archive/v1/`.
 - README réécrit pour la v2.
-- Mise en forme commune aux trois pages (`style/theme.scss`, `style/tableau.scss`) : bandeau-titre façon
-  synthé de JT, polices Archivo et Source Serif 4 intégrées aux fichiers (licence SIL OFL), couleurs
-  alignées sur les graphiques. Corrige un bug d'affichage : avec le thème Cosmo, l'import de police Google
+- Titre : « Les JT ont-ils perdu leur place ? », sous-titre « Données du CNC, de l'INA et de l'Arcom, de
+  1998 à 2025 » (remplace le titre provisoire de la v2).
+- Mise en forme commune aux trois pages (`style/theme.scss`, `style/tableau.scss`). Continuité avec la v1 :
+  ses couleurs (bleu #000091, rouge #E1000F, gris de surface). Différence : ni police Marianne ni
+  composants du DSFR (réservés aux services de l'État), bandeau-titre façon synthé de JT, polices Archivo
+  et Source Serif 4 intégrées aux fichiers (licence SIL OFL). Corrige un bug d'affichage : avec le thème Cosmo, l'import de police Google
   privé de son point-virgule annulait toutes les variables du thème (texte en Times New Roman, noir).
 - Graphique de rendement : une étiquette par genre (celle des JT était masquée) ; note du graphique par âge
   placée en pixels sous l'axe.
