@@ -23,6 +23,7 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path.cwd().parent))
 from IPython.display import HTML
 from pipeline import figures as F
+from pipeline import lecture as L
 from pipeline.chiffres import calculer, fr, pc
 C = calculer()
 ```
@@ -47,6 +48,11 @@ etroit = fig.to_image(format="svg", width=380, height=460).decode()  # version p
 HTML(f'<div class="fig-large">{large}</div><div class="fig-etroite">{etroit}</div>')
 ```
 :::
+
+```{python}
+#| output: asis
+print(L.encart("q4_par_age"))
+```
 
 ::: {.source-figure}
 Source : Arcom, baromètre « Les Français et l'information », 2025. Barres : intervalles de confiance à 95 %.

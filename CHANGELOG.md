@@ -86,6 +86,11 @@ sur l'effectif efficace de Kish. L'harmonisation retrouve les 13 chiffres publi�
   privé de son point-virgule annulait toutes les variables du thème (texte en Times New Roman, noir).
 - Graphique de rendement : une étiquette par genre (celle des JT était masquée) ; note du graphique par âge
   placée en pixels sous l'axe.
+- Encart « Comment lire ce graphique » sous chacun des 9 graphiques (rapport, tableau de bord, accueil),
+  avec un exemple de lecture dont les chiffres sont calculés depuis `data/clean/` (`pipeline/lecture.py`,
+  `tests/test_lecture.py`). Le tableau de bord défile désormais pour laisser la place aux encarts.
+- Graphiques : une étiquette par thème dans la carte de chaleur (une sur deux était masquée), annotation de
+  rupture du CNC déplacée (elle chevauchait la légende).
 - Dépôt renommé `odu-info-tv` → `place-des-jt` (30/11/2026) : la v2 est un projet personnel, hors ODU. Site :
   https://dj-papy.github.io/place-des-jt/
 - Pages HTML construites retirées du suivi Git (14 Mo par reconstruction) : elles sont publiées sur la

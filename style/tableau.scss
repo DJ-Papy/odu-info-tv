@@ -43,6 +43,16 @@ $line-height-base: 1.5;
   }
   .card-body p { line-height: 1.55; }
 
+  /* Encart de lecture : en bas de la carte, sans rogner le graphique */
+  .card .comment-lire {
+    flex: 0 0 auto;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    margin: 0.4rem 0 0;
+    padding: 0.55rem 0.8rem;
+    max-width: none;
+  }
+
   /* Chiffres clés : même encre que le bandeau, chiffre en Archivo étroit */
   .card.valuebox.bslib-card.bslib-value-box[class] {  // plus spécifique que la couleur imposée par Quarto
     --bslib-color-bg: #fff;
