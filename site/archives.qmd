@@ -1,0 +1,107 @@
+---
+title: "Archives de la v1"
+subtitle: "« La Grande Inversion », défi Open Data University, saison 4 (2026)"
+author: "Florian Privat"
+lang: fr
+format:
+  html:
+    embed-resources: true
+    theme: [default, ../style/theme.scss]
+    include-in-header: ../style/polices.html
+    title-block-banner: true
+    html-math-method: plain
+    page-layout: article
+execute:
+  echo: false
+  warning: false
+---
+
+```{python}
+#| include: false
+import sys, pathlib
+RACINE = pathlib.Path.cwd().parent
+sys.path.insert(0, str(RACINE))
+from pipeline.chiffres import fr
+from pipeline.figures import lire
+
+oc = lire("oc_parts").query("genre == 'journaux télévisés'")
+offre = oc[oc.mesure == "offre"].set_index("annee").part
+conso = oc[oc.mesure == "conso"].set_index("annee").part
+rend = lire("oc_rendement").query("genre == 'journaux télévisés'").set_index("annee").rendement
+
+def taille(nom):
+    """Taille de la copie publiée (_site/archives/v1/), à défaut de l'original."""
+    copie = RACINE / "_site" / "archives" / "v1" / pathlib.Path(nom).name
+    o = (copie if copie.exists() else RACINE / "archive" / "v1" / nom).stat().st_size
+    return f"{fr(o / 1024, 0)} Ko"
+```
+
+::: {.callout-warning}
+## À lire avant d'ouvrir ces documents
+Ils sont conservés pour l'historique du projet. Leur conclusion principale est fausse : la « division par
+deux » de la part des JT dans l'offre vient d'un changement du périmètre de mesure du CNC en 2011. Les
+résultats à jour sont dans le [rapport](rapport.html) et le [tableau de bord](tableau-de-bord.html).
+:::
+
+[Retour à l'accueil](index.html)
+
+## Ce qu'était la v1
+
+La v1 a été réalisée de janvier à juillet 2026 pour le défi « Les Françaises et Français face à
+l'information » de l'Open Data University, et publiée le 7 avril 2026 sur Hugging Face et data.gouv.fr.
+Elle comparait la part des JT dans les programmes (`{python} fr(offre[1998])` % en 1998,
+`{python} fr(offre[2024])` % en 2024) et dans l'écoute (`{python} fr(conso[1998])` % puis
+`{python} fr(conso[2024])` %). Elle en concluait que les Français regardaient beaucoup plus d'information
+que les chaînes n'en proposaient, avec un rapport de `{python} fr(rend[2024])` entre l'écoute et l'offre en
+2024.
+
+## Pourquoi elle a été refaite
+
+- **Deux mesures différentes mises bout à bout.** Jusqu'en 2010, le CNC calcule ces parts sur les six
+  chaînes historiques ; à partir de 2011, sur les chaînes de la TNT. Le total des programmes grossit
+  d'un coup, et la part des JT chute mécaniquement. Sur une même mesure, elle bouge peu : le rapport
+  écoute/offre passe de `{python} fr(rend[1998])` en 1998 à `{python} fr(rend[2010])` en 2010.
+- **Un indicateur mal interprété.** Le rapport écoute/offre élevé des JT tient surtout à leur horaire,
+  aux heures de forte audience. Il ne mesure pas une demande que les chaînes ne satisferaient pas.
+- **Une seule façon de mesurer l'intérêt.** La v1 s'appuyait seulement sur l'audience télévisée ; le
+  baromètre de l'Arcom sur la façon dont les Français s'informent n'était pas utilisé.
+- **Un travail impossible à refaire.** Les données n'étaient pas dans le dépôt, et un prototype de
+  tableau de bord reposait sur des données fictives (il n'a jamais été publié).
+
+## Ce qui a changé dans la v2
+
+| | v1 | v2 |
+|---|---|---|
+| Cadre | Livrable du défi Open Data University | Projet personnel |
+| Conclusion | La place des JT dans l'offre a été divisée par deux | Leur place est stable à mesure comparable ; l'écart se creuse entre les âges |
+| Sources | CNC (audience, financement, vidéo à la demande, rattrapage, films), INA | CNC (audience), INA, baromètre Arcom 2023 et 2025 |
+| Indicateur central | Rapport écoute/offre, lu comme une demande non satisfaite | Même rapport, lu comme un effet d'horaire et comparé sur une même mesure ; minutes de JT par soir |
+| Méthode | Séries mises bout à bout | Séries coupées aux changements de mesure, marges d'erreur, tests de significativité |
+| Reproductibilité | Données absentes du dépôt | Téléchargement automatique et vérifié, tests, chiffres du texte calculés |
+| Livrables | Deux tableaux de bord, page Hugging Face, rapport Word, présentation, guide | Un site : rapport, tableau de bord, tables CSV |
+| Identité visuelle | Police Marianne et codes graphiques de l'État | Mêmes couleurs, typographie propre au projet |
+
+## Documents de la v1
+
+| Document | Format | |
+|---|---|---|
+| Rapport | Word, `{python} taille("docs/ODU_S4_Rapport.docx")` | [Télécharger](archives/v1/ODU_S4_Rapport.docx) |
+| Présentation (9 diapositives) | PowerPoint, `{python} taille("docs/ODU_S4_Presentation.pptx")` | [Télécharger](archives/v1/ODU_S4_Presentation.pptx) |
+| Guide méthodologique | Page web | [Lire](guide-v1.html) |
+| Tableau de bord interactif | Code Python (Dash) | [Voir sur GitHub](https://github.com/DJ-Papy/place-des-jt/tree/master/archive/v1/dashboard-dash) |
+| Description des tables | JSON, `{python} taille("datapackage.json")` | [Télécharger](archives/v1/datapackage.json) |
+
+Les copies du rapport et de la présentation ont subi une seule modification : la mention « RÉPUBLIQUE
+FRANÇAISE » de la page de titre a été retirée. Cette marque est réservée aux services de l'État, et la v1
+n'émanait pas de l'État.
+
+## Publications de la v1
+
+- [Page Hugging Face](https://huggingface.co/spaces/DJ-Papy/odu-grande-Inversion), la visualisation
+  publiée en avril 2026, complétée d'un avertissement en novembre 2026.
+- [Fiche data.gouv.fr](https://www.data.gouv.fr/reuses/les-francais-et-linfo-tv-le-paradoxe-des-journaux-televises-2000-2024),
+  qui renvoie désormais vers la v2.
+- [Code de la v1](https://github.com/DJ-Papy/place-des-jt/tree/v1.0), figé au tag `v1.0`.
+
+Le prototype de tableau de bord à données fictives reste dans le dossier `archive/` du dépôt, avec
+une explication. Il n'est pas proposé ici : ses chiffres ne correspondent à aucune source.

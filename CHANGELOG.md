@@ -86,6 +86,11 @@ sur l'effectif efficace de Kish. L'harmonisation retrouve les 13 chiffres publi�
   privé de son point-virgule annulait toutes les variables du thème (texte en Times New Roman, noir).
 - Graphique de rendement : une étiquette par genre (celle des JT était masquée) ; note du graphique par âge
   placée en pixels sous l'axe.
+- Page « Archives de la v1 » sur le site (`site/archives.qmd`) : ce qu'était la v1, pourquoi elle a été
+  refaite, comparaison v1/v2, rapport et présentation à télécharger, guide méthodologique en page web
+  (`site/guide-v1.qmd`). Les copies publiées n'ont qu'une modification : la mention « RÉPUBLIQUE
+  FRANÇAISE », réservée aux services de l'État, est retirée de leur page de titre.
+- Nombres de tests retirés des textes (ils devenaient faux à chaque ajout de test).
 - Encart « Comment lire ce graphique » sous chacun des 9 graphiques (rapport, tableau de bord, accueil),
   avec un exemple de lecture dont les chiffres sont calculés depuis `data/clean/` (`pipeline/lecture.py`,
   `tests/test_lecture.py`). Le tableau de bord défile désormais pour laisser la place aux encarts.

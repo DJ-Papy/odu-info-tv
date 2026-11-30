@@ -3,7 +3,8 @@
 Usage : python scripts/construire_site.py
 
 Prérequis : les tables data/clean/ à jour (pipeline.run_q1_q3, run_q2, run_q4) et Quarto.
-Le site contient : la page d'accueil, le rapport, le tableau de bord et les tables CSV.
+Le site contient : la page d'accueil, le rapport, le tableau de bord, les tables CSV et les archives de
+la v1 (page de présentation, guide méthodologique, rapport et présentation à télécharger).
 Les polices (style/polices/*.woff2, licence SIL OFL) sont intégrées aux pages via style/polices.html,
 généré ici : chaque page HTML reste un fichier autonome, lisible hors ligne.
 """
@@ -29,7 +30,11 @@ PAGES = {  # source Quarto → nom dans le site
     RACINE / "site" / "index.qmd": "index.html",
     RACINE / "rapport" / "rapport.qmd": "rapport.html",
     RACINE / "tableau-de-bord" / "index.qmd": "tableau-de-bord.html",
+    RACINE / "site" / "archives.qmd": "archives.html",
+    RACINE / "site" / "guide-v1.qmd": "guide-v1.html",
 }
+ARCHIVES_V1 = RACINE / "archive" / "v1"
+MARQUE_ETAT = "RÉPUBLIQUE FRANÇAISE"  # réservée aux services de l'État : retirée des copies publiées
 
 
 def generer_polices() -> Path:
@@ -46,11 +51,38 @@ def generer_polices() -> Path:
     return cible
 
 
+def copier_archives(cible: Path) -> list[Path]:
+    """Copie les documents de la v1 dans le site, sans la mention « RÉPUBLIQUE FRANÇAISE ».
+
+    C'est la seule modification : les originaux restent dans archive/v1/ et au tag v1.0.
+    """
+    from docx import Document
+    from pptx import Presentation
+
+    cible.mkdir(parents=True, exist_ok=True)
+    rapport = Document(ARCHIVES_V1 / "docs" / "ODU_S4_Rapport.docx")
+    for par in rapport.paragraphs:
+        if par.text.strip() == MARQUE_ETAT:
+            par._p.getparent().remove(par._p)
+    rapport.save(cible / "ODU_S4_Rapport.docx")
+    presentation = Presentation(ARCHIVES_V1 / "docs" / "ODU_S4_Presentation.pptx")
+    for diapo in presentation.slides:
+        for forme in diapo.shapes:
+            if forme.has_text_frame:
+                for par in list(forme.text_frame.paragraphs):
+                    if par.text.strip() == MARQUE_ETAT:
+                        par._p.getparent().remove(par._p)
+    presentation.save(cible / "ODU_S4_Presentation.pptx")
+    shutil.copy2(ARCHIVES_V1 / "datapackage.json", cible / "datapackage.json")
+    return sorted(cible.iterdir())
+
+
 def main() -> int:
     generer_polices()
     if SITE.exists():
         shutil.rmtree(SITE)
     (SITE / "donnees").mkdir(parents=True)
+    copier_archives(SITE / "archives" / "v1")  # avant le rendu : la page d'archives affiche leur taille
     for source, cible in PAGES.items():
         print(f"rendu de {source.relative_to(RACINE)}")
         subprocess.run(["quarto", "render", source.name], cwd=source.parent, check=True)
