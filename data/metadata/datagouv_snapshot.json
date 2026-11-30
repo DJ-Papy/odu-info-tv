@@ -1,0 +1,1564 @@
+{
+ "classement-thematique-des-sujets-de-journaux-televises-janvier-2000-decembre-2020": {
+  "title": "Classement thématique des sujets de journaux télévisés (janvier 2000 - décembre 2020)",
+  "license": "fr-lo",
+  "organization": {
+   "acronym": "INA",
+   "badges": [
+    {
+     "kind": "public-service"
+    },
+    {
+     "kind": "certified"
+    }
+   ],
+   "class": "Organization",
+   "id": "57fe0dfac751df15a779df72",
+   "logo": "https://udata-avatars.s3.rbx.io.cloud.ovh.net/6f/55abd72223498eabffb11d8c81e31f.jpg",
+   "logo_thumbnail": "https://udata-avatars.s3.rbx.io.cloud.ovh.net/6f/55abd72223498eabffb11d8c81e31f-100.jpg",
+   "name": "Institut national de l'audiovisuel",
+   "page": "https://www.data.gouv.fr/organizations/institut-national-de-laudiovisuel",
+   "permissions": {
+    "delete": false,
+    "edit": false,
+    "harvest": false,
+    "members": false,
+    "private": false
+   },
+   "slug": "institut-national-de-laudiovisuel",
+   "uri": "https://www.data.gouv.fr/api/1/organizations/institut-national-de-laudiovisuel/"
+  },
+  "resources": [
+   {
+    "checksum": {
+     "type": "sha1",
+     "value": "52104bd1da01e861eaa84b7b555633d302cab234"
+    },
+    "created_at": "2024-10-15T12:47:26.096000+00:00",
+    "description": "Nombre et durée des sujets diffusés sur les journaux télévisés du soir de cinq chaînes (TF1, France 2, France 3, Arte, M6) et répartis en quatorze rubriques thématiques pour la période de janvier 2000 à décembre 2020.",
+    "extras": {
+     "analysis:check_id": 56357374,
+     "analysis:checksum": "52104bd1da01e861eaa84b7b555633d302cab234",
+     "analysis:content-length": 9857547,
+     "analysis:last-modified-at": "2026-10-19T21:01:12+00:00",
+     "analysis:last-modified-detection": "last-modified-header",
+     "analysis:mime-type": "text/plain",
+     "analysis:parsing:error": "csv_detective:Could not accurately detect the file's columns",
+     "analysis:parsing:finished_at": "2026-11-08T05:01:00.536097+00:00",
+     "analysis:parsing:started_at": "2026-11-08T05:01:00.199352+00:00",
+     "check:available": true,
+     "check:cors:allow-credentials": "true",
+     "check:cors:allow-headers": "Origin,Authorization,Accept,DNT,User-Agent,If-Modified-Since,Cache-Control,Content-Type,Range,sentry-trace,baggage",
+     "check:cors:allow-methods": "GET, OPTIONS",
+     "check:cors:allow-origin": "*",
+     "check:cors:max-age": "1728000",
+     "check:cors:status": 204,
+     "check:date": "2026-10-22T08:51:35.964654+00:00",
+     "check:headers:content-type": "text/csv",
+     "check:id": 55605950,
+     "check:status": 200,
+     "check:timeout": false,
+     "validation-report:errors": [
+      {
+       "fieldName": "id_unique",
+       "fieldNumber": 7,
+       "message": "La colonne obligatoire `id_unique` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "id_modele",
+       "fieldNumber": 8,
+       "message": "La colonne obligatoire `id_modele` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "referentiel_id_modele",
+       "fieldNumber": 9,
+       "message": "La colonne obligatoire `referentiel_id_modele` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "nom_modele",
+       "fieldNumber": 10,
+       "message": "La colonne obligatoire `nom_modele` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "categorie_produit",
+       "fieldNumber": 11,
+       "message": "La colonne obligatoire `categorie_produit` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "id_metteur_sur_le_marche",
+       "fieldNumber": 12,
+       "message": "La colonne obligatoire `id_metteur_sur_le_marche` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "referentiel_id_metteur_sur_marche",
+       "fieldNumber": 13,
+       "message": "La colonne obligatoire `referentiel_id_metteur_sur_marche` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "nom_metteur_sur_le_marche",
+       "fieldNumber": 14,
+       "message": "La colonne obligatoire `nom_metteur_sur_le_marche` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "date_calcul",
+       "fieldNumber": 15,
+       "message": "La colonne obligatoire `date_calcul` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_id",
+       "fieldNumber": 16,
+       "message": "La colonne obligatoire `note_id` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_reparabilite",
+       "fieldNumber": 17,
+       "message": "La colonne obligatoire `note_reparabilite` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_fiabilite",
+       "fieldNumber": 18,
+       "message": "La colonne obligatoire `note_fiabilite` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_A_c1",
+       "fieldNumber": 19,
+       "message": "La colonne obligatoire `note_A_c1` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_A_c2",
+       "fieldNumber": 20,
+       "message": "La colonne obligatoire `note_A_c2` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_A_c3",
+       "fieldNumber": 21,
+       "message": "La colonne obligatoire `note_A_c3` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_A_c4",
+       "fieldNumber": 22,
+       "message": "La colonne obligatoire `note_A_c4` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_A_c1.1",
+       "fieldNumber": 23,
+       "message": "La colonne obligatoire `note_A_c1.1` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_A_c1.2",
+       "fieldNumber": 24,
+       "message": "La colonne obligatoire `note_A_c1.2` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_A_c2.1",
+       "fieldNumber": 25,
+       "message": "La colonne obligatoire `note_A_c2.1` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_A_c2.2",
+       "fieldNumber": 26,
+       "message": "La colonne obligatoire `note_A_c2.2` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_A_c2.3",
+       "fieldNumber": 27,
+       "message": "La colonne obligatoire `note_A_c2.3` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_A_c3.1",
+       "fieldNumber": 28,
+       "message": "La colonne obligatoire `note_A_c3.1` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_A_c3.2",
+       "fieldNumber": 29,
+       "message": "La colonne obligatoire `note_A_c3.2` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_A_c3.3",
+       "fieldNumber": 30,
+       "message": "La colonne obligatoire `note_A_c3.3` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_A_c3.4",
+       "fieldNumber": 31,
+       "message": "La colonne obligatoire `note_A_c3.4` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_B_c1",
+       "fieldNumber": 32,
+       "message": "La colonne obligatoire `note_B_c1` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_B_c2",
+       "fieldNumber": 33,
+       "message": "La colonne obligatoire `note_B_c2` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_B_c3",
+       "fieldNumber": 34,
+       "message": "La colonne obligatoire `note_B_c3` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_B_c1.1",
+       "fieldNumber": 35,
+       "message": "La colonne obligatoire `note_B_c1.1` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_B_c1.2",
+       "fieldNumber": 36,
+       "message": "La colonne obligatoire `note_B_c1.2` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_B_c2.1",
+       "fieldNumber": 37,
+       "message": "La colonne obligatoire `note_B_c2.1` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_B_c2.2",
+       "fieldNumber": 38,
+       "message": "La colonne obligatoire `note_B_c2.2` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_B_c3.1",
+       "fieldNumber": 39,
+       "message": "La colonne obligatoire `note_B_c3.1` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "note_B_c3.2",
+       "fieldNumber": 40,
+       "message": "La colonne obligatoire `note_B_c3.2` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "accessibilite_compteur_usage",
+       "fieldNumber": 41,
+       "message": "La colonne obligatoire `accessibilite_compteur_usage` est manquante",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Colonne manquante",
+       "type": "missing-label"
+      },
+      {
+       "fieldName": "",
+       "fieldNumber": 3,
+       "message": "Label in the header in field at position \"3\" is blank",
+       "tags": [
+        "#table",
+        "#header",
+        "#label"
+       ],
+       "title": "Blank Label",
+       "type": "blank-label"
+      },
+      {
+       "message": "The data source does not have the required dimensions: number of rows is 268423, the maximum is 100000",
+       "tags": [
+        "#table"
+       ],
+       "title": "Table dimensions error",
+       "type": "table-dimensions"
+      }
+     ],
+     "validation-report:nb_errors": 37,
+     "validation-report:schema_name": "etalab/indice-durabilite-televiseur",
+     "validation-report:schema_type": "tableschema",
+     "validation-report:schema_version": "0.1.1",
+     "validation-report:valid_resource": false,
+     "validation-report:validation_date": "2025-12-18T05:45:29.250548+01:00",
+     "validation-report:validator": "validata"
+    },
+    "filesize": 9857547,
+    "filetype": "file",
+    "format": "csv",
+    "geopf": null,
+    "harvest": null,
+    "id": "9c90780e-7975-4b29-8ece-e2d3f07ac308",
+    "internal": {
+     "created_at_internal": "2024-10-15T12:47:26.096000+00:00",
+     "last_modified_internal": "2024-10-15T12:48:17.157000+00:00"
+    },
+    "last_modified": "2024-10-15T12:48:17.157000+00:00",
+    "latest": "https://www.data.gouv.fr/api/1/datasets/r/9c90780e-7975-4b29-8ece-e2d3f07ac308",
+    "metrics": {
+     "views": 2716
+    },
+    "mime": "text/csv",
+    "preview_url": null,
+    "schema": {
+     "name": null,
+     "url": null,
+     "version": null
+    },
+    "title": "ina-barometre-jt-tv-donnees-quotidiennes-2000-2020-nbre-sujets-durees-202410.csv",
+    "type": "main",
+    "url": "https://static.data.gouv.fr/resources/classement-thematique-des-sujets-de-journaux-televises-janvier-2000-decembre-2020/20241015-124725/ina-barometre-jt-tv-donnees-quotidiennes-2000-2020-nbre-sujets-durees-202410.csv"
+   }
+  ]
+ },
+ "audience-de-la-television": {
+  "title": "Audience de la télévision",
+  "license": "fr-lo",
+  "organization": {
+   "acronym": null,
+   "badges": [
+    {
+     "kind": "public-service"
+    },
+    {
+     "kind": "certified"
+    }
+   ],
+   "class": "Organization",
+   "id": "534fff5fa3a7292c64a77d49",
+   "logo": "https://udata-avatars.s3.rbx.io.cloud.ovh.net/20/04deb5b8e84f3aae457be5728ead64.gif",
+   "logo_thumbnail": "https://udata-avatars.s3.rbx.io.cloud.ovh.net/20/04deb5b8e84f3aae457be5728ead64-100.gif",
+   "name": "Centre national du cinéma et de l'image animée",
+   "page": "https://www.data.gouv.fr/organizations/centre-national-du-cinema-et-de-l-image-animee",
+   "permissions": {
+    "delete": false,
+    "edit": false,
+    "harvest": false,
+    "members": false,
+    "private": false
+   },
+   "slug": "centre-national-du-cinema-et-de-l-image-animee",
+   "uri": "https://www.data.gouv.fr/api/1/organizations/centre-national-du-cinema-et-de-l-image-animee/"
+  },
+  "resources": [
+   {
+    "checksum": null,
+    "created_at": "2014-10-30T11:41:52.608000+00:00",
+    "description": "Durée d'écoute de la télévision et parts d'audience des chaînes de télévision",
+    "extras": {
+     "analysis:check_id": 47079381,
+     "analysis:checksum": "e24ec2a3aac164aa0c750c9fd134784a0230538a",
+     "analysis:content-length": 77505,
+     "analysis:last-modified-at": "2026-05-13T14:45:53+00:00",
+     "analysis:last-modified-detection": "last-modified-header",
+     "analysis:mime-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "analysis:parsing:error": "csv_detective:Could not accurately detect the file's columns",
+     "analysis:parsing:finished_at": "2026-05-20T15:58:43.204282+00:00",
+     "analysis:parsing:started_at": "2026-05-20T15:58:42.823922+00:00",
+     "check:available": true,
+     "check:cors:status": 200,
+     "check:count-availability": 208,
+     "check:date": "2026-05-20T15:58:39.158014+00:00",
+     "check:headers:charset": "iso-8859-1",
+     "check:headers:content-disposition": "attachment; filename*=UTF-8''Audience%20de%20la%20t%C3%A9l%C3%A9vision.xlsx",
+     "check:headers:content-length": 77505,
+     "check:headers:content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "check:id": 47079381,
+     "check:status": 200,
+     "check:timeout": false,
+     "check:url": "http://www.cnc.fr/c/document_library/get_file?uuid=ac00e68f-871d-4129-ba90-977c84484bdd&groupId=18"
+    },
+    "filesize": 0,
+    "filetype": "remote",
+    "format": "xlsx",
+    "geopf": null,
+    "harvest": null,
+    "id": "54f504d3-23eb-45db-a4fa-e38c6e2efd8e",
+    "internal": {
+     "created_at_internal": "2014-10-30T11:41:52.608000+00:00",
+     "last_modified_internal": "2014-10-30T11:41:52.608000+00:00"
+    },
+    "last_modified": "2026-05-13T14:45:53+00:00",
+    "latest": "https://www.data.gouv.fr/api/1/datasets/r/54f504d3-23eb-45db-a4fa-e38c6e2efd8e",
+    "metrics": {
+     "nb_hits": 0,
+     "nb_uniq_visitors": 0,
+     "nb_visits": 0,
+     "views": 19320
+    },
+    "mime": null,
+    "preview_url": null,
+    "schema": null,
+    "title": "Audience de la télévision",
+    "type": "main",
+    "url": "http://www.cnc.fr/c/document_library/get_file?uuid=ac00e68f-871d-4129-ba90-977c84484bdd&groupId=18"
+   }
+  ]
+ },
+ "financement-de-la-television": {
+  "title": "Financement de la télévision",
+  "license": "fr-lo",
+  "organization": {
+   "acronym": null,
+   "badges": [
+    {
+     "kind": "public-service"
+    },
+    {
+     "kind": "certified"
+    }
+   ],
+   "class": "Organization",
+   "id": "534fff5fa3a7292c64a77d49",
+   "logo": "https://udata-avatars.s3.rbx.io.cloud.ovh.net/20/04deb5b8e84f3aae457be5728ead64.gif",
+   "logo_thumbnail": "https://udata-avatars.s3.rbx.io.cloud.ovh.net/20/04deb5b8e84f3aae457be5728ead64-100.gif",
+   "name": "Centre national du cinéma et de l'image animée",
+   "page": "https://www.data.gouv.fr/organizations/centre-national-du-cinema-et-de-l-image-animee",
+   "permissions": {
+    "delete": false,
+    "edit": false,
+    "harvest": false,
+    "members": false,
+    "private": false
+   },
+   "slug": "centre-national-du-cinema-et-de-l-image-animee",
+   "uri": "https://www.data.gouv.fr/api/1/organizations/centre-national-du-cinema-et-de-l-image-animee/"
+  },
+  "resources": [
+   {
+    "checksum": null,
+    "created_at": "2014-12-02T17:47:43.462000+00:00",
+    "description": ".",
+    "extras": {
+     "analysis:check_id": 32699589,
+     "analysis:checksum": "4e640b7171e93a3909bd546b5069dff4c95eafff",
+     "analysis:content-length": 78336,
+     "analysis:last-modified-at": "2021-06-10T12:40:42+00:00",
+     "analysis:last-modified-detection": "last-modified-header",
+     "analysis:mime-type": "application/vnd.ms-excel",
+     "analysis:parsing:error": "csv_detective:expected string or bytes-like object, got 'float'",
+     "analysis:parsing:finished_at": "2025-09-06T02:44:08.736472+00:00",
+     "analysis:parsing:started_at": "2025-09-06T02:44:08.239982+00:00",
+     "check:available": true,
+     "check:cors:status": 200,
+     "check:count-availability": 65,
+     "check:date": "2026-02-11T14:50:28.292597+00:00",
+     "check:headers:charset": "iso-8859-1",
+     "check:headers:content-disposition": "attachment; filename*=UTF-8''Financement%20de%20la%20t%C3%A9l%C3%A9vision.xls",
+     "check:headers:content-length": 78336,
+     "check:headers:content-type": "application/vnd.ms-excel",
+     "check:id": 41316345,
+     "check:status": 200,
+     "check:timeout": false,
+     "check:url": "http://www.cnc.fr/c/document_library/get_file?uuid=c5d48b33-3388-430e-933d-bd306a6406c8&groupId=18"
+    },
+    "filesize": null,
+    "filetype": "remote",
+    "format": "xls",
+    "geopf": null,
+    "harvest": null,
+    "id": "2d34e6b7-b9c7-4523-b986-90b16258a18d",
+    "internal": {
+     "created_at_internal": "2014-12-02T17:47:43.462000+00:00",
+     "last_modified_internal": "2014-12-02T17:47:43.462000+00:00"
+    },
+    "last_modified": "2021-06-10T12:40:42+00:00",
+    "latest": "https://www.data.gouv.fr/api/1/datasets/r/2d34e6b7-b9c7-4523-b986-90b16258a18d",
+    "metrics": {
+     "nb_hits": 0,
+     "nb_uniq_visitors": 0,
+     "nb_visits": 0,
+     "views": 846
+    },
+    "mime": null,
+    "preview_url": null,
+    "schema": null,
+    "title": "Financement de la télévision",
+    "type": "main",
+    "url": "http://www.cnc.fr/c/document_library/get_file?uuid=c5d48b33-3388-430e-933d-bd306a6406c8&groupId=18"
+   }
+  ]
+ },
+ "consommation-des-menages-en-video-a-la-demande": {
+  "title": "Consommation des ménages en vidéo à la demande",
+  "license": "fr-lo",
+  "organization": {
+   "acronym": null,
+   "badges": [
+    {
+     "kind": "public-service"
+    },
+    {
+     "kind": "certified"
+    }
+   ],
+   "class": "Organization",
+   "id": "534fff5fa3a7292c64a77d49",
+   "logo": "https://udata-avatars.s3.rbx.io.cloud.ovh.net/20/04deb5b8e84f3aae457be5728ead64.gif",
+   "logo_thumbnail": "https://udata-avatars.s3.rbx.io.cloud.ovh.net/20/04deb5b8e84f3aae457be5728ead64-100.gif",
+   "name": "Centre national du cinéma et de l'image animée",
+   "page": "https://www.data.gouv.fr/organizations/centre-national-du-cinema-et-de-l-image-animee",
+   "permissions": {
+    "delete": false,
+    "edit": false,
+    "harvest": false,
+    "members": false,
+    "private": false
+   },
+   "slug": "centre-national-du-cinema-et-de-l-image-animee",
+   "uri": "https://www.data.gouv.fr/api/1/organizations/centre-national-du-cinema-et-de-l-image-animee/"
+  },
+  "resources": [
+   {
+    "checksum": null,
+    "created_at": "2014-12-22T16:22:56.196000+00:00",
+    "description": ".",
+    "extras": {
+     "analysis:check_id": 47039883,
+     "analysis:checksum": "73fed2201f3587d2982d920478fa1f0ab01df54e",
+     "analysis:content-length": 71895,
+     "analysis:last-modified-at": "2026-05-13T11:28:35+00:00",
+     "analysis:last-modified-detection": "last-modified-header",
+     "analysis:mime-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "analysis:parsing:error": "csv_detective:Could not accurately detect the file's columns",
+     "analysis:parsing:finished_at": "2026-05-19T18:06:42.814709+00:00",
+     "analysis:parsing:started_at": "2026-05-19T18:06:42.457974+00:00",
+     "check:available": true,
+     "check:cors:status": 200,
+     "check:count-availability": 2,
+     "check:date": "2026-05-19T18:06:38.739610+00:00",
+     "check:headers:charset": "utf-8",
+     "check:headers:content-disposition": "attachment; filename*=UTF-8''Consommation%20V%C3%A0D%20-%20donn%C3%A9es%20statistiques%20-.xlsx",
+     "check:headers:content-length": 71895,
+     "check:headers:content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "check:id": 47039883,
+     "check:status": 200,
+     "check:timeout": false,
+     "check:url": "http://www.cnc.fr/c/document_library/get_file?uuid=f9e8061a-587e-46f5-a826-967512cfd6c1&groupId=18"
+    },
+    "filesize": null,
+    "filetype": "remote",
+    "format": "xlsx",
+    "geopf": null,
+    "harvest": null,
+    "id": "854198e9-a331-4da7-995b-63b21281d569",
+    "internal": {
+     "created_at_internal": "2014-12-22T16:22:56.196000+00:00",
+     "last_modified_internal": "2014-12-22T16:23:29.792000+00:00"
+    },
+    "last_modified": "2026-05-13T11:28:35+00:00",
+    "latest": "https://www.data.gouv.fr/api/1/datasets/r/854198e9-a331-4da7-995b-63b21281d569",
+    "metrics": {
+     "nb_hits": 0,
+     "nb_uniq_visitors": 0,
+     "nb_visits": 0,
+     "views": 1459
+    },
+    "mime": null,
+    "preview_url": null,
+    "schema": null,
+    "title": "Consommation des ménages en vidéo à la demande",
+    "type": "main",
+    "url": "http://www.cnc.fr/c/document_library/get_file?uuid=f9e8061a-587e-46f5-a826-967512cfd6c1&groupId=18"
+   }
+  ]
+ },
+ "television-de-rattrapage-ou-a-la-demande-offre-consommation-et-usage": {
+  "title": "Télévision de rattrapage (ou à la demande) : offre, consommation et usage",
+  "license": "fr-lo",
+  "organization": {
+   "acronym": null,
+   "badges": [
+    {
+     "kind": "public-service"
+    },
+    {
+     "kind": "certified"
+    }
+   ],
+   "class": "Organization",
+   "id": "534fff5fa3a7292c64a77d49",
+   "logo": "https://udata-avatars.s3.rbx.io.cloud.ovh.net/20/04deb5b8e84f3aae457be5728ead64.gif",
+   "logo_thumbnail": "https://udata-avatars.s3.rbx.io.cloud.ovh.net/20/04deb5b8e84f3aae457be5728ead64-100.gif",
+   "name": "Centre national du cinéma et de l'image animée",
+   "page": "https://www.data.gouv.fr/organizations/centre-national-du-cinema-et-de-l-image-animee",
+   "permissions": {
+    "delete": false,
+    "edit": false,
+    "harvest": false,
+    "members": false,
+    "private": false
+   },
+   "slug": "centre-national-du-cinema-et-de-l-image-animee",
+   "uri": "https://www.data.gouv.fr/api/1/organizations/centre-national-du-cinema-et-de-l-image-animee/"
+  },
+  "resources": [
+   {
+    "checksum": null,
+    "created_at": "2014-12-22T15:21:56.032000+00:00",
+    "description": ".",
+    "extras": {
+     "analysis:checksum": "dcaf0faf94b0c66821e9e57278c123226caf0a8e",
+     "analysis:content-length": 90115,
+     "analysis:last-modified-at": "2023-07-05T12:56:05+00:00",
+     "analysis:last-modified-detection": "last-modified-header",
+     "analysis:mime-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "analysis:parsing:started_at": "2025-04-29T22:44:58.517078+00:00",
+     "check:available": true,
+     "check:cors:status": 200,
+     "check:count-availability": 42,
+     "check:date": "2026-02-02T14:56:00.980355+00:00",
+     "check:headers:charset": "iso-8859-1",
+     "check:headers:content-disposition": "attachment; filename*=UTF-8''T%C3%A9l%C3%A9vision%20de%20rattrapage%20-.xls",
+     "check:headers:content-length": 90115,
+     "check:headers:content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "check:id": 40744089,
+     "check:status": 200,
+     "check:timeout": false,
+     "check:url": "http://www.cnc.fr/c/document_library/get_file?uuid=c4357a49-cc88-4baa-b9d0-7c2e808eacbd&groupId=18"
+    },
+    "filesize": null,
+    "filetype": "remote",
+    "format": "xlsx",
+    "geopf": null,
+    "harvest": null,
+    "id": "7dab6833-7d07-4150-8187-64d18eb629e7",
+    "internal": {
+     "created_at_internal": "2014-12-22T15:21:56.032000+00:00",
+     "last_modified_internal": "2014-12-22T15:21:56.032000+00:00"
+    },
+    "last_modified": "2023-07-05T12:56:05+00:00",
+    "latest": "https://www.data.gouv.fr/api/1/datasets/r/7dab6833-7d07-4150-8187-64d18eb629e7",
+    "metrics": {
+     "nb_hits": 0,
+     "nb_uniq_visitors": 0,
+     "nb_visits": 0,
+     "views": 1220
+    },
+    "mime": null,
+    "preview_url": null,
+    "schema": null,
+    "title": "Télévision de rattrapage (ou à la demande) : offre, consommation et usage",
+    "type": "main",
+    "url": "http://www.cnc.fr/c/document_library/get_file?uuid=c4357a49-cc88-4baa-b9d0-7c2e808eacbd&groupId=18"
+   }
+  ]
+ },
+ "films-a-la-television": {
+  "title": "Films à la télévision ",
+  "license": "fr-lo",
+  "organization": {
+   "acronym": null,
+   "badges": [
+    {
+     "kind": "public-service"
+    },
+    {
+     "kind": "certified"
+    }
+   ],
+   "class": "Organization",
+   "id": "534fff5fa3a7292c64a77d49",
+   "logo": "https://udata-avatars.s3.rbx.io.cloud.ovh.net/20/04deb5b8e84f3aae457be5728ead64.gif",
+   "logo_thumbnail": "https://udata-avatars.s3.rbx.io.cloud.ovh.net/20/04deb5b8e84f3aae457be5728ead64-100.gif",
+   "name": "Centre national du cinéma et de l'image animée",
+   "page": "https://www.data.gouv.fr/organizations/centre-national-du-cinema-et-de-l-image-animee",
+   "permissions": {
+    "delete": false,
+    "edit": false,
+    "harvest": false,
+    "members": false,
+    "private": false
+   },
+   "slug": "centre-national-du-cinema-et-de-l-image-animee",
+   "uri": "https://www.data.gouv.fr/api/1/organizations/centre-national-du-cinema-et-de-l-image-animee/"
+  },
+  "resources": [
+   {
+    "checksum": null,
+    "created_at": "2014-12-05T11:17:03.785000+00:00",
+    "description": ".",
+    "extras": {
+     "analysis:check_id": 47100244,
+     "analysis:checksum": "b7e0a78946ecc808a75f7de32452463d325473f1",
+     "analysis:content-length": 253628,
+     "analysis:last-modified-at": "2026-05-13T14:48:11+00:00",
+     "analysis:last-modified-detection": "last-modified-header",
+     "analysis:mime-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "analysis:parsing:error": "csv_detective:Could not accurately detect the file's columns",
+     "analysis:parsing:finished_at": "2026-05-21T03:10:37.147619+00:00",
+     "analysis:parsing:started_at": "2026-05-21T03:10:36.663884+00:00",
+     "check:available": true,
+     "check:cors:status": 200,
+     "check:count-availability": 43,
+     "check:date": "2026-05-21T03:10:32.495357+00:00",
+     "check:headers:charset": "iso-8859-1",
+     "check:headers:content-disposition": "attachment; filename*=UTF-8''Films%20%C3%A0%20la%20t%C3%A9l%C3%A9vision.xlsx",
+     "check:headers:content-length": 253628,
+     "check:headers:content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "check:id": 47100244,
+     "check:status": 200,
+     "check:timeout": false,
+     "check:url": "http://www.cnc.fr/c/document_library/get_file?uuid=5238fbcb-b1e5-455b-a3e2-47da816ed770&groupId=18"
+    },
+    "filesize": null,
+    "filetype": "remote",
+    "format": "xls",
+    "geopf": null,
+    "harvest": null,
+    "id": "bde7e7c7-9a9e-4f4a-8e02-5861b98daf31",
+    "internal": {
+     "created_at_internal": "2014-12-05T11:17:03.785000+00:00",
+     "last_modified_internal": "2014-12-05T11:17:03.785000+00:00"
+    },
+    "last_modified": "2026-05-13T14:48:11+00:00",
+    "latest": "https://www.data.gouv.fr/api/1/datasets/r/bde7e7c7-9a9e-4f4a-8e02-5861b98daf31",
+    "metrics": {
+     "nb_hits": 0,
+     "nb_uniq_visitors": 0,
+     "nb_visits": 0,
+     "views": 2267
+    },
+    "mime": null,
+    "preview_url": null,
+    "schema": null,
+    "title": "Films à la télévision",
+    "type": "main",
+    "url": "http://www.cnc.fr/c/document_library/get_file?uuid=5238fbcb-b1e5-455b-a3e2-47da816ed770&groupId=18"
+   }
+  ]
+ },
+ "classement-des-films-les-plus-diffuses-sur-les-chaines-nationales-gratuites-depuis-1957-1": {
+  "title": "Classement des films les plus diffusés sur les chaînes nationales gratuites depuis 1957",
+  "license": "fr-lo",
+  "organization": {
+   "acronym": null,
+   "badges": [
+    {
+     "kind": "public-service"
+    },
+    {
+     "kind": "certified"
+    }
+   ],
+   "class": "Organization",
+   "id": "534fff5fa3a7292c64a77d49",
+   "logo": "https://udata-avatars.s3.rbx.io.cloud.ovh.net/20/04deb5b8e84f3aae457be5728ead64.gif",
+   "logo_thumbnail": "https://udata-avatars.s3.rbx.io.cloud.ovh.net/20/04deb5b8e84f3aae457be5728ead64-100.gif",
+   "name": "Centre national du cinéma et de l'image animée",
+   "page": "https://www.data.gouv.fr/organizations/centre-national-du-cinema-et-de-l-image-animee",
+   "permissions": {
+    "delete": false,
+    "edit": false,
+    "harvest": false,
+    "members": false,
+    "private": false
+   },
+   "slug": "centre-national-du-cinema-et-de-l-image-animee",
+   "uri": "https://www.data.gouv.fr/api/1/organizations/centre-national-du-cinema-et-de-l-image-animee/"
+  },
+  "resources": [
+   {
+    "checksum": null,
+    "created_at": "2014-12-22T15:08:43.274000+00:00",
+    "description": "Classement des films les plus diffusés sur les chaînes nationales gratuites depuis 1957.\r\nClassement des films les plus diffusés sur les chaînes nationales gratuites entre 2004 et 2013.",
+    "extras": {
+     "analysis:check_id": 47072467,
+     "analysis:checksum": "ce8626fd37490e8207343a6108d532124fb86b59",
+     "analysis:content-length": 238614,
+     "analysis:last-modified-at": "2026-05-13T14:47:36+00:00",
+     "analysis:last-modified-detection": "last-modified-header",
+     "analysis:mime-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "analysis:parsing:error": "csv_detective:Could not accurately detect the file's columns",
+     "analysis:parsing:finished_at": "2026-05-20T10:15:47.202437+00:00",
+     "analysis:parsing:started_at": "2026-05-20T10:15:46.658268+00:00",
+     "check:available": true,
+     "check:cors:status": 200,
+     "check:count-availability": 16,
+     "check:date": "2026-05-20T10:15:41.606944+00:00",
+     "check:headers:charset": "utf-8",
+     "check:headers:content-disposition": "attachment; filename*=UTF-8''Films%20les%20plus%20diffus%C3%A9s%20%C3%A0%20la%20t%C3%A9l%C3%A9vision.xlsx",
+     "check:headers:content-length": 238614,
+     "check:headers:content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "check:id": 47072467,
+     "check:status": 200,
+     "check:timeout": false,
+     "check:url": "http://www.cnc.fr/c/document_library/get_file?uuid=58f683ff-b6b4-4ea3-be23-e2ada5d6cf11&groupId=18"
+    },
+    "filesize": null,
+    "filetype": "remote",
+    "format": "xlsx",
+    "geopf": null,
+    "harvest": null,
+    "id": "2a85c712-29bf-4ffb-b49b-5632e6f2142a",
+    "internal": {
+     "created_at_internal": "2014-12-22T15:08:43.274000+00:00",
+     "last_modified_internal": "2014-12-22T15:08:43.274000+00:00"
+    },
+    "last_modified": "2026-05-13T14:47:36+00:00",
+    "latest": "https://www.data.gouv.fr/api/1/datasets/r/2a85c712-29bf-4ffb-b49b-5632e6f2142a",
+    "metrics": {
+     "nb_hits": 0,
+     "nb_uniq_visitors": 0,
+     "nb_visits": 0,
+     "views": 10366
+    },
+    "mime": null,
+    "preview_url": null,
+    "schema": null,
+    "title": "Classement des films les plus diffusés sur les chaînes nationales gratuites depuis 1957",
+    "type": "main",
+    "url": "http://www.cnc.fr/c/document_library/get_file?uuid=58f683ff-b6b4-4ea3-be23-e2ada5d6cf11&groupId=18"
+   }
+  ]
+ },
+ "programmes-audiovisuels-offre-consommation-cout-de-grille-investissements": {
+  "title": "Programmes audiovisuels (offre, consommation, coût de grille, investissements)",
+  "license": "fr-lo",
+  "organization": {
+   "acronym": null,
+   "badges": [
+    {
+     "kind": "public-service"
+    },
+    {
+     "kind": "certified"
+    }
+   ],
+   "class": "Organization",
+   "id": "534fff5fa3a7292c64a77d49",
+   "logo": "https://udata-avatars.s3.rbx.io.cloud.ovh.net/20/04deb5b8e84f3aae457be5728ead64.gif",
+   "logo_thumbnail": "https://udata-avatars.s3.rbx.io.cloud.ovh.net/20/04deb5b8e84f3aae457be5728ead64-100.gif",
+   "name": "Centre national du cinéma et de l'image animée",
+   "page": "https://www.data.gouv.fr/organizations/centre-national-du-cinema-et-de-l-image-animee",
+   "permissions": {
+    "delete": false,
+    "edit": false,
+    "harvest": false,
+    "members": false,
+    "private": false
+   },
+   "slug": "centre-national-du-cinema-et-de-l-image-animee",
+   "uri": "https://www.data.gouv.fr/api/1/organizations/centre-national-du-cinema-et-de-l-image-animee/"
+  },
+  "resources": [
+   {
+    "checksum": null,
+    "created_at": "2014-12-02T17:53:22.182000+00:00",
+    "description": ".",
+    "extras": {
+     "analysis:checksum": "f59cf6057081a3d147c34edb1225db802b44d494",
+     "analysis:content-length": 187904,
+     "analysis:last-modified-at": "2018-07-24T14:04:56+00:00",
+     "analysis:last-modified-detection": "last-modified-header",
+     "analysis:mime-type": "application/vnd.ms-excel",
+     "check:available": true,
+     "check:cors:status": 200,
+     "check:count-availability": 61,
+     "check:date": "2026-02-02T15:22:01.618954+00:00",
+     "check:headers:charset": "utf-8",
+     "check:headers:content-disposition": "attachment; filename*=UTF-8''programmes%20t%C3%A9l%C3%A9visuels.xls",
+     "check:headers:content-length": 187904,
+     "check:headers:content-type": "application/octet-stream",
+     "check:id": 40744565,
+     "check:status": 200,
+     "check:timeout": false,
+     "check:url": "http://www.cnc.fr/c/document_library/get_file?uuid=780ac587-182e-458a-ac7b-7abd4583bfd9&groupId=18"
+    },
+    "filesize": null,
+    "filetype": "remote",
+    "format": "xls",
+    "geopf": null,
+    "harvest": null,
+    "id": "17a42e0e-6138-425c-8b41-9b42a41d4aeb",
+    "internal": {
+     "created_at_internal": "2014-12-02T17:53:22.182000+00:00",
+     "last_modified_internal": "2014-12-02T17:53:22.182000+00:00"
+    },
+    "last_modified": "2018-07-24T14:04:56+00:00",
+    "latest": "https://www.data.gouv.fr/api/1/datasets/r/17a42e0e-6138-425c-8b41-9b42a41d4aeb",
+    "metrics": {
+     "nb_hits": 0,
+     "nb_uniq_visitors": 0,
+     "nb_visits": 0,
+     "views": 914
+    },
+    "mime": null,
+    "preview_url": null,
+    "schema": null,
+    "title": "Programmes audiovisuels (offre, consommation, coût de grille, investissements)",
+    "type": "main",
+    "url": "http://www.cnc.fr/c/document_library/get_file?uuid=780ac587-182e-458a-ac7b-7abd4583bfd9&groupId=18"
+   }
+  ]
+ },
+ "les-francais-et-linformation-barometre": {
+  "title": "Les Français et l'information - Baromètre",
+  "license": "lov2",
+  "organization": {
+   "acronym": "Arcom",
+   "badges": [
+    {
+     "kind": "certified"
+    },
+    {
+     "kind": "public-service"
+    }
+   ],
+   "class": "Organization",
+   "id": "6246a8ef51bb06001c520e78",
+   "logo": "https://udata-avatars.s3.rbx.io.cloud.ovh.net/f5/1839e07dbb46ce81fd2d8e467a67b4.png",
+   "logo_thumbnail": "https://udata-avatars.s3.rbx.io.cloud.ovh.net/f5/1839e07dbb46ce81fd2d8e467a67b4-100.png",
+   "name": "Arcom - Autorité de Régulation de la Communication Audiovisuelle et Numérique",
+   "page": "https://www.data.gouv.fr/organizations/arcom-autorite-de-regulation-de-la-communication-audiovisuelle-et-numerique",
+   "permissions": {
+    "delete": false,
+    "edit": false,
+    "harvest": false,
+    "members": false,
+    "private": false
+   },
+   "slug": "arcom-autorite-de-regulation-de-la-communication-audiovisuelle-et-numerique",
+   "uri": "https://www.data.gouv.fr/api/1/organizations/arcom-autorite-de-regulation-de-la-communication-audiovisuelle-et-numerique/"
+  },
+  "resources": [
+   {
+    "checksum": null,
+    "created_at": "2026-01-30T15:45:29.981000+00:00",
+    "description": null,
+    "extras": {
+     "analysis:check_id": 56998911,
+     "analysis:checksum": "3a7c559735352f9667cbebe148b94ac284d135cd",
+     "analysis:content-length": 14760219,
+     "analysis:last-modified-at": "2026-10-20T11:55:52Z",
+     "analysis:last-modified-detection": "last-modified-header",
+     "analysis:mime-type": "text/plain",
+     "analysis:parsing:error": "create_table_query:error",
+     "analysis:parsing:finished_at": "2026-11-18T17:35:31.164244Z",
+     "analysis:parsing:started_at": "2026-11-18T17:34:07.940708Z",
+     "check:available": true,
+     "check:cors:allow-credentials": "true",
+     "check:cors:allow-headers": "Origin,Authorization,Accept,DNT,User-Agent,If-Modified-Since,Cache-Control,Content-Type,Range,sentry-trace,baggage",
+     "check:cors:allow-methods": "GET, OPTIONS",
+     "check:cors:allow-origin": "*",
+     "check:cors:max-age": "1728000",
+     "check:cors:status": 204,
+     "check:date": "2026-10-10T19:53:51.961766+00:00",
+     "check:headers:content-type": "text/csv",
+     "check:id": 54854576,
+     "check:status": 200,
+     "check:timeout": false
+    },
+    "filesize": 14760219,
+    "filetype": "file",
+    "format": "csv",
+    "geopf": null,
+    "harvest": null,
+    "id": "8e499093-0d03-45ad-a5a9-1edb2d0a243f",
+    "internal": {
+     "created_at_internal": "2026-01-30T15:45:29.981000+00:00",
+     "last_modified_internal": "2026-06-04T07:49:10.103000+00:00"
+    },
+    "last_modified": "2026-06-04T07:49:10.103000+00:00",
+    "latest": "https://www.data.gouv.fr/api/1/datasets/r/8e499093-0d03-45ad-a5a9-1edb2d0a243f",
+    "metrics": {
+     "views": 633
+    },
+    "mime": "text/csv",
+    "preview_url": null,
+    "schema": null,
+    "title": "2026 - Les Français et l'information - 2ème édition - ARCOM - Base anonymisée complète.csv",
+    "type": "main",
+    "url": "https://static.data.gouv.fr/resources/les-francais-et-linformation-barometre/20260604-074907/2026-les-francais-et-linformation-2eme-edition-arcom-base-anonymisee-complete.csv"
+   },
+   {
+    "checksum": null,
+    "created_at": "2026-01-30T15:45:35.872000+00:00",
+    "description": null,
+    "extras": {
+     "analysis:check_id": 57030088,
+     "analysis:checksum": "54dcdde0f02df437e184e042f2bde5323ea5125a",
+     "analysis:content-length": 126490,
+     "analysis:last-modified-at": "2026-10-20T11:55:31Z",
+     "analysis:last-modified-detection": "last-modified-header",
+     "analysis:mime-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "analysis:parsing:finished_at": "2026-11-18T22:28:44.111341Z",
+     "analysis:parsing:parquet_size": 33512,
+     "analysis:parsing:parquet_url": "https://hydra.s3.rbx.io.cloud.ovh.net/parquet/3fd85890-6af6-4d56-8f5a-60da23c9fe48.parquet",
+     "analysis:parsing:parsing_table": "c234bf53534ec753e4177c27473a47cf",
+     "analysis:parsing:started_at": "2026-11-18T22:28:43.710791Z",
+     "check:available": true,
+     "check:cors:allow-credentials": "true",
+     "check:cors:allow-headers": "Origin,Authorization,Accept,DNT,User-Agent,If-Modified-Since,Cache-Control,Content-Type,Range,sentry-trace,baggage",
+     "check:cors:allow-methods": "GET, OPTIONS",
+     "check:cors:allow-origin": "*",
+     "check:cors:max-age": "1728000",
+     "check:cors:status": 204,
+     "check:date": "2026-06-04T07:49:44.866230+00:00",
+     "check:headers:content-length": 126490,
+     "check:headers:content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "check:id": 47861847,
+     "check:status": 200,
+     "check:timeout": false
+    },
+    "filesize": 126490,
+    "filetype": "file",
+    "format": "xlsx",
+    "geopf": null,
+    "harvest": null,
+    "id": "3fd85890-6af6-4d56-8f5a-60da23c9fe48",
+    "internal": {
+     "created_at_internal": "2026-01-30T15:45:35.872000+00:00",
+     "last_modified_internal": "2026-06-04T07:49:39.877000+00:00"
+    },
+    "last_modified": "2026-06-04T07:49:39.877000+00:00",
+    "latest": "https://www.data.gouv.fr/api/1/datasets/r/3fd85890-6af6-4d56-8f5a-60da23c9fe48",
+    "metrics": {
+     "views": 379
+    },
+    "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "preview_url": "https://explore.data.gouv.fr/fr/resources/3fd85890-6af6-4d56-8f5a-60da23c9fe48",
+    "schema": null,
+    "title": "2026 - Les Français et l'information - 2ème édition - ARCOM - Datamap.xlsx",
+    "type": "documentation",
+    "url": "https://static.data.gouv.fr/resources/les-francais-et-linformation-barometre/20260604-074939/2026-les-francais-et-linformation-2eme-edition-arcom-datamap.xlsx"
+   },
+   {
+    "checksum": null,
+    "created_at": "2026-01-30T15:45:42.287000+00:00",
+    "description": null,
+    "extras": {
+     "analysis:check_id": 56785791,
+     "analysis:checksum": "886d97eb0603a3edb6facffd6c7c13dfbfd47a01",
+     "analysis:content-length": 160119,
+     "analysis:last-modified-at": "2026-10-20T11:55:12+00:00",
+     "analysis:last-modified-detection": "last-modified-header",
+     "analysis:mime-type": "application/pdf",
+     "check:available": true,
+     "check:cors:allow-credentials": "true",
+     "check:cors:allow-headers": "Origin,Authorization,Accept,DNT,User-Agent,If-Modified-Since,Cache-Control,Content-Type,Range,sentry-trace,baggage",
+     "check:cors:allow-methods": "GET, OPTIONS",
+     "check:cors:allow-origin": "*",
+     "check:cors:max-age": "1728000",
+     "check:cors:status": 204,
+     "check:date": "2026-01-30T15:45:46.078000",
+     "check:headers:content-length": 160119,
+     "check:headers:content-type": "application/pdf",
+     "check:id": 40571415,
+     "check:status": 200,
+     "check:timeout": false
+    },
+    "filesize": 160119,
+    "filetype": "file",
+    "format": "pdf",
+    "geopf": null,
+    "harvest": null,
+    "id": "27b0aac6-d4d8-4785-ac8c-fd0a550973db",
+    "internal": {
+     "created_at_internal": "2026-01-30T15:45:42.287000+00:00",
+     "last_modified_internal": "2026-01-30T15:45:42.462000+00:00"
+    },
+    "last_modified": "2026-01-30T15:45:42.462000+00:00",
+    "latest": "https://www.data.gouv.fr/api/1/datasets/r/27b0aac6-d4d8-4785-ac8c-fd0a550973db",
+    "metrics": {
+     "views": 369
+    },
+    "mime": "application/pdf",
+    "preview_url": null,
+    "schema": null,
+    "title": "2026 - Les Français et information - 2ème édition - ARCOM - Guide d'utilisation des données.pdf",
+    "type": "documentation",
+    "url": "https://static.data.gouv.fr/resources/les-francais-et-linformation-barometre/20260130-154542/2026-les-francais-et-information-2eme-edition-arcom-guide-dutilisation-des-donnees.pdf"
+   },
+   {
+    "checksum": {
+     "type": "sha1",
+     "value": "a693bb23e712b3446d788c799585592a9a30e133"
+    },
+    "created_at": "2025-05-13T10:13:37.745000+00:00",
+    "description": "Questionnaire de l'enquête\n",
+    "extras": {
+     "analysis:check_id": 54588239,
+     "analysis:checksum": "a693bb23e712b3446d788c799585592a9a30e133",
+     "analysis:content-length": 1238654,
+     "analysis:last-modified-at": "2026-07-02T17:06:02+00:00",
+     "analysis:last-modified-detection": "last-modified-header",
+     "analysis:mime-type": "application/pdf",
+     "check:available": true,
+     "check:cors:allow-credentials": "true",
+     "check:cors:allow-headers": "Origin,Authorization,Accept,DNT,User-Agent,If-Modified-Since,Cache-Control,Content-Type,Range,sentry-trace,baggage",
+     "check:cors:allow-methods": "GET, OPTIONS",
+     "check:cors:allow-origin": "*",
+     "check:cors:max-age": "1728000",
+     "check:cors:status": 204,
+     "check:date": "2026-11-14T20:58:31.267450+00:00",
+     "check:headers:content-length": 1238654,
+     "check:headers:content-type": "application/pdf",
+     "check:id": 56832197,
+     "check:status": 200,
+     "check:timeout": false
+    },
+    "filesize": 1238654,
+    "filetype": "file",
+    "format": "pdf",
+    "geopf": null,
+    "harvest": null,
+    "id": "23bc394b-e2b7-4fbc-8e14-d517fabaccf5",
+    "internal": {
+     "created_at_internal": "2025-05-13T10:13:37.745000+00:00",
+     "last_modified_internal": "2026-01-30T15:42:23.584000+00:00"
+    },
+    "last_modified": "2026-01-30T15:42:23.584000+00:00",
+    "latest": "https://www.data.gouv.fr/api/1/datasets/r/23bc394b-e2b7-4fbc-8e14-d517fabaccf5",
+    "metrics": {
+     "views": 519
+    },
+    "mime": "application/pdf",
+    "preview_url": null,
+    "schema": null,
+    "title": "2024 - Les Français et l'information - Questionnaire ",
+    "type": "documentation",
+    "url": "https://static.data.gouv.fr/resources/les-francais-et-linformation-2024/20250513-101337/les-francais-et-l-information-questionnaire-vdef.pdf"
+   },
+   {
+    "checksum": {
+     "type": "sha1",
+     "value": "7819375b6c4850b8fae561e2e2627e1b96996be0"
+    },
+    "created_at": "2024-04-30T16:30:36.787000+00:00",
+    "description": "Base de données de l'étude les français et l'information",
+    "extras": {
+     "analysis:check_id": 56739993,
+     "analysis:checksum": "7819375b6c4850b8fae561e2e2627e1b96996be0",
+     "analysis:content-length": 5545125,
+     "analysis:last-modified-at": "2026-10-20T09:44:30+00:00",
+     "analysis:last-modified-detection": "last-modified-header",
+     "analysis:mime-type": "text/plain",
+     "analysis:parsing:finished_at": "2026-11-13T17:49:08.598903+00:00",
+     "analysis:parsing:parquet_size": 2591207,
+     "analysis:parsing:parquet_url": "https://hydra.s3.rbx.io.cloud.ovh.net/parquet/5b541c73-c904-45e2-9977-e12237a2e9a6.parquet",
+     "analysis:parsing:parsing_table": "7e75f5fc78b2f6ab38ef3054506e1c2a",
+     "analysis:parsing:started_at": "2026-11-13T17:48:52.244681+00:00",
+     "check:available": true,
+     "check:cors:allow-credentials": "true",
+     "check:cors:allow-headers": "Origin,Authorization,Accept,DNT,User-Agent,If-Modified-Since,Cache-Control,Content-Type,Range,sentry-trace,baggage",
+     "check:cors:allow-methods": "GET, OPTIONS",
+     "check:cors:allow-origin": "*",
+     "check:cors:max-age": "1728000",
+     "check:cors:status": 204,
+     "check:date": "2026-11-14T22:22:34.463862+00:00",
+     "check:headers:content-type": "text/plain",
+     "check:id": 56836044,
+     "check:status": 200,
+     "check:timeout": false
+    },
+    "filesize": 5545125,
+    "filetype": "file",
+    "format": "txt",
+    "geopf": null,
+    "harvest": null,
+    "id": "5b541c73-c904-45e2-9977-e12237a2e9a6",
+    "internal": {
+     "created_at_internal": "2024-04-30T16:30:36.787000+00:00",
+     "last_modified_internal": "2026-01-30T15:42:15.754000+00:00"
+    },
+    "last_modified": "2026-01-30T15:42:15.754000+00:00",
+    "latest": "https://www.data.gouv.fr/api/1/datasets/r/5b541c73-c904-45e2-9977-e12237a2e9a6",
+    "metrics": {
+     "views": 874
+    },
+    "mime": "text/plain",
+    "preview_url": "https://explore.data.gouv.fr/fr/resources/5b541c73-c904-45e2-9977-e12237a2e9a6",
+    "schema": null,
+    "title": "2024 - Les Français et l'information - ARCOM - base anonymisée complète",
+    "type": "main",
+    "url": "https://static.data.gouv.fr/resources/etude-sur-les-francais-et-linformation/20240430-163036/les-francais-et-l-information-arcom-2024-base-anonymisee.txt"
+   },
+   {
+    "checksum": {
+     "type": "sha1",
+     "value": "ef8e37e9beb37ac5ec9f130f9b1f4fc54b43e6fa"
+    },
+    "created_at": "2024-04-30T16:28:35.992000+00:00",
+    "description": "Base de données de l'étude Les Français et l'information ",
+    "extras": {
+     "analysis:check_id": 56774863,
+     "analysis:checksum": "ef8e37e9beb37ac5ec9f130f9b1f4fc54b43e6fa",
+     "analysis:content-length": 5308201,
+     "analysis:last-modified-at": "2026-10-20T09:44:26+00:00",
+     "analysis:last-modified-detection": "last-modified-header",
+     "analysis:mime-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "analysis:parsing:finished_at": "2026-11-14T01:33:07.120588+00:00",
+     "analysis:parsing:parquet_size": 2591154,
+     "analysis:parsing:parquet_url": "https://hydra.s3.rbx.io.cloud.ovh.net/parquet/65386c3a-b8e2-46a4-9d50-534734ad3908.parquet",
+     "analysis:parsing:parsing_table": "1a5f9cd6972e5dfdc7aacf95f7ef12e4",
+     "analysis:parsing:started_at": "2026-11-14T01:31:40.773626+00:00",
+     "check:available": true,
+     "check:cors:allow-credentials": "true",
+     "check:cors:allow-headers": "Origin,Authorization,Accept,DNT,User-Agent,If-Modified-Since,Cache-Control,Content-Type,Range,sentry-trace,baggage",
+     "check:cors:allow-methods": "GET, OPTIONS",
+     "check:cors:allow-origin": "*",
+     "check:cors:max-age": "1728000",
+     "check:cors:status": 204,
+     "check:date": "2026-11-18T12:36:06.724289Z",
+     "check:headers:content-length": 5308201,
+     "check:headers:content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "check:id": 56991540,
+     "check:status": 200,
+     "check:timeout": false
+    },
+    "filesize": 5308201,
+    "filetype": "file",
+    "format": "xlsx",
+    "geopf": null,
+    "harvest": null,
+    "id": "65386c3a-b8e2-46a4-9d50-534734ad3908",
+    "internal": {
+     "created_at_internal": "2024-04-30T16:28:35.992000+00:00",
+     "last_modified_internal": "2026-01-30T15:42:05.930000+00:00"
+    },
+    "last_modified": "2026-01-30T15:42:05.930000+00:00",
+    "latest": "https://www.data.gouv.fr/api/1/datasets/r/65386c3a-b8e2-46a4-9d50-534734ad3908",
+    "metrics": {
+     "views": 933
+    },
+    "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "preview_url": "https://explore.data.gouv.fr/fr/resources/65386c3a-b8e2-46a4-9d50-534734ad3908",
+    "schema": null,
+    "title": "2024 - Les Français et l'information - ARCOM - base anonymisée complète",
+    "type": "main",
+    "url": "https://static.data.gouv.fr/resources/etude-sur-les-francais-et-linformation/20240430-162835/les-francais-et-l-information-arcom-2024-base-anonymisee.xlsx"
+   },
+   {
+    "checksum": {
+     "type": "sha1",
+     "value": "744bdcad1b165e365598d3b0b45986e8260a9a4c"
+    },
+    "created_at": "2024-04-26T16:23:03.164000+00:00",
+    "description": "Document répertoriant les codes, questions et modalités pour l'utilisation de la base de données de l'étude sur les français et l'information ",
+    "extras": {
+     "analysis:check_id": 56783561,
+     "analysis:checksum": "744bdcad1b165e365598d3b0b45986e8260a9a4c",
+     "analysis:content-length": 89956,
+     "analysis:last-modified-at": "2026-10-20T09:44:19+00:00",
+     "analysis:last-modified-detection": "last-modified-header",
+     "analysis:mime-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "analysis:parsing:finished_at": "2026-11-14T03:46:08.914787+00:00",
+     "analysis:parsing:parquet_size": 33841,
+     "analysis:parsing:parquet_url": "https://hydra.s3.rbx.io.cloud.ovh.net/parquet/4d847a93-4cce-45a6-aa13-7aab336b967c.parquet",
+     "analysis:parsing:parsing_table": "8d7ea63a0fc0d45887dc4a41a9fe326b",
+     "analysis:parsing:started_at": "2026-11-14T03:46:08.508061+00:00",
+     "check:available": true,
+     "check:cors:allow-credentials": "true",
+     "check:cors:allow-headers": "Origin,Authorization,Accept,DNT,User-Agent,If-Modified-Since,Cache-Control,Content-Type,Range,sentry-trace,baggage",
+     "check:cors:allow-methods": "GET, OPTIONS",
+     "check:cors:allow-origin": "*",
+     "check:cors:max-age": "1728000",
+     "check:cors:status": 204,
+     "check:date": "2026-01-30T15:42:07.344000",
+     "check:headers:content-length": 89956,
+     "check:headers:content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+     "check:id": 40571237,
+     "check:status": 200,
+     "check:timeout": false
+    },
+    "filesize": 89956,
+    "filetype": "file",
+    "format": "xlsx",
+    "geopf": null,
+    "harvest": null,
+    "id": "4d847a93-4cce-45a6-aa13-7aab336b967c",
+    "internal": {
+     "created_at_internal": "2024-04-26T16:23:03.164000+00:00",
+     "last_modified_internal": "2026-01-30T15:41:57.445000+00:00"
+    },
+    "last_modified": "2026-01-30T15:41:57.445000+00:00",
+    "latest": "https://www.data.gouv.fr/api/1/datasets/r/4d847a93-4cce-45a6-aa13-7aab336b967c",
+    "metrics": {
+     "views": 697
+    },
+    "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "preview_url": "https://explore.data.gouv.fr/fr/resources/4d847a93-4cce-45a6-aa13-7aab336b967c",
+    "schema": null,
+    "title": "2024 - Les Français et l'information - ARCOM - Datamap",
+    "type": "documentation",
+    "url": "https://static.data.gouv.fr/resources/etude-sur-les-francais-et-linformation/20240426-162303/les-francais-et-l-information-arcom-2024-datamap.xlsx"
+   },
+   {
+    "checksum": {
+     "type": "sha1",
+     "value": "42571085c3c4636623012c0c8926977a5d1f412d"
+    },
+    "created_at": "2024-04-26T16:16:24.573000+00:00",
+    "description": "Document présentant la base de données et ses principes d'utilisation ",
+    "extras": {
+     "analysis:check_id": 56750932,
+     "analysis:checksum": "42571085c3c4636623012c0c8926977a5d1f412d",
+     "analysis:content-length": 90794,
+     "analysis:last-modified-at": "2026-10-20T09:44:18+00:00",
+     "analysis:last-modified-detection": "last-modified-header",
+     "analysis:mime-type": "application/pdf",
+     "check:available": true,
+     "check:cors:allow-credentials": "true",
+     "check:cors:allow-headers": "Origin,Authorization,Accept,DNT,User-Agent,If-Modified-Since,Cache-Control,Content-Type,Range,sentry-trace,baggage",
+     "check:cors:allow-methods": "GET, OPTIONS",
+     "check:cors:allow-origin": "*",
+     "check:cors:max-age": "1728000",
+     "check:cors:status": 204,
+     "check:date": "2026-01-30T15:42:41.203000",
+     "check:headers:content-length": 90794,
+     "check:headers:content-type": "application/pdf",
+     "check:id": 40571270,
+     "check:status": 200,
+     "check:timeout": false
+    },
+    "filesize": 90794,
+    "filetype": "file",
+    "format": "pdf",
+    "geopf": null,
+    "harvest": null,
+    "id": "00301c52-2cb1-4284-af96-e243f5fe4be5",
+    "internal": {
+     "created_at_internal": "2024-04-26T16:16:24.573000+00:00",
+     "last_modified_internal": "2026-01-30T15:42:30.926000+00:00"
+    },
+    "last_modified": "2026-01-30T15:42:30.926000+00:00",
+    "latest": "https://www.data.gouv.fr/api/1/datasets/r/00301c52-2cb1-4284-af96-e243f5fe4be5",
+    "metrics": {
+     "views": 632
+    },
+    "mime": "application/pdf",
+    "preview_url": null,
+    "schema": null,
+    "title": "2024 - Les Français et l'information - Guide d'utilisation ",
+    "type": "documentation",
+    "url": "https://static.data.gouv.fr/resources/etude-sur-les-francais-et-linformation/20240426-161624/les-francais-et-l-information-guide-d-utilisation-des-donnees.pdf"
+   }
+  ]
+ }
+}

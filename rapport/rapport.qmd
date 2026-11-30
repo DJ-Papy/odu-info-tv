@@ -1,0 +1,295 @@
+---
+title: "Les JT ont-ils perdu leur place ?"
+subtitle: "Données du CNC, de l'INA et de l'Arcom, de 1998 à 2025"
+author: "Florian Privat (projet personnel)"
+date: 2026-11-28
+lang: fr
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-title: "Sommaire"
+    number-sections: true
+    theme: [default, ../style/theme.scss]
+    include-in-header: ../style/polices.html
+    title-block-banner: true
+    fig-responsive: true
+    html-math-method: plain
+execute:
+  echo: false
+  warning: false
+---
+
+```{python}
+#| include: false
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path.cwd().parent))
+import plotly.io as pio
+pio.renderers.default = "notebook"
+from IPython.display import Markdown
+from pipeline import figures as F
+from pipeline.chiffres import calculer, fr, pc, mmss
+C = calculer()
+```
+
+::: {.callout-note appearance="simple"}
+**En bref.** La part des journaux télévisés (JT) dans les programmes n'a pas été « divisée par deux » : la
+baisse apparente vient d'un changement du nombre de chaînes mesurées en 2011. À périmètre comparable, les
+JT gardent leur place dans l'offre, restent le genre le plus regardé par heure diffusée, et trois quarts des
+Français intéressés par l'information en regardent un régulièrement. Ils ne se sont pas uniformisés. Ce qui
+change vraiment, c'est le chemin vers l'information selon l'âge : la télévision pour les plus âgés, les
+réseaux sociaux pour les moins de 35 ans.
+:::
+
+# Introduction
+
+## Origine du projet
+
+Ce projet personnel prolonge un travail réalisé en 2026 pour le défi « Les Françaises et Français face à
+l'information » de l'Open Data University (saison 4, avec data.gouv.fr). Le défi proposait d'enquêter sur
+l'offre d'information audiovisuelle et sur la façon dont les Français la consomment, à partir de données
+ouvertes de l'INA, du CNC et de l'Arcom. La version 1 en était le livrable ; cette version 2 a été menée
+ensuite, en dehors du cadre du défi.
+
+## Pourquoi une version 2
+
+La première version (avril 2026) affirmait que la part des JT dans l'offre télévisée avait été
+« divisée par deux en 25 ans » (`{python} fr(C["offre_1998"])` % en 1998 contre `{python} fr(C["offre_fin"])` %
+aujourd'hui) alors que leur part dans l'audience restait élevée. Une relecture critique a montré que ce
+constat reposait surtout sur un effet de mesure : en 2011, le CNC passe de 6 chaînes mesurées à l'ensemble
+des chaînes gratuites de la TNT. Comparer 1998 à 2024, c'est comparer deux périmètres différents. Cette
+version reprend le travail depuis les fichiers sources, avec une méthode qui tient compte de ces ruptures.
+
+## Problématique
+
+> **Les JT ont-ils perdu leur place ? Ce que la télévision diffuse, ce que les Français regardent et ce
+> qu'ils disent de leur information (1998–2025).**
+
+Quatre questions, chacune avec ses données :
+
+| | Question | Données |
+|---|---|---|
+| Q1 | À périmètre comparable, la place des JT dans l'offre a-t-elle reculé ? | CNC, INA |
+| Q2 | Que contiennent les JT, et se ressemblent-ils de plus en plus ? | INA |
+| Q3 | Les JT sont-ils moins regardés ? | CNC |
+| Q4 | Comment les Français disent-ils s'informer, et quelle place garde le JT selon l'âge ? | Arcom |
+
+# Données
+
+Toutes les données sont ouvertes et téléchargées automatiquement depuis data.gouv.fr par
+`scripts/telecharger_donnees.py`, qui enregistre pour chaque fichier sa licence, ses dates et une empreinte
+SHA-256 (`data/metadata/sources.csv`).
+
+| Jeu de données | Producteur | Période | Rôle | Licence |
+|---|---|---|---|---|
+| Audience de la télévision (onglet « O&C ») | CNC (d'après Médiamétrie) | 1998–2025 | Part de chaque genre dans l'offre et dans la consommation | Licence Ouverte |
+| Classement thématique des sujets de JT | INA | 2000–2020 | Sujets des JT du soir de TF1, France 2, France 3, M6, Arte : thème, nombre, durée, chaque jour | Licence Ouverte |
+| Les Français et l'information – Baromètre | Arcom | vagues 2023 et 2025 | Réponses individuelles anonymisées (≈ 3 350 personnes par vague) | Licence Ouverte v2 |
+| Financement, VàD, télévision de rattrapage, films à la télévision, programmes audiovisuels | CNC | variable | Contexte, non utilisés dans les résultats ci-dessous | Licence Ouverte |
+
+Deux précisions de périmètre comptent pour la lecture :
+
+- Les chaînes d'information en continu (BFMTV, CNews, LCI, franceinfo) **ne font pas partie** du périmètre
+  « O&C » du CNC. Les parts d'offre et de consommation portent donc sur les JT des chaînes généralistes.
+- Les données INA s'arrêtent en 2020 : il n'existe pas de données ouvertes sur les thèmes des JT après
+  cette date, ni sur ceux des chaînes d'information.
+
+# Méthode
+
+**Ruptures de périmètre.** La série CNC est découpée en deux régimes : 1998–2010 (6 chaînes historiques)
+et 2011–2025 (chaînes gratuites de la TNT). On ne compare jamais une année d'un régime à une année de
+l'autre. Dans chaque régime, on mesure la **tendance** (variation moyenne par an, par régression linéaire)
+avec son intervalle de confiance à 95 %.
+
+**Valeurs arrondies.** Le CNC publie 2018–2023 arrondies à l'unité. Pour mesurer l'effet de cet arrondi,
+la tendance est recalculée 5 000 fois en remplaçant chaque valeur arrondie par une valeur tirée au hasard
+dans son intervalle (± 0,5 point).
+
+**Volumes sans effet de périmètre.** Avec l'INA, on mesure des **minutes** de sujets par jour : un volume ne
+dépend pas du nombre de chaînes mesurées, contrairement à une part.
+
+**Contenu.** La ressemblance entre deux JT est mesurée par la distance de Jensen-Shannon entre leurs
+répartitions thématiques (0 = même répartition, 1 = aucun thème commun). Les pics d'actualité sont les mois
+où un thème s'écarte de son niveau habituel de plus de 4 écarts « robustes » (calculés sur la médiane, pour
+que les pics ne faussent pas la référence).
+
+**Sondage Arcom.** Les deux bases n'ont pas le même format : elles sont ramenées à une table commune, puis
+toutes les proportions sont pondérées. Les intervalles de confiance tiennent compte de la perte de précision
+due à la pondération (effectif efficace de Kish, ≈ 2 000 au lieu de 3 350). Les écarts entre vagues sont
+testés avec une correction pour comparaisons multiples (Holm).
+
+**Vérifications.** 34 tests automatiques contrôlent les données (années complètes, parts qui totalisent
+100 %…) et recalculent les résultats clés par un second code indépendant. Le recodage du sondage Arcom
+retrouve à 1 point près les 13 chiffres publiés par l'Arcom.
+
+**Indicateur écarté.** Les « minutes de JT regardées par jour » auraient été parlantes, mais la durée d'écoute
+de Médiamétrie change de définition en 2011, 2014, 2016, 2018 et 2024 : la série n'est pas comparable.
+
+# Résultats
+
+## Q1 — L'offre : pas de recul à périmètre comparable
+
+```{python}
+F.offre_conso_jt()
+```
+
+- Entre 1998 et 2010, la part des JT dans l'offre passe de `{python} fr(C["offre_1998"])` % à
+  `{python} fr(C["offre_2010"])` % : tendance de `{python} fr(C["pente_offre_R1"], 2)` point par an,
+  intervalle [`{python} fr(C["ic_bas_offre_R1"], 2)` ; `{python} fr(C["ic_haut_offre_R1"], 2)`], donc
+  pas de recul démontrable.
+- Entre 2011 et `{python} C["annee_fin"]`, elle passe de `{python} fr(C["offre_2011"])` % à
+  `{python} fr(C["offre_fin"], 2)` %, là encore sans tendance nette.
+- La chute de `{python} fr(-C["saut_offre"])` points entre 2010 et 2011 correspond au changement de
+  périmètre.
+
+```{python}
+F.minutes_ina()
+```
+
+Les données INA, qui ne dépendent pas du nombre de chaînes, vont dans le même sens : les JT du soir des
+cinq chaînes diffusent `{python} fr(C["ina_min_fin"], 0)` minutes de sujets par jour en 2017–2019, contre
+`{python} fr(C["ina_min_debut"], 0)` en 2000–2002 (+`{python} fr(C["ina_pente"])` min par an, intervalle
+[`{python} fr(C["ina_ic_bas"])` ; `{python} fr(C["ina_ic_haut"])`]). Les sujets sont moins nombreux
+(`{python} fr(C["ina_suj_debut"], 0)` → `{python} fr(C["ina_suj_fin"], 0)` par jour) mais plus longs
+(`{python} mmss(C["ina_duree_sujet_debut"])` → `{python} mmss(C["ina_duree_sujet_fin"])` en moyenne). La hausse
+vient presque entièrement de M6 (+`{python} fr(C["ina_ecart_chaine"]["M6"])` min par jour) ; TF1
+(`{python} fr(C["ina_ecart_chaine"]["TF1"])`) et Arte (`{python} fr(C["ina_ecart_chaine"]["Arte"])`)
+reculent légèrement.
+
+## Q3 — La consommation : stable, puis en baisse, puis remontée
+
+- Entre 1998 et 2010, la part des JT dans l'écoute passe de `{python} fr(C["conso_1998"])` % à
+  `{python} fr(C["conso_2010"])` %, sans tendance démontrable.
+- Entre 2011 et 2017, elle recule nettement (`{python} fr(C["conso_2011"])` % → `{python} fr(C["conso_2017"])` %),
+  puis se situe plus haut depuis 2018 (`{python} fr(C["conso_2018_fin"])` % en moyenne). Cette remontée
+  coïncide avec la prise en compte de l'écoute hors du téléviseur par Médiamétrie (2018) et avec la crise
+  sanitaire (2020) : les données ne permettent pas de faire la part des choses.
+
+```{python}
+F.rendement_genres()
+```
+
+Le **rendement d'audience** (part de l'écoute ÷ part de l'offre) des JT est le plus élevé de tous les genres,
+chaque année de 1998 à 2025 (`{python} fr(C["rdt_jt_fin"], 2)` en `{python} C["annee_fin"]`, contre
+`{python} fr(C["rdt_sport_fin"], 2)` pour le sport et `{python} fr(C["rdt_jeux_fin"], 2)` pour les jeux). Deux
+précautions : ce rapport mesure surtout l'horaire de diffusion (les JT passent aux heures de forte audience),
+pas une « demande insatisfaite » ; et le changement de périmètre de 2011 le multiplie à lui seul par
+`{python} fr(C["rdt_ratio_rupture"], 2)`. On ne compare donc que des années d'un même régime.
+
+## Q2 — Le contenu : des JT qui ne s'uniformisent pas
+
+```{python}
+F.themes_heatmap()
+```
+
+```{python}
+F.distance_chaines()
+```
+
+La distance thématique moyenne entre les cinq JT passe de `{python} fr(C["js_debut"], 2)` en 2000–2002 à
+`{python} fr(C["js_fin"], 2)` en 2017–2019 (+`{python} fr(C["js_pente"], 4)` par an, intervalle
+[`{python} fr(C["js_ic_bas"], 4)` ; `{python} fr(C["js_ic_haut"], 4)`]) : les JT se différencient légèrement,
+surtout du fait d'Arte. Les plus proches sont France 2 et France 3 (`{python} fr(C["js_f2_f3"], 2)`), puis
+France 2 et TF1 (`{python} fr(C["js_f2_tf1"], 2)`) ; Arte se tient à `{python} fr(C["js_arte_min"], 2)`–`{python} fr(C["js_arte_max"], 2)`
+de toutes les autres.
+
+```{python}
+F.faits_divers()
+```
+
+Les **faits divers** suivent la même trajectoire sur TF1 et France 2 : montée jusqu'en 2011–2013, creux en
+2016–2017, remontée en 2019. Il n'y a pas de tendance continue sur 2000–2019. M6 en diffuse le plus. Le
+nombre de sujets de faits divers augmente de `{python} pc(C["fd_sujets_2003_2012"])` entre 2003 et 2012,
+du même ordre que le « +73 % en dix ans » publié en 2013 et cité dans la présentation du défi.
+
+```{python}
+#| label: tbl-pics
+#| tbl-cap: "Principaux pics d'actualité (un mois par thème et par année)"
+Markdown(F.pics().to_markdown(index=False))
+```
+
+Les pics correspondent aux grands événements (Covid-19 en 2020, guerre d'Irak en 2003, attentats du
+11 septembre 2001, présidentielle 2017, Coupe du monde 2006). L'INA classe les attentats de 2015 dans le
+thème « Politique France » : un point à connaître avant toute réutilisation.
+
+## Q4 — Ce que les Français déclarent : une fracture d'âge
+
+```{python}
+F.q4_modes_vagues()
+```
+
+La télévision reste le premier moyen de s'informer chaque jour (`{python} pc(C["tv_q_2023"])` en 2023,
+`{python} pc(C["tv_q_2025"])` en 2025, écart non significatif) et le moyen préféré le plus cité
+(`{python} pc(C["pref_tv_2025"])`). La télévision, la radio ou la presse restent préférées par
+`{python} pc(C["pref_trad_2025"])` des Français, exactement comme en 2023. Les baisses de 2025 (radio,
+moteurs de recherche, médias en ligne : losanges sur le graphique, écarts significatifs) ne sont pas interprétables : le second
+terrain a eu lieu en été et le questionnaire a changé.
+
+```{python}
+F.q4_par_age()
+```
+
+```{python}
+F.q4_prefere_age()
+```
+
+L'écart se joue entre les âges : en 2025, `{python} pc(C["tv_1524"][1])` des 18–24 ans s'informent chaque
+jour par la télévision contre `{python} pc(C["tv_65"])` des 65 ans et plus ; pour les réseaux sociaux, c'est
+l'inverse (`{python} pc(C["rs_1524"][1])` contre `{python} pc(C["rs_65"])`). Pour `{python} pc(C["pref_rs_1524_2025"])`
+des 15–24 ans, le moyen préféré est désormais les réseaux sociaux, les plateformes ou l'IA
+(`{python} pc(C["pref_rs_1524_2023"])` en 2023, écart non significatif).
+
+Le JT garde pourtant une place commune : parmi les personnes intéressées par l'information générale (87 %
+des Français), `{python} pc(C["jt_2025"])` en regardent un régulièrement (`{python} pc(C["jt_2023"])` en 2023),
+et `{python} pc(C["jt_1524_2025"])` chez les 15–24 ans.
+
+# Limites
+
+- **Périmètres.** Les chaînes d'information en continu sont hors du périmètre CNC ; l'INA s'arrête en 2020.
+- **Précision.** Valeurs CNC arrondies à l'unité en 2018–2023.
+- **Comparabilité Arcom.** Terrain d'hiver (2023) contre terrain d'été (2025), changement d'institut et de
+  variables de redressement, « mode principal » devenu « mode préféré », ajout de l'IA, tranches d'âge
+  différentes (seuls 15–24, 25–34 et 35 ans et plus sont communs). En 2023, les modes en ligne n'ont pas été
+  posés aux personnes interrogées par téléphone (comptées comme non-utilisatrices, comme le fait l'Arcom).
+- **Quantité, pas qualité.** Les données disent combien de temps et quels thèmes, pas comment l'information
+  est traitée.
+- **Corrélations.** Les séries sont juxtaposées, jamais reliées par une relation de cause à effet.
+
+# Recommandations
+
+Pour les **producteurs de données** :
+
+1. **CNC** : republier 2018–2023 avec une décimale et documenter la rupture de 2011 dans le fichier ;
+   idéalement, fournir les volumes en heures, qui ne dépendent pas du périmètre.
+2. **INA** : prolonger le classement thématique après 2020 et l'étendre aux chaînes d'information en continu.
+3. **Arcom** : garder la même saison de terrain, la même formulation et les mêmes tranches d'âge d'une vague
+   à l'autre, pour que le baromètre puisse mesurer des évolutions.
+
+Pour les **acteurs de l'éducation aux médias** :
+
+4. Cibler en priorité les 15–34 ans, pour qui les réseaux sociaux sont devenus le premier accès à
+   l'information, en s'appuyant sur le JT, qui reste regardé régulièrement par deux tiers des jeunes
+   intéressés par l'information.
+
+Pour les **réutilisateurs** :
+
+5. Ne jamais comparer une part d'offre ou d'audience de part et d'autre de 2011 sans le signaler.
+
+# Données ouvertes et reproductibilité
+
+Le projet est entièrement reproductible depuis le dépôt
+[github.com/DJ-Papy/place-des-jt](https://github.com/DJ-Papy/place-des-jt) :
+
+```bash
+pip install -r requirements-dev.txt
+python scripts/telecharger_donnees.py      # sources brutes + registre SHA-256
+python -m pipeline.run_q1_q3
+python -m pipeline.run_q2
+python -m pipeline.run_q4
+pytest                                     # 34 contrôles
+```
+
+Les tables produites (`data/clean/*.csv`) sont publiées sous Licence Ouverte, en citant le CNC, l'INA et
+l'Arcom. Le journal des modifications (`CHANGELOG.md`) détaille ce qui a été corrigé depuis la v1.
+
+*Outils : Python (pandas, DuckDB, SciPy, Plotly), Quarto, pytest. Assistance : Claude (Anthropic).*

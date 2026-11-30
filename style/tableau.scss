@@ -1,0 +1,76 @@
+/* Surcouche du tableau de bord : interface en Archivo, texte plus petit, bandeau dans la barre de
+ * navigation. À charger après style/theme.scss. */
+
+/*-- scss:defaults --*/
+$font-size-root: 15px;
+$font-family-base: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$line-height-base: 1.5;
+
+/*-- scss:rules --*/
+.quarto-dashboard {
+  background: $fond-doux;
+
+  .navbar {
+    background: $encre !important;
+  }
+  .navbar-title {
+    font-stretch: 72%;
+    font-weight: 740;
+    font-size: 1.4rem;
+    letter-spacing: -0.005em;
+    border-left: 0.28em solid $rouge-bandeau;
+    padding-left: 0.4em;
+  }
+  .navbar-logo { display: none; }
+  .navbar .nav-link {
+    color: rgba(255, 255, 255, 0.78) !important;
+    font-weight: 500;
+  }
+  .navbar .nav-link.active, .navbar .nav-link:hover { color: #fff !important; }
+  .navbar .nav-link.active { box-shadow: inset 0 -3px 0 $rouge-bandeau; }
+  .quarto-dashboard-author, .navbar-author { color: rgba(255, 255, 255, 0.7); }
+
+  .card {
+    border: 1px solid $filet;
+    border-radius: 2px;
+    box-shadow: none;
+  }
+  .card-header {
+    background: #fff;
+    color: $titres;
+    font-weight: 650;
+    border-bottom: 1px solid $filet;
+  }
+  .card-body p { line-height: 1.55; }
+
+  /* Chiffres clés : même encre que le bandeau, chiffre en Archivo étroit */
+  .card.valuebox.bslib-card.bslib-value-box[class] {  // plus spécifique que la couleur imposée par Quarto
+    --bslib-color-bg: #fff;
+    --bslib-color-fg: #{$texte};
+    --bs-secondary-rgb: 255, 255, 255;
+    --bs-card-bg: #fff;
+    background-color: #fff !important;
+    color: $texte !important;
+    border: 1px solid $filet !important;
+    border-top: 4px solid $encre !important;
+    border-radius: 2px !important;
+    box-shadow: none !important;
+  }
+  .bslib-value-box .card-body, .bslib-value-box .value-box-grid { background: transparent !important; }
+  .bslib-value-box .value-box-title {
+    font-size: 0.9rem;
+    line-height: 1.3;
+    color: $texte-secondaire;
+    order: 2;
+  }
+  .bslib-value-box .value-box-value {
+    font-stretch: 72%;
+    font-weight: 740;
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    line-height: 1;
+    color: $encre;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 0.35rem;
+  }
+  .bslib-value-box .value-box-area { display: flex; flex-direction: column; justify-content: center; }
+}

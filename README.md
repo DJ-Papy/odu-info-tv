@@ -1,126 +1,104 @@
-# La Grande Inversion — ODU Saison 4
+# Les JT ont-ils perdu leur place ?
 
-> **Quand l'information recule dans l'offre télévisuelle mais pas dans la demande des Français**
+**Données du CNC, de l'INA et de l'Arcom, de 1998 à 2025**
+Projet personnel. Il prolonge un travail réalisé en 2026 pour le défi « Les Françaises et Français face à
+l'information » de l'Open Data University (saison 4, data.gouv.fr), dont la v1 était le livrable.
 
-[![Licence](https://img.shields.io/badge/licence-Etalab%202.0-blue)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/)
-[![Python](https://img.shields.io/badge/python-3.10%2B-green)](https://www.python.org/)
-[![Dash](https://img.shields.io/badge/dash-2.x-red)](https://dash.plotly.com/)
-[![data.gouv.fr](https://img.shields.io/badge/data.gouv.fr-ODU%20S4-orange)](https://www.data.gouv.fr/)
-
-> [!WARNING]
-> **Avertissement (27/11/2026) : comment lire ces chiffres.**
-> - La forte baisse de la part des JT dans l'offre (5,7 % → 2,2 %) s'explique pour l'essentiel par l'élargissement du périmètre de mesure en 2011 (6 chaînes historiques → chaînes de la TNT). À périmètre comparable, elle est faible : −0,5 pt entre 1998 et 2010, quasi stable ensuite. Le ratio ×5,3 ne vaut que pour le périmètre élargi (il était de ×2,6 en 2010).
-> - Les valeurs 2018–2023 sont conformes au fichier CNC « Audience de la télévision » (vérifié le 27/11/2026), qui les publie arrondies à l'unité : les écarts de quelques dixièmes de point sur ces années ne sont pas interprétables.
-> - Une version 2 corrigée est en préparation (branche `v2`). L'état publié le 07/04/2026 est conservé sous le tag `v1.0`.
-
----
+[![Licence](https://img.shields.io/badge/licence-Licence%20Ouverte%202.0-blue)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.11%2B-green)](requirements.txt)
+[![Tests](https://img.shields.io/badge/tests-35%20contr%C3%B4les-success)](tests/)
 
 ## Le constat
 
-En 25 ans, la part des JT dans l'offre a ete **divisee par deux** (5.7% a 2.2%), alors que la consommation reste **disproportionnellement elevee** (14.4% a 11.6%). Les Francais regardent **x5.3 plus de JT** que ce que les chaines proposent.
+| Question | Réponse courte | Données |
+|---|---|---|
+| **Q1.** À périmètre comparable, la place des JT dans l'offre a-t-elle reculé ? | **Non.** 5,7 % → 5,2 % entre 1998 et 2010, quasi stable depuis 2011. La « division par deux » vient du passage de 6 chaînes à la TNT en 2011. Les JT du soir diffusent même un peu plus de minutes de sujets qu'en 2000 (117 contre 112 par jour). | CNC, INA |
+| **Q2.** Les JT se ressemblent-ils de plus en plus ? | **Non**, ils se différencient légèrement (surtout Arte). Les faits divers ont monté jusqu'en 2011–2013 puis reculé : pas de hausse continue. | INA |
+| **Q3.** Sont-ils moins regardés ? | Stables jusqu'en 2010, en baisse de 2011 à 2017, plus haut depuis 2018. C'est le genre au meilleur rendement d'audience chaque année. | CNC |
+| **Q4.** Comment les Français disent-ils s'informer ? | La télévision reste le premier moyen (63 % chaque jour en 2025), mais **la fracture d'âge est nette** : 43 % des 18–24 ans s'informent chaque jour par la télévision, contre 78 % des 65 ans et plus ; 54 % des 15–24 ans préfèrent les réseaux sociaux, les plateformes ou l'IA. | Arcom |
 
-| Indicateur | Valeur 2024 |
-|---|---|
-| Ratio consommation / offre JT | **x5.3** |
-| Ecart demande - offre JT | **+9.4 points** |
-| Suroffre magazines et docs | **-10.3 points** |
-| Audience info continue cumulee | **8.1%** (2023) |
+## Livrables
 
----
+Site de la v2 : **https://dj-papy.github.io/place-des-jt/** (page d'accueil, rapport, tableau de bord, tables CSV).
 
-## Structure du depot
+- **Rapport** : [en ligne](https://dj-papy.github.io/place-des-jt/rapport.html) (source : `rapport/rapport.qmd`)
+- **Tableau de bord** : [en ligne](https://dj-papy.github.io/place-des-jt/tableau-de-bord.html) (source : `tableau-de-bord/index.qmd`)
+- **Données produites** : [`data/clean/`](data/clean/), tables CSV prêtes à réutiliser (Licence Ouverte)
 
-```
-odu-info-tv/
-├── dashboard/
-│   ├── app.py                      <- Dashboard Dash (Python, mode demo integre)
-│   └── assets/style.css
-├── data/
-│   ├── raw/                        <- Fichiers sources (non versionnes)
-│   ├── clean/                      <- Datasets nettoyes (CSV UTF-8)
-│   └── metadata/datapackage.json   <- Metadonnees Frictionless Data
-├── docs/
-│   ├── guide-methodologique.md     <- Guide complet (800+ lignes)
-│   ├── ODU_S4_Rapport.docx         <- Rapport Word (20 pages, 11 recommandations)
-│   └── ODU_S4_Presentation.pptx    <- PPT DSFR (9 slides)
-├── archive/                        <- Prototype a donnees illustratives (ne pas reutiliser)
-├── notebooks/
-├── requirements.txt
-├── LICENSE                         <- Etalab 2.0
-└── README.md
-```
+Les pages HTML ne sont pas versionnées ici : `scripts/construire_site.py` les reconstruit, et elles sont
+publiées depuis la branche `gh-pages`.
 
----
+Tous les chiffres du rapport et du tableau de bord sont lus dans `data/clean/` par `pipeline/chiffres.py` :
+aucun n'est saisi à la main.
 
-## Installation
+## Données sources
+
+| Jeu de données (data.gouv.fr) | Producteur | Période | Licence |
+|---|---|---|---|
+| Audience de la télévision (onglet O&C) | CNC | 1998–2025 | Licence Ouverte |
+| Classement thématique des sujets de journaux télévisés | INA | 2000–2020 | Licence Ouverte |
+| Les Français et l'information – Baromètre | Arcom | vagues 2023 et 2025 | Licence Ouverte v2 |
+| Financement de la télévision, VàD, télévision de rattrapage, films à la télévision, programmes audiovisuels | CNC | variable | Licence Ouverte |
+
+Les fichiers bruts ne sont pas versionnés : le script les télécharge et tient un registre (licence, dates,
+taille, empreinte SHA-256) dans [`data/metadata/sources.csv`](data/metadata/sources.csv).
+
+## Reproduire
 
 ```bash
-git clone https://github.com/DJ-Papy/odu-info-tv.git
-cd odu-info-tv
-python -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
-cd dashboard && python app.py
+pip install -r requirements-dev.txt
+python scripts/telecharger_donnees.py   # sources brutes + registre
+python -m pipeline.run_q1_q3            # offre et consommation (CNC, INA)
+python -m pipeline.run_q2               # contenu des JT (INA)
+python -m pipeline.run_q4               # usages déclarés (Arcom)
+pytest                                  # contrôles de qualité et contre-vérifications
+python scripts/construire_site.py        # rapport + tableau de bord + accueil dans _site/
 ```
 
-Ouvrir http://localhost:8050
+Le site est publié depuis la branche `gh-pages`, qui ne contient que le contenu de `_site/`.
 
-Les fichiers sources dans data/raw/ sont optionnels. Sans eux, le dashboard se lance en **mode demo**.
+## Méthode en bref
 
----
+- **Ruptures de périmètre** : les séries CNC sont découpées en deux régimes (1998–2010, 2011–2025) ; on ne
+  compare jamais une année d'un régime à une année de l'autre.
+- **Volumes plutôt que parts** quand le total de référence change (minutes de sujets INA).
+- **Sondage Arcom** : deux bases de formats différents harmonisées ; proportions pondérées ; intervalles de
+  confiance sur l'effectif efficace ; écarts entre vagues testés avec correction de Holm.
+- **Contrôles** : 35 tests, dont une relecture indépendante des fichiers sources et la vérification que le
+  recodage Arcom retrouve à 1 point près les 13 chiffres publiés par l'Arcom.
+- **Limites** : chaînes d'information en continu hors périmètre CNC ; INA arrêtée en 2020 ; valeurs CNC
+  arrondies à l'unité en 2018–2023 ; vagues Arcom de saisons différentes. Détails dans le rapport.
 
-## Dashboard (6 onglets)
+## Structure du dépôt
 
-| Onglet | Contenu |
-|---|---|
-| Le Paradoxe | Courbes offre vs demande, ecart par genre, reflexe crise |
-| Themes JT | 14 themes INA filtrables, mutations 2000-2019, duree par sujet |
-| Ecosysteme | Info continue, recettes pub (ME), mecanisme en 4 etapes |
-| Recommandations | 11 actions concretes (R1-R11) par public cible |
-| Lexique | 16 termes definis (EOD, RS, JT, TNT, Arcom, DSFR...) |
-| Donnees ouvertes | Datasets, indicateurs, stack technique |
+```
+├── scripts/telecharger_donnees.py   téléchargement des sources + registre SHA-256
+├── pipeline/                        chargement, indicateurs, figures, chiffres
+│   ├── sources.py  arcom.py         lecture et harmonisation des sources
+│   ├── indicateurs.py               tendances, rupture, rendement
+│   ├── run_q1_q3.py run_q2.py run_q4.py
+│   ├── figures.py chiffres.py       figures et chiffres partagés par les livrables
+├── tests/                           contrôles de qualité et contre-vérifications
+├── data/raw/                        sources brutes (non versionnées)
+├── data/clean/                      tables produites (versionnées)
+├── data/metadata/                   registre des sources, instantané des métadonnées data.gouv
+├── rapport/  tableau-de-bord/  site/ livrables Quarto (site/ = page d'accueil)
+├── style/                         thème commun et polices intégrées (SIL OFL)
+├── docs/cadrage-v2.md               note de cadrage et décisions
+└── archive/                         livrables de la v1, conservés pour l'historique
+```
 
-Chaque graphique inclut un encadre **Comment lire ce graphique** et un guide souris/clavier.
+## Historique
 
----
+La **v1** (avril 2026, tag `v1.0`), livrable du défi de l'Open Data University, concluait à une « Grande Inversion » : la part des JT dans l'offre aurait
+été divisée par deux. La **v2**, menée ensuite à titre personnel, montre que ce constat venait surtout d'un changement de périmètre de mesure
+en 2011, et élargit l'analyse au contenu des JT et aux usages déclarés. Le détail des corrections est dans
+[`CHANGELOG.md`](CHANGELOG.md).
 
-## 11 Recommandations
+## Citer ce projet
 
-**R1-R3 Medias et Arcom** : indicateur EOD dans les bilans, grilles en open data, indice regional
+> Privat, F. (2026). *Les JT ont-ils perdu leur place ? Données du CNC, de l'INA et de l'Arcom, de 1998 à 2025.* Projet personnel.
+> https://github.com/DJ-Papy/place-des-jt
 
-**R4-R6 Associations** : kit pedagogique, barometre citoyen, dashboard en mediatheque
-
-**R7-R9 Gouvernement** : prolonger INA post-2020, O&C info continue, schema data.gouv.fr
-
-**R10-R11 Technique** : pipeline DuckDB+Quarto, NLP sur sous-titres INA
-
----
-
-## Sources
-
-| Source | Producteur | Periode |
-|---|---|---|
-| Barometre JT TV (268K lignes) | INA | 2000-2020 |
-| Audience TV (O&C) | Mediametrie | 1998-2024 |
-| Financement TV | IREP | 2000-2020 |
-| Films, VaD, Replay | CNC | varie |
-
----
-
-## Identite graphique
-
-Palette **DSFR** (Design Systeme de l'Etat) :
-
-- Bleu France `#000091`
-- Rouge Marianne `#E1000F`
-- Vert Emeraude `#00A95F`
-- Orange Terre battue `#E4794A`
-
----
-
-## Licence
-
-[Licence Ouverte / Open Licence Etalab 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/)
-
----
-
-*Projet ODU Saison 4 - data.gouv.fr*
+Données : CNC, INA, Arcom, via data.gouv.fr. Outils : Python (pandas, DuckDB, SciPy, Plotly), Quarto, pytest.
+Assistance : Claude (Anthropic).

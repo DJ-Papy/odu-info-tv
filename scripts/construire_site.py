@@ -1,0 +1,68 @@
+"""Construit le site statique de la v2 dans _site/ (publié sur la branche gh-pages).
+
+Usage : python scripts/construire_site.py
+
+Prérequis : les tables data/clean/ à jour (pipeline.run_q1_q3, run_q2, run_q4) et Quarto.
+Le site contient : la page d'accueil, le rapport, le tableau de bord et les tables CSV.
+Les polices (style/polices/*.woff2, licence SIL OFL) sont intégrées aux pages via style/polices.html,
+généré ici : chaque page HTML reste un fichier autonome, lisible hors ligne.
+"""
+
+from __future__ import annotations
+
+import base64
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parents[1]
+POLICES = RACINE / "style" / "polices"
+# (famille, fichier, graisses, largeurs, style)
+FACES = [
+    ("Archivo", "archivo-latin-wdth-wght.woff2", "100 900", "62% 125%", "normal"),
+    ("Source Serif 4", "source-serif-4-latin-wght.woff2", "200 900", "100%", "normal"),
+    ("Source Serif 4", "source-serif-4-latin-wght-italique.woff2", "200 900", "100%", "italic"),
+]
+SITE = RACINE / "_site"
+PAGES = {  # source Quarto → nom dans le site
+    RACINE / "site" / "index.qmd": "index.html",
+    RACINE / "rapport" / "rapport.qmd": "rapport.html",
+    RACINE / "tableau-de-bord" / "index.qmd": "tableau-de-bord.html",
+}
+
+
+def generer_polices() -> Path:
+    """Écrit style/polices.html : les @font-face avec les polices encodées en base64."""
+    regles = []
+    for famille, fichier, graisses, largeurs, style in FACES:
+        donnees = base64.b64encode((POLICES / fichier).read_bytes()).decode("ascii")
+        regles.append(
+            f"@font-face{{font-family:'{famille}';font-style:{style};font-weight:{graisses};"
+            f"font-stretch:{largeurs};font-display:swap;"
+            f"src:url(data:font/woff2;base64,{donnees}) format('woff2');}}")
+    cible = RACINE / "style" / "polices.html"
+    cible.write_text("<style>\n" + "\n".join(regles) + "\n</style>\n", encoding="utf-8")
+    return cible
+
+
+def main() -> int:
+    generer_polices()
+    if SITE.exists():
+        shutil.rmtree(SITE)
+    (SITE / "donnees").mkdir(parents=True)
+    for source, cible in PAGES.items():
+        print(f"rendu de {source.relative_to(RACINE)}")
+        subprocess.run(["quarto", "render", source.name], cwd=source.parent, check=True)
+        shutil.copy2(source.with_suffix(".html"), SITE / cible)
+    for csv in sorted((RACINE / "data" / "clean").glob("*.csv")):
+        shutil.copy2(csv, SITE / "donnees" / csv.name)
+    shutil.copy2(RACINE / "data" / "metadata" / "sources.csv", SITE / "donnees" / "sources.csv")
+    (SITE / ".nojekyll").write_text("", encoding="utf-8")  # servir les fichiers tels quels
+    print(f"site construit dans {SITE.relative_to(RACINE)}/ : "
+          f"{len(list(SITE.rglob('*')))} fichiers")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

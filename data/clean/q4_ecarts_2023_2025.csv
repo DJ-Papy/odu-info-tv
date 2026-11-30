@@ -1,0 +1,33 @@
+indicateur,p_2023,p_2025,ecart_pt,se_pt,z,significatif_5pct,age_commun,p_valeur,significatif_holm
+quotidien_radio,0.5146,0.4502,-6.4348,1.5827,-4.0658,True,Ensemble,0.0000,True
+quotidien_television,0.6589,0.6325,-2.6433,1.5180,-1.7413,False,Ensemble,0.0816,False
+quotidien_presse,0.3404,0.3511,1.0623,1.5097,0.7037,False,Ensemble,0.4816,False
+quotidien_pure_player,0.2581,0.1654,-9.2703,1.2852,-7.2130,True,Ensemble,0.0000,True
+quotidien_moteur_recherche,0.4934,0.4396,-5.3883,1.5810,-3.4082,True,Ensemble,0.0007,True
+quotidien_portail,0.3894,0.3681,-2.1279,1.5390,-1.3826,False,Ensemble,0.1668,False
+quotidien_reseaux_sociaux,0.4711,0.4415,-2.9627,1.5802,-1.8749,False,Ensemble,0.0608,False
+quotidien_plateformes_video,0.2643,0.2496,-1.4732,1.3864,-1.0626,False,Ensemble,0.2880,False
+quotidien_radio,0.3095,0.2590,-5.0475,4.1639,-1.2122,False,15-24,0.2254,False
+quotidien_television,0.4569,0.4257,-3.1198,4.6121,-0.6764,False,15-24,0.4988,False
+quotidien_presse,0.2146,0.2229,0.8297,3.8503,0.2155,False,15-24,0.8294,False
+quotidien_pure_player,0.2427,0.1787,-6.3922,3.7350,-1.7114,False,15-24,0.0870,False
+quotidien_moteur_recherche,0.5583,0.4992,-5.9167,4.6379,-1.2757,False,15-24,0.2020,False
+quotidien_portail,0.3487,0.3495,0.0823,4.4338,0.0186,False,15-24,0.9852,False
+quotidien_reseaux_sociaux,0.6507,0.6584,0.7706,4.4198,0.1744,False,15-24,0.8616,False
+quotidien_plateformes_video,0.4274,0.3956,-3.1785,4.5687,-0.6957,False,15-24,0.4866,False
+quotidien_radio,0.4858,0.3718,-11.4031,3.9967,-2.8531,True,25-34,0.0043,False
+quotidien_television,0.5300,0.4979,-3.2049,4.0604,-0.7893,False,25-34,0.4299,False
+quotidien_presse,0.3105,0.2795,-3.1018,3.7053,-0.8371,False,25-34,0.4025,False
+quotidien_pure_player,0.3184,0.2714,-4.7069,3.7026,-1.2712,False,25-34,0.2037,False
+quotidien_moteur_recherche,0.6236,0.5374,-8.6221,3.9950,-2.1582,True,25-34,0.0309,False
+quotidien_portail,0.4320,0.4022,-2.9852,4.0063,-0.7451,False,25-34,0.4562,False
+quotidien_reseaux_sociaux,0.6983,0.6630,-3.5322,3.7862,-0.9329,False,25-34,0.3509,False
+quotidien_plateformes_video,0.4088,0.4196,1.0821,4.0035,0.2703,False,25-34,0.7869,False
+quotidien_radio,0.5610,0.5060,-5.5030,1.8336,-3.0011,True,35 et plus,0.0027,False
+quotidien_television,0.7252,0.7025,-2.2680,1.6630,-1.3638,False,35 et plus,0.1726,False
+quotidien_presse,0.3715,0.3922,2.0708,1.7880,1.1582,False,35 et plus,0.2468,False
+quotidien_pure_player,0.2488,0.1418,-10.6977,1.4487,-7.3844,True,35 et plus,0.0000,True
+quotidien_moteur_recherche,0.4540,0.4078,-4.6212,1.8213,-2.5374,True,35 et plus,0.0112,False
+quotidien_portail,0.3887,0.3654,-2.3361,1.7838,-1.3096,False,35 et plus,0.1903,False
+quotidien_reseaux_sociaux,0.3892,0.3523,-3.6913,1.7772,-2.0771,True,35 et plus,0.0378,False
+quotidien_plateformes_video,0.2026,0.1855,-1.7091,1.4559,-1.1739,False,35 et plus,0.2404,False

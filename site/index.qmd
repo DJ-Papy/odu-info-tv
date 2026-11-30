@@ -1,0 +1,106 @@
+---
+title: "Les JT ont-ils perdu leur place ?"
+subtitle: "Données du CNC, de l'INA et de l'Arcom, de 1998 à 2025"
+author: "Florian Privat (projet personnel)"
+date: 2026-11-28
+lang: fr
+format:
+  html:
+    embed-resources: true
+    theme: [default, ../style/theme.scss]
+    include-in-header: ../style/polices.html
+    title-block-banner: true
+    html-math-method: plain
+    page-layout: article
+execute:
+  echo: false
+  warning: false
+---
+
+```{python}
+#| include: false
+import sys, pathlib
+sys.path.insert(0, str(pathlib.Path.cwd().parent))
+from IPython.display import HTML
+from pipeline import figures as F
+from pipeline.chiffres import calculer, fr, pc
+C = calculer()
+```
+
+::: {.chapeau}
+À périmètre de mesure constant, la part des journaux télévisés dans les programmes et dans l'écoute n'a
+pas baissé depuis 1998. En revanche, les moins de 35 ans s'informent beaucoup moins par la télévision
+que leurs aînés.
+:::
+
+::: {.titre-figure}
+S'informer selon l'âge, en 2025
+:::
+
+::: {.figure-accueil}
+```{python}
+fig = F.q4_par_age()
+fig.update_layout(margin=dict(t=30))
+large = fig.to_image(format="svg", width=760, height=440).decode()
+fig.update_layout(margin=dict(l=45, r=10, t=70), legend=dict(y=1.18))
+etroit = fig.to_image(format="svg", width=380, height=460).decode()  # version pour téléphone
+HTML(f'<div class="fig-large">{large}</div><div class="fig-etroite">{etroit}</div>')
+```
+:::
+
+::: {.source-figure}
+Source : Arcom, baromètre « Les Français et l'information », 2025. Barres : intervalles de confiance à 95 %.
+:::
+
+::: {.boutons}
+[Lire le rapport](rapport.html){.bouton .principal}
+[Ouvrir le tableau de bord](tableau-de-bord.html){.bouton}
+:::
+
+## Ce que disent les données
+
+**L'offre ne recule pas à périmètre comparable.** La part des JT dans les programmes passe de
+`{python} fr(C["offre_1998"])` % à `{python} fr(C["offre_2010"])` % entre 1998 et 2010, puis reste stable.
+La chute apparente de 2011 vient d'un changement du nombre de chaînes mesurées. Les cinq JT du soir
+diffusent même un peu plus de minutes de sujets qu'en 2000 (`{python} fr(C["ina_min_fin"], 0)` contre
+`{python} fr(C["ina_min_debut"], 0)` par jour).
+
+**Ils restent le genre le plus regardé par heure diffusée**, chaque année depuis 1998.
+
+**Ils ne s'uniformisent pas.** Leurs thèmes se ressemblent un peu moins qu'en 2000 ; les faits divers
+ont monté jusqu'en 2011–2013, puis reculé.
+
+**La fracture est générationnelle.** En 2025, `{python} pc(C["tv_1524"][1])` des 18–24 ans s'informent
+chaque jour par la télévision, contre `{python} pc(C["tv_65"])` des 65 ans et plus ;
+`{python} pc(C["pref_rs_1524_2025"])` des 15–24 ans préfèrent les réseaux sociaux, les plateformes ou l'IA.
+Pourtant, `{python} pc(C["jt_1524_2025"])` des 15–24 ans intéressés par l'information regardent
+régulièrement un JT national.
+
+## Données et code
+
+Tout est recalculable à partir des fichiers publiés sur data.gouv.fr. Le code, les tests et la
+documentation sont sur [GitHub](https://github.com/DJ-Papy/place-des-jt).
+
+| Source sur data.gouv.fr | Producteur | Période |
+|---|---|---|
+| [Audience de la télévision](https://www.data.gouv.fr/datasets/audience-de-la-television) | CNC | 1998–2025 |
+| [Classement thématique des sujets de journaux télévisés](https://www.data.gouv.fr/datasets/classement-thematique-des-sujets-de-journaux-televises-janvier-2000-decembre-2020) | INA | 2000–2020 |
+| [Les Français et l'information – Baromètre](https://www.data.gouv.fr/datasets/les-francais-et-linformation-barometre) | Arcom | 2023, 2025 |
+
+Les tables produites sont téléchargeables en CSV (Licence Ouverte), par exemple la
+[part des genres dans l'offre et l'écoute](donnees/oc_parts.csv) ou
+l'[usage quotidien de chaque moyen d'information](donnees/q4_frequence_par_mode.csv). Le
+[registre des sources](donnees/sources.csv) donne pour chaque fichier sa licence, sa date et son
+empreinte SHA-256.
+
+## Origine
+
+Ce projet prolonge un travail réalisé en 2026 pour le défi « Les Françaises et Français face à
+l'information » de l'Open Data University (saison 4). Cette première version concluait à une « division
+par deux » de la place des JT ; la relecture des données a montré que ce constat venait surtout d'un
+changement de périmètre de mesure. La version présentée ici a été menée ensuite, à titre personnel. Le
+[journal des versions](https://github.com/DJ-Papy/place-des-jt/blob/master/CHANGELOG.md) détaille les
+corrections.
+
+<small>Données CNC, INA et Arcom sous Licence Ouverte. Réalisé avec Python, DuckDB, Plotly et Quarto,
+avec l'assistance de Claude (Anthropic). Polices Archivo et Source Serif 4 (SIL Open Font License).</small>

@@ -9,9 +9,21 @@ env/
 .idea/
 *.swp
 .DS_Store
-data/raw/*.csv
-data/raw/*.xlsx
-data/raw/*.xls
+data/raw/**
+*.part
 !data/raw/.gitkeep
 !data/raw/README.md
 *.log
+
+# Quarto
+.quarto/
+*_files/
+.ipynb_checkpoints/
+
+# Site construit (publié sur la branche gh-pages)
+_site/
+style/polices.html
+# Pages construites (publiées sur la branche gh-pages)
+rapport/*.html
+tableau-de-bord/*.html
+site/*.html
