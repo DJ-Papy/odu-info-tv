@@ -1,0 +1,16 @@
+{
+  "name": "odu-s4-info-tv",
+  "title": "La grande inversion — Écart offre/demande dans l'information télévisée française",
+  "licenses": [{"name":"etalab-2.0","path":"https://www.etalab.gouv.fr/licence-ouverte-open-licence/"}],
+  "resources": [
+    {"name":"ina_jt_2000_2020","path":"../clean/ina_jt_2000_2020.csv","schema":{"fields":[
+      {"name":"date","type":"date"},{"name":"chaine","type":"string"},{"name":"theme","type":"string"},
+      {"name":"nb_sujets","type":"integer"},{"name":"duree_sec","type":"integer"},{"name":"annee","type":"integer"}
+    ]}},
+    {"name":"offre_genre","path":"../clean/offre_genre_1998_2024.csv"},
+    {"name":"conso_genre","path":"../clean/conso_genre_1998_2024.csv"},
+    {"name":"ecart_offre_demande","path":"../clean/ecart_offre_demande.csv"},
+    {"name":"audience_info_continue","path":"../clean/audience_info_continue.csv"},
+    {"name":"financement_pub_tv","path":"../clean/financement_pub_tv.csv"}
+  ]
+}
