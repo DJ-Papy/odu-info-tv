@@ -1,0 +1,26 @@
+---
+title: "Guide méthodologique de la v1"
+subtitle: "Archive de février 2026, publiée telle quelle"
+lang: fr
+format:
+  html:
+    embed-resources: true
+    theme: [default, ../style/theme.scss]
+    include-in-header: ../style/polices.html
+    title-block-banner: true
+    html-math-method: plain
+    page-layout: article
+    toc: true
+    toc-title: "Sommaire"
+    toc-depth: 2
+---
+
+::: {.callout-warning}
+## Document d'archive
+Ce guide décrit la méthode de la v1. Sa problématique repose sur une erreur de lecture : la baisse de la
+part des JT en 2011 vient d'un changement du périmètre de mesure du CNC. Les indicateurs EOD et RS ne
+mesurent pas une demande non satisfaite. La méthode à jour est dans le [rapport](rapport.html) ;
+l'historique est résumé sur la page [Archives de la v1](archives.html).
+:::
+
+{{< include ../archive/v1/docs/guide-methodologique.md >}}

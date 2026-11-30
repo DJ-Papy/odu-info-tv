@@ -241,6 +241,9 @@ sont pondérés ; les intervalles de confiance tiennent compte de la pondératio
 
 Les fichiers sont téléchargés par `scripts/telecharger_donnees.py`, qui enregistre leur licence, leurs
 dates et une empreinte SHA-256. Les tables de résultats sont dans `data/clean/`.
+
+Les documents de la première version du projet (2026, Open Data University) sont conservés dans les
+[archives de la v1](archives.html).
 :::
 
 ::: {.card title="Méthode"}
@@ -250,7 +253,7 @@ dates et une empreinte SHA-256. Les tables de résultats sont dans `data/clean/`
 - Ressemblance entre JT : distance de Jensen-Shannon ; pics : écart à la médiane de plus de 4 écarts robustes.
 - Sondage Arcom : deux bases harmonisées, proportions pondérées, intervalles sur effectif efficace,
   écarts testés avec correction de Holm.
-- 34 tests automatiques ; le recodage Arcom retrouve les 13 chiffres publiés par l'Arcom à 1 point près.
+- Tests automatiques ; le recodage Arcom retrouve les 13 chiffres publiés par l'Arcom à 1 point près.
 :::
 
 ::: {.card title="Limites"}

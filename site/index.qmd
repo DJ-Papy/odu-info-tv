@@ -106,7 +106,8 @@ l'information » de l'Open Data University (saison 4). Cette première version c
 par deux » de la place des JT ; la relecture des données a montré que ce constat venait surtout d'un
 changement de périmètre de mesure. La version présentée ici a été menée ensuite, à titre personnel. Le
 [journal des versions](https://github.com/DJ-Papy/place-des-jt/blob/master/CHANGELOG.md) détaille les
-corrections.
+corrections, et les documents de la première version restent consultables dans les
+[archives de la v1](archives.html).
 
 <small>Données CNC, INA et Arcom sous Licence Ouverte. Réalisé avec Python, DuckDB, Plotly et Quarto,
 avec l'assistance de Claude (Anthropic). Polices Archivo et Source Serif 4 (SIL Open Font License).</small>

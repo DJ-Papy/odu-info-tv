@@ -6,7 +6,7 @@ l'information » de l'Open Data University (saison 4, data.gouv.fr), dont la v1 
 
 [![Licence](https://img.shields.io/badge/licence-Licence%20Ouverte%202.0-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.11%2B-green)](requirements.txt)
-[![Tests](https://img.shields.io/badge/tests-35%20contr%C3%B4les-success)](tests/)
+[![Tests](https://img.shields.io/badge/tests-pytest-success)](tests/)
 
 ## Le constat
 
@@ -24,6 +24,8 @@ Site de la v2 : **https://dj-papy.github.io/place-des-jt/** (page d'accueil, rap
 - **Rapport** : [en ligne](https://dj-papy.github.io/place-des-jt/rapport.html) (source : `rapport/rapport.qmd`)
 - **Tableau de bord** : [en ligne](https://dj-papy.github.io/place-des-jt/tableau-de-bord.html) (source : `tableau-de-bord/index.qmd`)
 - **Données produites** : [`data/clean/`](data/clean/), tables CSV prêtes à réutiliser (Licence Ouverte)
+- **Archives de la v1** : [en ligne](https://dj-papy.github.io/place-des-jt/archives.html) (rapport, présentation et guide de
+  la version Open Data University ; originaux dans `archive/`)
 
 Les pages HTML ne sont pas versionnées ici : `scripts/construire_site.py` les reconstruit, et elles sont
 publiées depuis la branche `gh-pages`.
@@ -64,7 +66,7 @@ Le site est publié depuis la branche `gh-pages`, qui ne contient que le contenu
 - **Volumes plutôt que parts** quand le total de référence change (minutes de sujets INA).
 - **Sondage Arcom** : deux bases de formats différents harmonisées ; proportions pondérées ; intervalles de
   confiance sur l'effectif efficace ; écarts entre vagues testés avec correction de Holm.
-- **Contrôles** : 35 tests, dont une relecture indépendante des fichiers sources et la vérification que le
+- **Contrôles** : tests automatiques (`python -m pytest`), dont une relecture indépendante des fichiers sources et la vérification que le
   recodage Arcom retrouve à 1 point près les 13 chiffres publiés par l'Arcom.
 - **Limites** : chaînes d'information en continu hors périmètre CNC ; INA arrêtée en 2020 ; valeurs CNC
   arrondies à l'unité en 2018–2023 ; vagues Arcom de saisons différentes. Détails dans le rapport.

@@ -50,7 +50,8 @@ Ce projet personnel prolonge un travail réalisé en 2026 pour le défi « Les F
 l'information » de l'Open Data University (saison 4, avec data.gouv.fr). Le défi proposait d'enquêter sur
 l'offre d'information audiovisuelle et sur la façon dont les Français la consomment, à partir de données
 ouvertes de l'INA, du CNC et de l'Arcom. La version 1 en était le livrable ; cette version 2 a été menée
-ensuite, en dehors du cadre du défi.
+ensuite, en dehors du cadre du défi. Les documents de la version 1 (rapport, présentation, guide
+méthodologique) sont conservés dans les [archives de la v1](archives.html).
 
 ## Pourquoi une version 2
 
@@ -119,7 +120,7 @@ toutes les proportions sont pondérées. Les intervalles de confiance tiennent c
 due à la pondération (effectif efficace de Kish, ≈ 2 000 au lieu de 3 350). Les écarts entre vagues sont
 testés avec une correction pour comparaisons multiples (Holm).
 
-**Vérifications.** 34 tests automatiques contrôlent les données (années complètes, parts qui totalisent
+**Vérifications.** Des tests automatiques contrôlent les données (années complètes, parts qui totalisent
 100 %…) et recalculent les résultats clés par un second code indépendant. Le recodage du sondage Arcom
 retrouve à 1 point près les 13 chiffres publiés par l'Arcom.
 
