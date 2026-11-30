@@ -5,6 +5,7 @@ lang: fr
 format:
   dashboard:
     embed-resources: true
+    scrolling: true  # cartes à leur hauteur naturelle : graphique + encart de lecture
     theme: [default, ../style/theme.scss, ../style/tableau.scss]
     include-in-header: ../style/polices.html
     nav-buttons:
@@ -24,6 +25,7 @@ import plotly.io as pio
 pio.renderers.default = "notebook"
 from IPython.display import Markdown
 from pipeline import figures as F
+from pipeline import lecture as L
 from pipeline.chiffres import calculer, fr, pc, mmss
 C = calculer()
 ```
@@ -79,65 +81,108 @@ les moins de 35 ans.
 
 ### Column {width=60%}
 
+::: {.card title="S'informer selon l'âge (Arcom, 2025)"}
+
 ```{python}
-#| title: "S'informer selon l'âge (Arcom, 2025)"
 F.q4_par_age()
 ```
+
+```{python}
+#| output: asis
+print(L.encart("q4_par_age"))
+```
+
+:::
 
 # Offre et audience
 
 ## Row
 
+::: {.card title="Part des JT dans l'offre et dans l'écoute (CNC) — deux périmètres à ne pas comparer"}
+
 ```{python}
-#| title: "Part des JT dans l'offre et dans l'écoute (CNC) — deux périmètres à ne pas comparer"
 F.offre_conso_jt()
 ```
 
 ```{python}
-#| title: "Minutes de sujets par jour dans les JT du soir (INA)"
+#| output: asis
+print(L.encart("offre_conso_jt"))
+```
+
+:::
+
+::: {.card title="Minutes de sujets par jour dans les JT du soir (INA)"}
+
+```{python}
 F.minutes_ina()
 ```
 
+```{python}
+#| output: asis
+print(L.encart("minutes_ina"))
+```
+
+:::
+
 ## Row
 
-### Column {width=55%}
+::: {.card title="Rendement d'audience par genre (2025) : part de l'écoute ÷ part de l'offre"}
 
 ```{python}
-#| title: "Rendement d'audience par genre (2025) : part de l'écoute ÷ part de l'offre"
 F.rendement_genres()
 ```
 
-### Column {width=45%}
+```{python}
+#| output: asis
+print(L.encart("rendement_genres"))
+```
 
-::: {.card title="Comment lire"}
-- **Ligne pointillée verticale** : en 2011, la mesure passe de 6 chaînes à toute la TNT gratuite. Les parts
-  avant et après ne sont pas comparables.
-- **Ronds vides** : valeurs publiées arrondies à l'unité par le CNC (2018–2023).
-- **Rendement > 1** : le genre attire plus d'écoute que de temps d'antenne, souvent parce qu'il passe aux
-  heures de forte audience. Ce n'est pas une « demande insatisfaite ».
-- Les chaînes d'information en continu ne font pas partie du périmètre du CNC.
 :::
 
 # Contenu des JT
 
 ## Row
 
+::: {.card title="Part de chaque thème dans le temps d'antenne des JT du soir (INA, 5 chaînes)"}
+
 ```{python}
-#| title: "Part de chaque thème dans le temps d'antenne des JT du soir (INA, 5 chaînes)"
 F.themes_heatmap()
 ```
 
+```{python}
+#| output: asis
+print(L.encart("themes_heatmap"))
+```
+
+:::
+
 ## Row
 
+::: {.card title="Écart thématique entre JT (0 = même répartition des thèmes)"}
+
 ```{python}
-#| title: "Écart thématique entre JT (0 = même répartition des thèmes)"
 F.distance_chaines()
 ```
 
 ```{python}
-#| title: "Faits divers : part du temps d'antenne"
+#| output: asis
+print(L.encart("distance_chaines"))
+```
+
+:::
+
+::: {.card title="Faits divers : part du temps d'antenne"}
+
+```{python}
 F.faits_divers()
 ```
+
+```{python}
+#| output: asis
+print(L.encart("faits_divers"))
+```
+
+:::
 
 ```{python}
 #| title: "Principaux pics d'actualité"
@@ -148,15 +193,31 @@ Markdown(F.pics().to_markdown(index=False))
 
 ## Row
 
+::: {.card title="S'informer chaque jour par… (Arcom) — losange : écart 2023-2025 significatif"}
+
 ```{python}
-#| title: "S'informer chaque jour par… (Arcom) — losange : écart 2023-2025 significatif"
 F.q4_modes_vagues()
 ```
 
 ```{python}
-#| title: "Moyen d'information préféré selon l'âge (Arcom, 2025)"
+#| output: asis
+print(L.encart("q4_modes_vagues"))
+```
+
+:::
+
+::: {.card title="Moyen d'information préféré selon l'âge (Arcom, 2025)"}
+
+```{python}
 F.q4_prefere_age()
 ```
+
+```{python}
+#| output: asis
+print(L.encart("q4_prefere_age"))
+```
+
+:::
 
 ## Row {height=28%}
 

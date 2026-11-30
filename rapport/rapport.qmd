@@ -28,6 +28,7 @@ import plotly.io as pio
 pio.renderers.default = "notebook"
 from IPython.display import Markdown
 from pipeline import figures as F
+from pipeline import lecture as L
 from pipeline.chiffres import calculer, fr, pc, mmss
 C = calculer()
 ```
@@ -133,6 +134,11 @@ de Médiamétrie change de définition en 2011, 2014, 2016, 2018 et 2024 : la s�
 F.offre_conso_jt()
 ```
 
+```{python}
+#| output: asis
+print(L.encart("offre_conso_jt"))
+```
+
 - Entre 1998 et 2010, la part des JT dans l'offre passe de `{python} fr(C["offre_1998"])` % à
   `{python} fr(C["offre_2010"])` % : tendance de `{python} fr(C["pente_offre_R1"], 2)` point par an,
   intervalle [`{python} fr(C["ic_bas_offre_R1"], 2)` ; `{python} fr(C["ic_haut_offre_R1"], 2)`], donc
@@ -144,6 +150,11 @@ F.offre_conso_jt()
 
 ```{python}
 F.minutes_ina()
+```
+
+```{python}
+#| output: asis
+print(L.encart("minutes_ina"))
 ```
 
 Les données INA, qui ne dépendent pas du nombre de chaînes, vont dans le même sens : les JT du soir des
@@ -169,6 +180,11 @@ reculent légèrement.
 F.rendement_genres()
 ```
 
+```{python}
+#| output: asis
+print(L.encart("rendement_genres"))
+```
+
 Le **rendement d'audience** (part de l'écoute ÷ part de l'offre) des JT est le plus élevé de tous les genres,
 chaque année de 1998 à 2025 (`{python} fr(C["rdt_jt_fin"], 2)` en `{python} C["annee_fin"]`, contre
 `{python} fr(C["rdt_sport_fin"], 2)` pour le sport et `{python} fr(C["rdt_jeux_fin"], 2)` pour les jeux). Deux
@@ -183,7 +199,17 @@ F.themes_heatmap()
 ```
 
 ```{python}
+#| output: asis
+print(L.encart("themes_heatmap"))
+```
+
+```{python}
 F.distance_chaines()
+```
+
+```{python}
+#| output: asis
+print(L.encart("distance_chaines"))
 ```
 
 La distance thématique moyenne entre les cinq JT passe de `{python} fr(C["js_debut"], 2)` en 2000–2002 à
@@ -195,6 +221,11 @@ de toutes les autres.
 
 ```{python}
 F.faits_divers()
+```
+
+```{python}
+#| output: asis
+print(L.encart("faits_divers"))
 ```
 
 Les **faits divers** suivent la même trajectoire sur TF1 et France 2 : montée jusqu'en 2011–2013, creux en
@@ -218,6 +249,11 @@ thème « Politique France » : un point à connaître avant toute réutilisatio
 F.q4_modes_vagues()
 ```
 
+```{python}
+#| output: asis
+print(L.encart("q4_modes_vagues"))
+```
+
 La télévision reste le premier moyen de s'informer chaque jour (`{python} pc(C["tv_q_2023"])` en 2023,
 `{python} pc(C["tv_q_2025"])` en 2025, écart non significatif) et le moyen préféré le plus cité
 (`{python} pc(C["pref_tv_2025"])`). La télévision, la radio ou la presse restent préférées par
@@ -230,7 +266,17 @@ F.q4_par_age()
 ```
 
 ```{python}
+#| output: asis
+print(L.encart("q4_par_age"))
+```
+
+```{python}
 F.q4_prefere_age()
+```
+
+```{python}
+#| output: asis
+print(L.encart("q4_prefere_age"))
 ```
 
 L'écart se joue entre les âges : en 2025, `{python} pc(C["tv_1524"][1])` des 18–24 ans s'informent chaque

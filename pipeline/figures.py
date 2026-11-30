@@ -49,8 +49,8 @@ def lire(nom: str) -> pd.DataFrame:
 
 def _rupture(fig: go.Figure, x: float, texte_g: str, texte_d: str) -> None:
     fig.add_vline(x=x, line=dict(color=GRIS, dash="dot", width=1))
-    fig.add_annotation(x=x, y=1, yref="paper", text=f"{texte_g}  |  {texte_d}", showarrow=False,
-                       yanchor="bottom", font=dict(size=11, color=GRIS))
+    fig.add_annotation(x=x, y=0.99, yref="paper", text=f"{texte_g}  |  {texte_d}", showarrow=False,
+                       yanchor="top", bgcolor="rgba(255,255,255,0.85)", font=dict(size=11, color=GRIS))
 
 
 # --- Q1 / Q3 -----------------------------------------------------------------
@@ -69,7 +69,7 @@ def offre_conso_jt() -> go.Figure:
                             customdata=g.arrondi_unite.map({True: " (arrondi à l'unité)", False: ""}),
                             hovertemplate="%{x} : %{y:.1f} %%%{customdata}<extra>" + nom + "</extra>")
     _rupture(fig, 2010.5, "6 chaînes historiques", "chaînes de la TNT")
-    fig.update_yaxes(title="% du temps", rangemode="tozero")
+    fig.update_yaxes(title="% du temps", range=[0, oc.part.max() * 1.3])  # place pour l'annotation
     fig.update_layout(height=380)
     return legende_fixe(fig)
 
@@ -107,7 +107,8 @@ def themes_heatmap() -> go.Figure:
     fig = go.Figure(go.Heatmap(z=p.values, x=p.columns, y=p.index, colorscale="Blues", zmin=0,
                                colorbar=dict(title="%"),
                                hovertemplate="%{y}, %{x} : %{z:.1f} %%<extra></extra>"))
-    fig.update_layout(height=470, margin=dict(l=180), yaxis=dict(automargin=True))
+    fig.update_layout(height=470, margin=dict(l=180),
+                      yaxis=dict(automargin=True, tickmode="array", tickvals=list(p.index)))  # une étiquette par thème
     return legende_fixe(fig)
 
 
@@ -120,7 +121,7 @@ def distance_chaines() -> go.Figure:
                     line=dict(color=BLEU, width=2), hovertemplate="%{x} : %{y:.2f}<extra></extra>")
     fig.add_scatter(x=arte.index, y=arte, name="Arte face aux quatre autres",
                     line=dict(color=ROSE, width=2, dash="dash"), hovertemplate="%{x} : %{y:.2f}<extra></extra>")
-    fig.update_yaxes(title="distance thématique (0 = identiques)", range=[0, 0.5])
+    fig.update_yaxes(title="distance (0 = identiques)", range=[0, 0.5])
     fig.update_layout(height=360)
     return legende_fixe(fig)
 
@@ -196,7 +197,7 @@ def q4_modes_vagues() -> go.Figure:
                     marker=dict(color=BLEU, size=10, symbol=["diamond" if s else "circle" for s in sig]),
                     hovertemplate="%{y} : %{x:.0f} %%<extra>2025</extra>")
     fig.update_xaxes(title="% qui s'informent chaque jour par ce moyen", range=[0, 75])
-    fig.update_layout(height=420, margin=dict(l=200), yaxis=dict(automargin=True))
+    fig.update_layout(height=420, margin=dict(l=200, b=60), yaxis=dict(automargin=True))
     return legende_fixe(fig)
 
 
