@@ -86,6 +86,8 @@ sur l'effectif efficace de Kish. L'harmonisation retrouve les 13 chiffres publi�
   privé de son point-virgule annulait toutes les variables du thème (texte en Times New Roman, noir).
 - Graphique de rendement : une étiquette par genre (celle des JT était masquée) ; note du graphique par âge
   placée en pixels sous l'axe.
+- Pages HTML construites retirées du suivi Git (14 Mo par reconstruction) : elles sont publiées sur la
+  branche `gh-pages`.
 - Publication séparée de la v2 sur GitHub Pages (`site/index.qmd`, `scripts/construire_site.py`, branche
   `gh-pages`), distincte des publications de la v1 (Hugging Face, data.gouv.fr).
 

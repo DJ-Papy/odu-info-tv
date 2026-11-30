@@ -21,9 +21,12 @@ l'information » de l'Open Data University (saison 4, data.gouv.fr), dont la v1 
 
 Site de la v2 : **https://dj-papy.github.io/odu-info-tv/** (page d'accueil, rapport, tableau de bord, tables CSV).
 
-- **Rapport** : [`rapport/rapport.html`](rapport/rapport.html) (source : `rapport/rapport.qmd`)
-- **Tableau de bord** : [`tableau-de-bord/index.html`](tableau-de-bord/index.html) (source : `tableau-de-bord/index.qmd`)
-- **Données produites** : [`data/clean/`](data/clean/) — tables CSV prêtes à réutiliser (Licence Ouverte)
+- **Rapport** : [en ligne](https://dj-papy.github.io/odu-info-tv/rapport.html) (source : `rapport/rapport.qmd`)
+- **Tableau de bord** : [en ligne](https://dj-papy.github.io/odu-info-tv/tableau-de-bord.html) (source : `tableau-de-bord/index.qmd`)
+- **Données produites** : [`data/clean/`](data/clean/), tables CSV prêtes à réutiliser (Licence Ouverte)
+
+Les pages HTML ne sont pas versionnées ici : `scripts/construire_site.py` les reconstruit, et elles sont
+publiées depuis la branche `gh-pages`.
 
 Tous les chiffres du rapport et du tableau de bord sont lus dans `data/clean/` par `pipeline/chiffres.py` :
 aucun n'est saisi à la main.

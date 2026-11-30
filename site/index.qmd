@@ -79,7 +79,7 @@ régulièrement un JT national.
 ## Données et code
 
 Tout est recalculable à partir des fichiers publiés sur data.gouv.fr. Le code, les tests et la
-documentation sont sur [GitHub](https://github.com/DJ-Papy/odu-info-tv) (branche `v2`).
+documentation sont sur [GitHub](https://github.com/DJ-Papy/odu-info-tv).
 
 | Source sur data.gouv.fr | Producteur | Période |
 |---|---|---|
@@ -99,7 +99,7 @@ Ce projet prolonge un travail réalisé en 2026 pour le défi « Les Françaises
 l'information » de l'Open Data University (saison 4). Cette première version concluait à une « division
 par deux » de la place des JT ; la relecture des données a montré que ce constat venait surtout d'un
 changement de périmètre de mesure. La version présentée ici a été menée ensuite, à titre personnel. Le
-[journal des versions](https://github.com/DJ-Papy/odu-info-tv/blob/v2/CHANGELOG.md) détaille les
+[journal des versions](https://github.com/DJ-Papy/odu-info-tv/blob/master/CHANGELOG.md) détaille les
 corrections.
 
 <small>Données CNC, INA et Arcom sous Licence Ouverte. Réalisé avec Python, DuckDB, Plotly et Quarto,
