@@ -86,6 +86,8 @@ sur l'effectif efficace de Kish. L'harmonisation retrouve les 13 chiffres publi�
   privé de son point-virgule annulait toutes les variables du thème (texte en Times New Roman, noir).
 - Graphique de rendement : une étiquette par genre (celle des JT était masquée) ; note du graphique par âge
   placée en pixels sous l'axe.
+- Dépôt renommé `odu-info-tv` → `place-des-jt` (30/11/2026) : la v2 est un projet personnel, hors ODU. Site :
+  https://dj-papy.github.io/place-des-jt/
 - Pages HTML construites retirées du suivi Git (14 Mo par reconstruction) : elles sont publiées sur la
   branche `gh-pages`.
 - Publication séparée de la v2 sur GitHub Pages (`site/index.qmd`, `scripts/construire_site.py`, branche

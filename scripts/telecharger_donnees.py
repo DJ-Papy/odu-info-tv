@@ -61,7 +61,7 @@ COLONNES = [
     "format", "format_detecte", "url", "maj_producteur", "telecharge_le", "octets", "sha256", "chemin",
 ]
 
-USER_AGENT = "odu-info-tv/2.0 (+https://github.com/DJ-Papy/odu-info-tv)"
+USER_AGENT = "place-des-jt/2.0 (+https://github.com/DJ-Papy/place-des-jt)"
 
 
 def nom_fichier(titre: str, fmt: str) -> str:

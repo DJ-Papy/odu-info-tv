@@ -278,7 +278,7 @@ Pour les **réutilisateurs** :
 # Données ouvertes et reproductibilité
 
 Le projet est entièrement reproductible depuis le dépôt
-[github.com/DJ-Papy/odu-info-tv](https://github.com/DJ-Papy/odu-info-tv) :
+[github.com/DJ-Papy/place-des-jt](https://github.com/DJ-Papy/place-des-jt) :
 
 ```bash
 pip install -r requirements-dev.txt

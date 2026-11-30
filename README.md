@@ -19,10 +19,10 @@ l'information » de l'Open Data University (saison 4, data.gouv.fr), dont la v1 
 
 ## Livrables
 
-Site de la v2 : **https://dj-papy.github.io/odu-info-tv/** (page d'accueil, rapport, tableau de bord, tables CSV).
+Site de la v2 : **https://dj-papy.github.io/place-des-jt/** (page d'accueil, rapport, tableau de bord, tables CSV).
 
-- **Rapport** : [en ligne](https://dj-papy.github.io/odu-info-tv/rapport.html) (source : `rapport/rapport.qmd`)
-- **Tableau de bord** : [en ligne](https://dj-papy.github.io/odu-info-tv/tableau-de-bord.html) (source : `tableau-de-bord/index.qmd`)
+- **Rapport** : [en ligne](https://dj-papy.github.io/place-des-jt/rapport.html) (source : `rapport/rapport.qmd`)
+- **Tableau de bord** : [en ligne](https://dj-papy.github.io/place-des-jt/tableau-de-bord.html) (source : `tableau-de-bord/index.qmd`)
 - **Données produites** : [`data/clean/`](data/clean/), tables CSV prêtes à réutiliser (Licence Ouverte)
 
 Les pages HTML ne sont pas versionnées ici : `scripts/construire_site.py` les reconstruit, et elles sont
@@ -98,7 +98,7 @@ en 2011, et élargit l'analyse au contenu des JT et aux usages déclarés. Le d�
 ## Citer ce projet
 
 > Privat, F. (2026). *Les JT ont-ils perdu leur place ? Données du CNC, de l'INA et de l'Arcom, de 1998 à 2025.* Projet personnel.
-> https://github.com/DJ-Papy/odu-info-tv
+> https://github.com/DJ-Papy/place-des-jt
 
 Données : CNC, INA, Arcom, via data.gouv.fr. Outils : Python (pandas, DuckDB, SciPy, Plotly), Quarto, pytest.
 Assistance : Claude (Anthropic).

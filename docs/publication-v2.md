@@ -10,7 +10,7 @@ place comme trace du défi.
 Les JT ont-ils perdu leur place ? Les journaux télévisés de 1998 à 2025
 
 **Lien**
-https://dj-papy.github.io/odu-info-tv/
+https://dj-papy.github.io/place-des-jt/
 
 **Type** : Visualisation (à vérifier dans la liste du formulaire)
 
@@ -49,17 +49,16 @@ servi au contrôle du périmètre mais n'entrent dans aucun résultat : ne pas l
 > des 65 ans et plus.
 >
 > Contenu : rapport (méthode, limites, recommandations), tableau de bord interactif, tables CSV et code
-> Python reproductible, tests compris : https://github.com/DJ-Papy/odu-info-tv
+> Python reproductible, tests compris : https://github.com/DJ-Papy/place-des-jt
 >
 > Cette version corrige une première analyse réalisée pour l'Open Data University (saison 4), dont le
 > constat de « division par deux » venait d'un changement du périmètre de mesure du CNC en 2011.
 
 ## Ordre de publication
 
-1. Activer GitHub Pages (Settings → Pages → Deploy from a branch → `gh-pages`, `/ (root)`).
-2. Vérifier que https://dj-papy.github.io/odu-info-tv/ répond.
-3. Décider du nom définitif du dépôt : un renommage change l'adresse du site et casserait le lien de la
-   fiche (GitHub redirige les adresses du dépôt, pas celles de Pages).
-4. Publier la fiche data.gouv.fr.
-5. Facultatif : ajouter à la réutilisation ODU de la v1 une phrase renvoyant vers la v2, comme sur la page
+1. Fait : GitHub Pages activé sur la branche `gh-pages`.
+2. Fait : dépôt renommé `place-des-jt` le 30/11/2026 (l'ancienne adresse du dépôt redirige, pas celle du
+   site).
+3. Publier la fiche data.gouv.fr.
+4. Facultatif : ajouter à la réutilisation ODU de la v1 une phrase renvoyant vers la v2, comme sur la page
    Hugging Face.

@@ -9,7 +9,7 @@ format:
     include-in-header: ../style/polices.html
     nav-buttons:
       - icon: github
-        href: https://github.com/DJ-Papy/odu-info-tv
+        href: https://github.com/DJ-Papy/place-des-jt
     html-math-method: plain
 execute:
   echo: false
@@ -198,5 +198,5 @@ dates et une empreinte SHA-256. Les tables de résultats sont dans `data/clean/`
 - Les données mesurent des quantités et des thèmes, pas la qualité du traitement de l'information.
 - Aucune relation de cause à effet n'est établie entre les séries.
 
-Rapport complet et code : [github.com/DJ-Papy/odu-info-tv](https://github.com/DJ-Papy/odu-info-tv)
+Rapport complet et code : [github.com/DJ-Papy/place-des-jt](https://github.com/DJ-Papy/place-des-jt)
 :::
